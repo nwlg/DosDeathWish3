@@ -1,0 +1,64 @@
+#ifndef GLMAIN_H
+#define GLMAIN_H
+
+
+extern unsigned char gameStatus;
+extern unsigned char gameSubStatus;
+
+extern unsigned char lookAtDirection; // 0 North, 1 East, 2 South , 3 West
+extern unsigned char masterMapLocationX;
+extern unsigned char masterMapLocationY;
+extern unsigned long protaWorldX;
+extern unsigned long protaWorldY;
+
+extern unsigned char streetStart;       // on the main map  X or Y depending on lookatDirection
+extern unsigned char streetEnd;
+extern unsigned short streetEndPixels;
+
+
+extern unsigned char minimapLayersStatus;  //bit 0->prota
+extern unsigned char updateRequests;   // bit0->1 request update minimap, bit1->1 update prota minimapLayerStatus
+
+extern unsigned char controllerStatus;
+extern unsigned char previousControllerStatus;
+extern unsigned char protaActorIndex;
+
+#define ACTOR_Y     57
+
+#define LOOKAT_NORTH    0
+#define LOOKAT_EAST     1
+#define LOOKAT_SOUTH    2
+#define LOOKAT_WEST     3
+
+#define INITIAL_MASTERMAPLOCATION_X     10
+#define INITIAL_MASTERMAPLOCATION_Y     5
+#define INITIAL_LOOKAT                  LOOKAT_NORTH
+
+#define GAMESTATUS_INTRO    0
+#define GAMESTATUS_MENU     1
+#define GAMESTATUS_GAME     2
+#define GAMESTATUS_EXIT     3
+
+
+
+#define SCAN_UP    0x48
+#define SCAN_DOWN  0x50
+#define SCAN_LEFT  0x4B
+#define SCAN_RIGHT 0x4D
+#define SCAN_SPACE 0x39
+
+
+void initStatusAndSubStatus();
+void nextStatus();
+void nextSubStatus();
+
+void gameLogicMain();
+
+void gameLogicIntro();
+void gameLogicMenu();
+void gameLogicGame();
+void gameLogicExit();
+
+unsigned char getControllerStatus();
+
+#endif

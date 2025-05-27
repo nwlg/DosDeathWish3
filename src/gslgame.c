@@ -1,0 +1,243 @@
+#include "gslgame.h"
+#include "actors.h"
+#include "glmain.h"
+#include "main.h"
+#include "map.h"
+#include "video.h"
+#include <stdlib.h>
+#include <time.h>
+
+void gameSubstatus_Game_Init() {
+  lookAtDirection = INITIAL_LOOKAT;
+  masterMapLocationX = INITIAL_MASTERMAPLOCATION_X;
+  masterMapLocationY = INITIAL_MASTERMAPLOCATION_Y;
+
+  protaWorldX = ((masterMapLocationX * 320 + 160) << 8) & 0xFFFFFF00;
+  protaWorldY = ((masterMapLocationY * 320 + 160) << 8) & 0xFFFFFF00;
+
+  minimapLayersStatus = 0;
+  updateRequests = 0x01;
+
+  backgroundMap = (unsigned char *)malloc(320 * 9 * 128); // 9 screens max
+  loadPaletteMCGA("bin\\palette.bin");
+  dashboard = loadBinaryFile("bin\\dboard.raw", 320 * 65);
+  overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 135) + 32,
+                                      dashboard, 320, 65, 384);
+
+  cleanActors();
+  // Add prota
+  protaActorIndex = addActor(ACTOR_PROTA_ID, 160, ACTOR_Y, ACTOR_RIGHT);
+
+  nextSubStatus();
+}
+
+void gameSubstatus_Game_StartStage() { nextSubStatus(); }
+
+void gameSubstatus_Game_StartScreen() {
+
+  cleanActorsButProta();
+
+  getReadyProtaAtStreetLocationAndSetScreenScroll();
+
+  nextSubStatus();
+}
+
+/*
+#     #    #    ### #     #    #       ####### ####### ######
+##   ##   # #    #  ##    #    #       #     # #     # #     #
+# # # #  #   #   #  # #   #    #       #     # #     # #     #
+#  #  # #     #  #  #  #  #    #       #     # #     # ######
+#     # #######  #  #   # #    #       #     # #     # #
+#     # #     #  #  #    ##    #       #     # #     # #
+#     # #     # ### #     #    ####### ####### ####### #
+*/
+void gameSubstatus_Game_MainLoop() {
+  updateAllActors();
+
+  updateScrollLogic();
+
+  updateProtaWorldLocation();
+  updateMasterMapLocation();
+  paintSpritesOnScreenMemoryBuffer();
+  processUpdateRequest();
+  
+  // printf("lkAt=%d sStart=%d sEnd=%d mMapX=%d mMapY=%d pX=%d pWX=%d pWY=%d sEPxl=%d\n",
+  //        lookAtDirection, streetStart, streetEnd, masterMapLocationX,
+  //        masterMapLocationY, actorList[protaActorIndex].X.Xbytes.X,
+  //        (protaWorldX >> 8) & 0x0000FFFF, (protaWorldY >> 8) & 0x0000FFFF,
+  //        streetEndPixels);
+}
+
+void gameSubstatus_Game_EndScreen() { nextSubStatus(); }
+
+void gameSubstatus_Game_EndStage() { nextSubStatus(); }
+
+void gameSubstatus_Game_Exit() { nextStatus(); }
+
+void updateAllActors() {
+  int i;
+  void (*updateFunction)(int i);
+
+  for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
+    if (actorList[i].Id != 0) {
+      updateFunction = actorList[i].LogicUpdate;
+
+      updateFunction(i);
+      updateActorLocationBasedOnSpeed(i);
+      updateSpriteScene(i);
+    }
+  }
+}
+
+void paintSpritesOnScreenMemoryBuffer() {
+  int i;
+  void (*updateFunction)(int i);
+
+  for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
+    if (actorList[i].Id != 0) {
+      blitSpriteOnBuffer(
+          frameBufferOnRam, spriteInfoList[actorList[i].SpriteId].src,
+          (actorList[i].X.Xbytes.X +
+           spriteInfoList[actorList[i].SpriteId].centerOffsetX) -
+              currentMapPivot + 32,
+          actorList[i].Y.Ybytes.Y +
+              spriteInfoList[actorList[i].SpriteId].centerOffsetY,
+          spriteInfoList[actorList[i].SpriteId].width,
+          spriteInfoList[actorList[i].SpriteId].height);
+    }
+  }
+}
+
+void updateScrollLogic() {
+
+  if (actorList[protaActorIndex].X.Xbytes.X < 160) {
+    currentMapPivot = 0;
+  } else if (actorList[protaActorIndex].X.Xbytes.X > streetEndPixels) {
+    currentMapPivot = streetEndPixels - 160;
+  } else {
+    currentMapPivot = actorList[protaActorIndex].X.Xbytes.X - 160;
+  }
+}
+
+// Updates protaWorldX || protaWorldY based on lookAtDirection & prota
+// SpeedXWord
+void updateProtaWorldLocation() {
+  // based where Papa Cristobal is facing, alters X or Y
+  // Warning! be aware we are adding or substracting SpeedXWord because is the
+  // actor movement but it's not based on worlmap, it's based on current street
+  switch (lookAtDirection) {
+  case LOOKAT_NORTH:
+    // Positive X
+    protaWorldX = protaWorldX +
+                  (signed long)actorList[protaActorIndex]
+                      .SpeedX.SpeedXWord; // bits 0-7 fraction, bits 8-25 int
+    break;
+  case LOOKAT_EAST:
+    // Positive Y
+    protaWorldY = protaWorldY +
+                  (signed long)actorList[protaActorIndex]
+                      .SpeedX.SpeedXWord; // bits 0-7 fraction, bits 8-25 int
+    break;
+  case LOOKAT_SOUTH:
+    // Negative X
+    protaWorldX = protaWorldX -
+                  (signed long)actorList[protaActorIndex]
+                      .SpeedX.SpeedXWord; // bits 0-7 fraction, bits 8-25 int
+    break;
+  case LOOKAT_WEST:
+    // Negative Y
+    protaWorldY = protaWorldY -
+                  (signed long)actorList[protaActorIndex]
+                      .SpeedX.SpeedXWord; // bits 0-7 fraction, bits 8-25 int
+  }
+}
+
+void updateMasterMapLocation() {
+  unsigned char newX, newY;
+  // find out where in the world is Papa Cristobal
+  // X Y /320
+  newX =
+      (unsigned char)((unsigned short)((protaWorldX >> 8) & 0x0000FFFF) / 320);
+  newY =
+      (unsigned char)((unsigned short)((protaWorldY >> 8) & 0x0000FFFF) / 320);
+  if (newX != masterMapLocationX || newY != masterMapLocationY) {
+    masterMapLocationX = newX;
+    masterMapLocationY = newY;
+    updateRequests = updateRequests | 0x01;
+  }
+
+  // blinking prota on minimap
+  if ((ticks & 0x0F) == 0) {
+    if ((updateRequests & 0x02) == 0) {
+      updateRequests = updateRequests | 0x02;
+    } else {
+      updateRequests = updateRequests & 0xFD;
+    }
+    // updateRequests = (updateRequests & 0xfd) |
+    //                  (!(updateRequests & 0x02)); // oposite b1
+  }
+}
+
+void processUpdateRequest() {
+
+  if ((updateRequests & 0x01) != 0) {
+    updateDetailMiniMapOnScreenByLookAtDirection();
+  }
+  if ((updateRequests & 0x02) != 0) {
+    updateProtaBlinkOnMiniMap();
+  }
+  if ((updateRequests & 0x04) != 0) {
+    lookAtDirection = (lookAtDirection + 1) & 0x03; //+90
+    gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
+  }
+  if ((updateRequests & 0x08) != 0) {
+    lookAtDirection = (lookAtDirection - 1) & 0x03; //-90
+    gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
+  }
+
+  updateRequests = 0; // All requests processed
+}
+
+// lookAtDirection is already set!!!
+void getReadyProtaAtStreetLocationAndSetScreenScroll() {
+  unsigned long temp;
+  unsigned long offset;
+
+  // it needs lookAtDirection; // 0 North, 1 East, 2 South , 3 West
+  //  masterMapLocationX;
+  //  masterMapLocationY;
+
+  updateMasterMapLocation();
+  updateRequests = updateRequests | 0x01;
+
+  getReadyStreet();
+
+  switch (lookAtDirection) {
+  case LOOKAT_NORTH:
+    temp = (protaWorldX >> 8) & 0x0000FFFF;
+    offset = (unsigned long)streetStart * 320; // streetStart must be X related
+    actorList[protaActorIndex].X.Xbytes.X = (unsigned short)(temp - offset);
+    streetEndPixels = (((streetEnd - streetStart) + 1) * 320) - 160;
+    break;
+  case LOOKAT_EAST:
+    temp = (protaWorldY >> 8) & 0x0000FFFF;
+    offset = (unsigned long)streetStart * 320; // streetStart must be Y related
+    actorList[protaActorIndex].X.Xbytes.X = (unsigned short)(temp - offset);
+    streetEndPixels = (((streetEnd - streetStart) + 1) * 320) - 160;
+    break;
+  case LOOKAT_SOUTH:
+    temp = (protaWorldX >> 8) & 0x0000FFFF; // streetStart must be X related
+    offset =
+        (unsigned long)((streetStart + 1) * 320); // greater than previous temp
+    actorList[protaActorIndex].X.Xbytes.X = (unsigned short)(offset - temp);
+    streetEndPixels = (((streetStart - streetEnd) + 1) * 320) - 160;
+    break;
+  case LOOKAT_WEST:
+    temp = (protaWorldY >> 8) & 0x0000FFFF; // streetStart must be Y related
+    offset =
+        (unsigned long)((streetStart + 1) * 320); // greater than previous temp
+    actorList[protaActorIndex].X.Xbytes.X = (unsigned short)(offset - temp);
+    streetEndPixels = (((streetStart - streetEnd) + 1) * 320) - 160;
+    break;
+  }
+}

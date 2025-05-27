@@ -1,0 +1,511 @@
+Open Watcom Linker Version 2.0 beta May 27 2025 07:52:15 (64-bit)
+Copyright (c) 2002-2025 The Open Watcom Contributors. All Rights Reserved.
+Portions Copyright (c) 1985-2002 Sybase, Inc. All Rights Reserved.
+Created on:       25/05/27 18:20:19
+Executable Image: ddw3.exe
+creating a DOS/4G executable
+
+
+                        +------------+
+                        |   Groups   |
+                        +------------+
+
+Group                           Address              Size
+=====                           =======              ====
+
+DGROUP                          0002:00000000        00029790
+
+
+
+                        +--------------+
+                        |   Segments   |
+                        +--------------+
+
+Segment                Class          Group          Address         Size
+=======                =====          =====          =======         ====
+
+BEGTEXT                CODE           AUTO           0001:00000000   00000010
+_TEXT                  CODE           AUTO           0001:00000010   00008613
+_NULL                  BEGDATA        DGROUP         0002:00000000   00000004
+_AFTERNULL             BEGDATA        DGROUP         0002:00000004   00000000
+CONST                  DATA           DGROUP         0002:00000004   0000032c
+CONST2                 DATA           DGROUP         0002:00000330   00000025
+_DATA                  DATA           DGROUP         0002:00000358   00000494
+XIB                    DATA           DGROUP         0002:000007ec   00000000
+XI                     DATA           DGROUP         0002:000007ec   00000018
+XIE                    DATA           DGROUP         0002:00000804   00000000
+YIB                    DATA           DGROUP         0002:00000804   00000000
+YI                     DATA           DGROUP         0002:00000804   00000012
+YIE                    DATA           DGROUP         0002:00000816   00000000
+TIB                    DATA           DGROUP         0002:00000816   00000000
+TI                     DATA           DGROUP         0002:00000816   00000000
+TIE                    DATA           DGROUP         0002:00000816   00000000
+DATA                   DATA           DGROUP         0002:00000816   00000000
+_BSS                   BSS            DGROUP         0002:00000818   00018f76
+STACK                  STACK          DGROUP         0002:00019790   00010000
+
+
+                        +----------------+
+                        |   Memory Map   |
+                        +----------------+
+
+* = unreferenced symbol
++ = symbol only referenced locally
+
+Address        Symbol
+=======        ======
+
+Module: main.o(main)
+0001:00000010* waitNFrames_
+0001:00000052  main_
+0002:00000818  _ticks
+0002:00000819  _musicReplayerEnabled
+Module: video.o(video)
+0001:00000152  set_video_mode_
+0001:0000017f  waitVBlank_
+0001:000001c3* overwriteBufferWithAnotherBuffer_
+0001:000001f8  overwriteBufferWithAnotherBufferExt_
+0001:00000257  overwriteBufferWithAnotherBufferExtClipped_
+0001:000002b6  overwriteBufferWithAnotherBufferExtClippedReverse_
+0001:00000324  copy_rotated_map_portion_plus90_
+0001:000003c9  copy_rotated_map_portion_minus90_
+0001:0000046e+ reverse_memcpy_
+0001:000004dc  paint4x4SquareAtMiniMapXY_
+0001:00000578  dumpBufferToVideo_
+0001:000005d9  blitSpriteOnBuffer_
+0001:00000663+ setRGB_
+0001:000006ae  loadPaletteMCGA_
+0001:000007d9  loadBinaryFile_
+0002:0000081c  _frameBufferOnRam
+0002:0001341c  _fullMiniMapBitmapOnRam
+0002:00013420  _bytes_read
+0002:00013424  _dashboard
+0002:00013428  _backgroundMap
+0002:0001342c  _currentMapPivot
+0002:0001342e  _scrollDirection
+Module: actors.o(actors)
+0001:00000938+ loadFile_
+0001:000009d8  loadSprites_
+0001:00000a17  cleanActors_
+0001:00000a5a  cleanActorsButProta_
+0001:00000ab6  addActor_
+0001:00000c51* destroyActor_
+0001:00000c80  updateActorLocationBasedOnSpeed_
+0001:00000d23  actorSetSpeedX_
+0001:00000d56* actorSetSpeedY_
+0001:00000d89* actorSetSpeed_
+0001:00000dcd  updateSpriteScene_
+0002:00000358+ _commonShape
+0002:0000035c+ _actorDefaultByType
+0002:00000398  _spriteInfoList
+0002:00013430+ _Enemy0Scenes
+0002:00015140+ _ProtaScenes
+0002:000192e0  _actorList
+Module: glmain.o(glmain)
+0002:00019600  _protaWorldX
+0002:00019604  _protaWorldY
+0002:00019608  _streetEndPixels
+0002:0001960a  _previousControllerStatus
+0002:0001960b  _minimapLayersStatus
+0002:0001960c  _controllerStatus
+0002:0001960d  _protaActorIndex
+0002:0001960e  _updateRequests
+0002:0001960f  _streetEnd
+0001:00000e04  initStatusAndSubStatus_
+0001:00000e33  nextStatus_
+0001:00000e61  nextSubStatus_
+0001:00000e88  gameLogicMain_
+0001:00000f3d+ gameLogicIntro_
+0001:00000fb2+ gameLogicMenu_
+0001:00000fd8+ gameLogicGame_
+0001:000010c0+ gameLogicExit_
+0001:00001103+ getControllerStatus_
+0002:00019610  _masterMapLocationY
+0002:00019611  _masterMapLocationX
+0002:00019612  _lookAtDirection
+0002:00019613  _streetStart
+0002:00019614  _gameSubStatus
+0002:00019615+ _gameStatus
+Module: gslgame.o(gslgame)
+0001:00001141  gameSubstatus_Game_Init_
+0001:00001231  gameSubstatus_Game_StartStage_
+0001:00001257  gameSubstatus_Game_StartScreen_
+0001:00001287  gameSubstatus_Game_MainLoop_
+0001:000012c6  gameSubstatus_Game_EndScreen_
+0001:000012ec  gameSubstatus_Game_EndStage_
+0001:00001312  gameSubstatus_Game_Exit_
+0001:00001338+ updateAllActors_
+0001:000013ad+ paintSpritesOnScreenMemoryBuffer_
+0001:000014a2+ updateScrollLogic_
+0001:00001541+ updateProtaWorldLocation_
+0001:0000161a+ updateMasterMapLocation_
+0001:000016d9+ processUpdateRequest_
+0001:00001774+ getReadyProtaAtStreetLocationAndSetScreenScroll_
+Module: protal.o(protal)
+0001:00001975  protaLogicInit_
+0001:000019c2  protaLogicUpdate_
+0001:00001ba6  protaKillLogic_
+0001:00001bca  protaUpdateScenesLogic_
+0001:00001c17+ protaUpdateScenesLogicCore_
+Module: ene0l.o(ene0l)
+0001:00001c92  enemy0LogicInit_
+0001:00001cf0  enemy0LogicUpdate_
+0001:00001db1  enemy0KillLogic_
+0001:00001dd5  enemy0UpdateScenesLogic_
+0001:00001e13+ enemy0UpdateScenesLogicCore_
+Module: map.o(map)
+0001:00001e8e  initMapResources_
+0001:00001eff+ resolveXYNorth_
+0001:0000214b+ resolveXYSouth_
+0001:00002397+ resolveXYEast_
+0001:000025e3+ resolveXYWest_
+0001:0000282f  getReadyStreet_
+0001:00002c41  initFirstTimeOnMemoryBitmapMiniMap_
+0001:00002d44  updateDetailMiniMapOnScreenByLookAtDirection_
+0001:00002ec4  updateProtaBlinkOnMiniMap_
+0002:00019618+ _mapRightBlock
+0002:0001961c+ _mapCentralBlock
+0002:00019620+ _mapLeftBlock
+0002:00019624  _masterMap
+0002:00019628+ _mapDownBlock
+Module: sound.o(sound)
+0001:00002f55  loadSamples_
+0001:00002fac* stopSample_
+0001:00002fd7+ dspWrite_
+0001:0000301c+ dspRead_
+0001:00003060  dspReset_
+0001:000030cb+ sfxSetSampleRate_
+0001:00003117+ setupDMA_
+0001:000031e9  playSample_
+0001:0000327e* muteOpl3_
+0001:000032eb+ oplDelay_
+0001:0000330c+ oplWrite_
+0001:00003357+ opl_writeB_
+0001:000033a2  initSound_
+0001:0000349d  playThatFunkyMusic_
+0002:0001962c+ _samplesSfx
+0002:0001963c+ _currentMusicVgm
+0002:00019640+ _current_music_offset
+0002:00019644+ _current_music_tic
+0002:00019648+ _start_music_offset
+Module: collisio.o(collisio)
+0001:0000367c+ compare_
+0001:00003725* initActorsSortByStreetXArray_
+0001:00003769* sortAndGetNewActorsSortByStreetX_
+0002:0001964c+ _actorsSortByStreetX
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(stk)
+0001:000037af* __STK
+0001:000037b3  __CHK
+0001:000037ac* __GRO
+0001:000037d9* __STKOVERFLOW_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(printf)
+0001:000037f0  printf_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(memset)
+0001:00003810  memset_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(cstart)
+0001:00000003* ___begtext
+0002:00000000* __nullarea
+0002:000004ec* __D16Infoseg
+0002:000004ee  __x386_zero_base_selector
+0001:00003828  _cstart_
+0001:00003a21  __exit_
+0001:00003a24  __do_exit_with_msg_
+0001:00003aec* __GETDS
+0001:00003aec  ___GETDSStart_
+0001:00003af7  ___GETDSEnd_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(memcpy)
+0001:00003b00  memcpy_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(fopen)
+0001:00003b30+ __open_flags_
+0001:00003d30+ _fsopen_
+0001:00003d80  fopen_
+0001:00003e00* freopen_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(fread)
+0001:00003e50  fread_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(fclose)
+0001:00004020  __doclose_
+0001:000040b0  __shutdown_stream_
+0001:000040d0  fclose_
+0002:00019660+ ___RmTmpFileFn
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(fseek)
+0001:00004150  fseek_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(ftell)
+0001:00004250  ftell_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(nmalloc)
+0001:000042a0  _nmalloc_
+0001:000042a0  malloc_
+0002:000004f0  ___nheapbeg
+0002:000004f4  ___MiniHeapRover
+0002:000004f8  ___LargestSizeB4MiniHeapRover
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(nfree)
+0001:00004380  _nfree_
+0001:00004380  free_
+0002:00019664  ___MiniHeapFreeRover
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(exit)
+0001:0000445f+ __null_int23_exit_
+0001:00004460  exit_
+0001:0000448a* _exit_
+0002:000004fc+ ___int23_exit
+0002:00000500+ ___FPE_handler_exit
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(rand)
+0001:000044a0  rand_
+0001:000044d0* srand_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(inp)
+0001:000044f0  inp_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(outp)
+0001:00004500  outp_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(delay)
+0001:00004510  delay_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(strncmp)
+0001:00004600  strncmp_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(qsort)
+0001:00004680  qsort_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(xmsg)
+0001:00004d30* __exit_with_msg_
+0001:00004d40  __fatal_runtime_error_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(crwdata)
+0002:00000542  __osmajor
+0002:00000543  __osminor
+0002:00000510  __LpCmdLine
+0002:00000514  __LpPgmName
+0002:00000508  __dynend
+0002:0000050c  __curbrk
+0002:0000052c  __cbyte
+0002:00000530* __cbyte2
+0002:00000534  __child
+0002:0000053c  __Envptr
+0002:00000518  __psp
+0002:00000539  __Extender
+0002:0000053a  __ExtenderSubtype
+0002:0000053b  __X32VM
+0002:0000051c* __x386_stacklow
+0002:0000051c  __STACKLOW
+0002:00000520  __STACKTOP
+0002:00000524  __ASTACKSIZ
+0002:00000528  __ASTACKPTR
+0002:00000538  __no87
+0002:00000544  ___FPE_handler
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(iob)
+0002:00000548  ___iob
+0002:00019668  ___OpenStreams
+0002:0001966c  ___ClosedStreams
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(fprtf)
+0001:00004d80  __fprtf_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(__stos)
+0001:00004e20  __STOSB
+0001:00004e5a* __STOSD
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(cmain386)
+0001:00004ed0  __CMain
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(initrtns)
+0001:00004f20  __InitRtns
+0001:00004f70  __FiniRtns
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(dosseg)
+0000:00001234  __DOSseg__
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(uselfn)
+0002:00000750  ___uselfn
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(comtflag)
+0001:00004fd0* __set_commode_
+0002:00000754  __commode
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(textmode)
+0002:00000758  __fmode
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(errno)
+0001:00004fe0  __get_errno_ptr_
+0002:00019670+ _errno
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(tolower)
+0001:00004fe6  tolower_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(open)
+0001:00005240* open_
+0001:00005270  _sopen_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(chktty)
+0001:00005290  __chktty_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(freefp)
+0001:000052d0  __freefp_
+0001:00005300  __purgefp_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(allocfp)
+0001:00005330  __allocfp_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(qread)
+0001:000053e0  __qread_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(ioalloc)
+0001:00005410  __ioalloc_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(fgetc)
+0001:000054b0  __fill_buffer_
+0001:000055b0* fgetc_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(__lseek)
+0001:00005650  __lseek_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(_clse)
+0001:000056a0  __close_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(flush)
+0001:000056f0  __flush_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(lseek)
+0001:000057e0  lseek_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(tell)
+0001:00005810  _tell_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(fflush)
+0001:00005830  fflush_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(mem)
+0001:00005840  __MemAllocator
+0001:000058f0  __MemFree
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(nmemneed)
+0001:00005a30  __nmemneed_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(grownear)
+0001:00005ac0  __ReAllocDPMIBlock_
+0001:00005c20+ __LastFree_
+0001:00005e90  __ExpandDGROUP_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(enterdb)
+0001:00006010  __EnterWVIDEO_
+0002:0000075c+ __WD_Present
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(initfile)
+0001:00006040  __InitFiles_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(ioexit)
+0001:00006140* fcloseall_
+0001:00006150  __full_io_exit_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(fputc)
+0001:00006160  fputc_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(prtf)
+0001:00006dd0  __prtf_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(cinit)
+0001:00007030  __CommonInit_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(___argc)
+0002:00019674  ____Argv
+0002:00019678  ____Argc
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(sgdef086)
+0002:000007ec  __Start_XI
+0002:00000804  __End_XI
+0002:00000804  __Start_YI
+0002:00000816  __End_YI
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(opendos)
+0001:00007080  _dos_open_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(iomode)
+0001:000070a0  __GetIOMode_
+0001:000070c0  __SetIOMode_nogrow_
+0002:00000760  ___NFiles
+0002:00000764  ___init_mode
+0002:000007b4  ___io_mode
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(isatt)
+0001:000070e0  isatty_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(dosret)
+0001:00007100  __set_errno_dos_
+0001:00007180  __set_errno_dos_reterr_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(doserrno)
+0001:00007190  __get_doserrno_ptr_
+0002:0001967c+ __doserrno
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(umaskval)
+0002:000007cc  ___umaskval
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(creatdos)
+0001:000071a0  _dos_creat_
+0001:000071c0* _dos_creatnew_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(stiomode)
+0001:000071e0+ __grow_iomode_
+0001:000072a0+ __shrink_iomode_
+0001:000072d0  __SetIOMode_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(flushall)
+0001:00007340  __flushall_
+0001:00007380  flushall_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(gtche)
+0001:00007390  getche_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(qwrit)
+0001:000073b0  __qwrite_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(fsync)
+0001:00007430  fsync_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(heapen)
+0001:00007440* _heapenable_
+0002:000007d0  ___heap_enabled
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(nheapmin)
+0001:00007450* _nheapshrink_
+0001:00007450* _heapshrink_
+0001:00007500  __nheapshrink_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(nheapunl)
+0001:00007610  __UnlinkNHeap_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(minreal)
+0002:00019684  ___minreal
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(amblksiz)
+0002:000007d4  __amblksiz
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(sbrk)
+0001:00007670  __brk_
+0001:00007760  sbrk_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(wctomb)
+0001:00007840  wctomb_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(itoa)
+0001:00007870+ utoa_
+0001:000078c0  itoa_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(strupr)
+0001:000078f0  _strupr_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(noefgfmt)
+0002:000007d8  ___EFG_printf
+0002:000007dc* ___EFG_scanf
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(lltoa)
+0001:00007920  ulltoa_
+0001:00007980* lltoa_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(ltoa)
+0001:000079b0  ultoa_
+0001:00007a00* ltoa_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(mbisdbcs)
+0002:000007e0  ___IsDBCS
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(mbislead)
+0001:00007a30* _ismbblead_
+0002:00019688  ___MBCSIsTable
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(dpmihost)
+0001:00007a50  __DPMI_hosted_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(doserror)
+0001:00007ae8  __doserror_
+0001:00007afb* __doserror1_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(nrealloc)
+0001:00007b10* _nrealloc_
+0001:00007b10  realloc_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(iomodtty)
+0001:00007bb0  __ChkTTYIOMode_
+0001:00007bf0* __IOMode_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(filedos)
+0001:00007c10* _dos_close_
+0001:00007c20  _dos_commit_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(alphabet)
+0002:00000330  ___Alphabet
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(mbinit)
+0001:00007c9a  __mbinit_
+0002:000007e8+ ___MBCodePage
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(nmsize)
+0001:00007d30  _nmsize_
+0001:00007d30* _msize_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(nexpand)
+0001:00007d40  _nexpand_
+0001:00007d40* _expand_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(getltdos)
+0001:00007db0  dos_get_dbcs_lead_table_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(getcpdos)
+0001:00007ee0  dos_get_code_page_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(_expand)
+0001:00007f90  __HeapManager_expand_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(intdx386)
+0001:000080d0  intdosx_
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(inirmsel)
+0002:0001978c  __ExtenderRealModeSelector
+Module: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib(int386xa)
+0001:00008238* __int386x_
+0001:000082a1  _DoINTR_
+
+
+                        +----------------------+
+                        |   Imported Symbols   |
+                        +----------------------+
+
+Symbol                              Module
+======                              ======
+
+
+
+                        +--------------------+
+                        |   Libraries Used   |
+                        +--------------------+
+
+/home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2///lib386/dos/clib3r.lib
+
+
+                        +-----------------------+
+                        |   Linker Statistics   |
+                        +-----------------------+
+
+Stack size:  00010000 (65536.)
+Memory size:  00031db3 (204211.)
+Entry point address: 0001:00003828
+Stub file: /home/bitvision/GAMES/DOSBOX/DEVLINUX/open-watcom-2//binl64/wstub.exe
+Link time: 00:00.94

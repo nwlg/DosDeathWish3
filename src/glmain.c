@@ -1,0 +1,142 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include "main.h"
+#include "glmain.h"
+#include "gslgame.h"
+#include "video.h"
+#include "actors.h"
+#include "map.h"
+#include "sound.h"
+
+unsigned char gameStatus;
+unsigned char gameSubStatus;
+
+unsigned char lookAtDirection; // 0 North, 1 East, 2 South , 3 West
+unsigned char masterMapLocationX;
+unsigned char masterMapLocationY;
+unsigned long protaWorldX;    // bits 0-7 fraction (8 bits), bits 8-25 int (24 bits)
+unsigned long protaWorldY;    // bits 0-7 fraction (8 bits), bits 8-25 int (24 bits)
+
+unsigned char streetStart;       // on the main map  X or Y depending on lookatDirection
+unsigned char streetEnd;
+unsigned short streetEndPixels;
+
+unsigned char minimapLayersStatus;  //bit 0->prota
+
+unsigned char updateRequests;   // bit0->1 request update minimap, bit1->1 update prota minimapLayerStatus
+                                // bit2->1 turn +90, bit3->1 turn -90
+
+unsigned char controllerStatus;
+unsigned char previousControllerStatus;
+unsigned char protaActorIndex;
+
+void initStatusAndSubStatus() {
+  gameStatus = 0;
+  gameSubStatus = 0;
+}
+
+void nextStatus() {
+  gameStatus++;
+  gameSubStatus = 0;
+}
+void nextSubStatus() { gameSubStatus++; }
+
+void gameLogicMain() {
+  // read controls
+  previousControllerStatus=controllerStatus;
+  controllerStatus = getControllerStatus();
+
+  // based on gameStatus
+  switch (gameStatus) {
+  case GAMESTATUS_INTRO:
+    gameLogicIntro();
+    break;
+  case GAMESTATUS_MENU:
+    gameLogicMenu();
+    break;
+  case GAMESTATUS_GAME:
+    gameLogicGame();
+    break;
+  case GAMESTATUS_EXIT:
+    gameLogicExit();
+    // break is not needed in here.
+  default:
+    printf("gameStatus not found!\n");
+    exit(1);
+  }
+}
+
+void gameLogicIntro() {
+  set_video_mode(0X13);
+  loadSprites();
+
+  //load mastermap
+  masterMap = loadBinaryFile("bin\\map\\mmap.raw",MASTER_MAP_WIDTH*MASTER_MAP_HEIGHT);
+  //load mapresources
+  initMapResources();
+  previousControllerStatus=0;
+
+  fullMiniMapBitmapOnRam = (unsigned char *)malloc(MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH*MINI_MAP_ONMEMORY_BITMAP_PIXELS_HEIGHT);
+  initFirstTimeOnMemoryBitmapMiniMap();
+
+  initSound();
+  musicReplayerEnabled = 1;
+
+  nextStatus();
+}
+
+void gameLogicMenu() {
+  // based on gameSubStatus
+  nextStatus();
+}
+
+void gameLogicGame() {
+  // based on gameSubStatus
+  switch (gameSubStatus) {
+  case GAMESUBSTATUS_GAME_INIT:
+    gameSubstatus_Game_Init();
+    break;
+  case GAMESUBSTATUS_GAME_STARTSTAGE:
+    gameSubstatus_Game_StartStage();
+    break;
+  case GAMESUBSTATUS_GAME_STARTSCREEN:
+    gameSubstatus_Game_StartScreen();
+    break;
+  case GAMESUBSTATUS_GAME_MAINLOOP:
+    gameSubstatus_Game_MainLoop();
+    break;
+  case GAMESUBSTATUS_GAME_ENDSCREEN:
+    gameSubstatus_Game_EndScreen();
+    break;
+  case GAMESUBSTATUS_GAME_ENDSTAGE:
+    gameSubstatus_Game_EndStage();
+    break;
+  case GAMESUBSTATUS_GAME_EXIT:
+    gameSubstatus_Game_Exit();
+    break;
+  default:
+    printf("gameSubStatus not found!\n");
+    exit(1);
+  }
+}
+
+void gameLogicExit() {
+  // based on gameSubStatus
+  printf("Ending game flawless.\n");
+  printf("%i ticks.\n", ticks);
+  exit(0);
+}
+
+unsigned char getControllerStatus() {
+  unsigned char scan_code;
+  _asm {
+      in al, 60h        // Leer el puerto del teclado
+      mov scan_code, al // Guardar el código de escaneo
+      jmp end           // Saltar al final
+no_data:
+      mov scan_code, 0  // Establecer scan_code a 0
+end:
+  }
+  return scan_code;
+}
+

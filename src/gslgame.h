@@ -1,0 +1,30 @@
+#ifndef GSLGAME_H
+#define GSLGAME_H
+
+#define GAMESUBSTATUS_GAME_INIT         0
+#define GAMESUBSTATUS_GAME_STARTSTAGE   1
+#define GAMESUBSTATUS_GAME_STARTSCREEN  2
+#define GAMESUBSTATUS_GAME_MAINLOOP     3
+#define GAMESUBSTATUS_GAME_ENDSCREEN    4
+#define GAMESUBSTATUS_GAME_ENDSTAGE     5
+#define GAMESUBSTATUS_GAME_EXIT         6
+
+
+void gameSubstatus_Game_Init();
+void gameSubstatus_Game_StartStage();
+void gameSubstatus_Game_StartScreen();
+void gameSubstatus_Game_MainLoop();
+void gameSubstatus_Game_EndScreen();
+void gameSubstatus_Game_EndStage();
+void gameSubstatus_Game_Exit();
+
+
+
+void updateAllActors();
+void paintSpritesOnScreenMemoryBuffer();
+void updateScrollLogic();
+void processUpdateRequest();
+void updateProtaWorldLocation();
+void updateMasterMapLocation();
+void getReadyProtaAtStreetLocationAndSetScreenScroll();
+#endif

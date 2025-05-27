@@ -1,0 +1,33 @@
+{
+    "files.associations": {
+        "video.h": "c",
+        "stdio.h": "c",
+        "actors.h": "c",
+        "glmain.h": "c",
+        "stdlib.h": "c",
+        "protal.h": "c",
+        "ene0l.h": "c",
+        "main.h": "c",
+        "array": "c",
+        "hash_map": "c",
+        "deque": "c",
+        "list": "c",
+        "string": "c",
+        "unordered_map": "c",
+        "vector": "c",
+        "string_view": "c",
+        "initializer_list": "c",
+        "cstdint": "c",
+        "compare": "c",
+        "atomic": "c",
+        "string.h": "c",
+        "map.h": "c",
+        "algorithm": "c"
+    },
+    "C_Cpp.default.cStandard": "c89",
+    "C_Cpp.codeAnalysis.clangTidy.enabled": false,
+    "C_Cpp.errorSquiggles": "enabled",
+    "C_Cpp.default.includePath": [
+        "/home/bitvision/GAMES/DOSBOX/DEV/OPEN_WATCOM_2/WATCOM/H"
+    ]
+}
