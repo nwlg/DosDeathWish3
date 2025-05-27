@@ -6,9 +6,9 @@ LINK=wcl386
 #LFLAGS=
 
 
-all: engine.exe
+all: ddw3.exe
 
-engine.exe: $(OBJ)
+ddw3.exe: $(OBJ)
     $(LINK) $(OBJ) -fe=ddw3.exe -l=dos4g -fm=symbols.txt -d2
 #-Wl,@options.txt
 
