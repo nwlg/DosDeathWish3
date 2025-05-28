@@ -1,4 +1,5 @@
 #include "map.h"
+#include "main.h"
 #include "glmain.h"
 #include "video.h"
 #include <string.h>
@@ -432,3 +433,73 @@ void updateProtaBlinkOnMiniMap() {
   minimapLayersStatus = (minimapLayersStatus & 0xFE) |
                         (!(minimapLayersStatus & 0x01)); // oposite b0
 }
+
+
+void copy_rotated_map_portion_plus90(unsigned char *dest, unsigned char *src, int src_x, int src_y, int dest_x, int dest_y, int copy_width, int copy_height){
+  int y,x;
+  int dest_pixel_x, dest_pixel_y;
+
+  // Copiar píxel por píxel con rotación de 90 grados hacia la derecha
+  dest_pixel_y = dest_y;
+  dest_pixel_x = dest_x;
+  src_x=src_x+8;
+  src_y=src_y+8;
+  for (x = src_x + copy_width - 1; x >= src_x; x--) {
+    for (y = src_y; y < src_y + copy_height;y++) {
+          dest[dest_pixel_y * (320+64) + dest_pixel_x] = src[y * MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH + x];
+          dest_pixel_x++;
+    }
+    dest_pixel_y++;
+    dest_pixel_x = dest_x;
+  }
+}
+
+
+void copy_rotated_map_portion_minus90(unsigned char *dest, unsigned char *src, int src_x, int src_y, int dest_x, int dest_y, int copy_width, int copy_height){
+  int y,x;
+  int dest_pixel_x, dest_pixel_y;
+
+  // Copiar píxel por píxel con rotación de 90 grados hacia la derecha
+  dest_pixel_y = dest_y;
+  dest_pixel_x = dest_x;
+  src_x=src_x+8;
+  src_y=src_y+8;
+  for (x = src_x; x < src_x + copy_width; x++) {
+    for (y = src_y + copy_height - 1; y >= src_y ;y--) {
+          dest[dest_pixel_y * (320+64) + dest_pixel_x] = src[y * MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH + x];
+          dest_pixel_x++;
+    }
+    dest_pixel_y++;
+    dest_pixel_x = dest_x;
+  }
+}
+
+
+
+// Función para copiar n bytes desde src (en orden inverso) a dst (en orden ascendente)
+void reverse_memcpy(void *dst, const void *src, unsigned short n) {
+    unsigned short i;
+
+    unsigned char *d = (unsigned char *)dst;           // Puntero al destino
+    const unsigned char *s = (const unsigned char *)src; // Puntero al origen
+    s += n - 1;                                       // Mover src al final
+
+    for (i = 0; i < n; i++) {
+        d[i] = s[-i]; // Copiar desde el final de src hacia atrás
+    }
+}
+
+
+void paint4x4SquareAtMiniMapXY(unsigned char column, unsigned char row, unsigned char color){
+  int x,y;
+  
+  unsigned char *ptr = frameBufferOnRam+32+(160 - 14)+(384*150) + row*4*384 + column*4;
+  memset(ptr, color, 4);
+  ptr=ptr+384;
+  memset(ptr, color, 4);
+  ptr=ptr+384;
+  memset(ptr, color, 4);
+  ptr=ptr+384;
+  memset(ptr, color, 4);
+}
+

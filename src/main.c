@@ -11,6 +11,7 @@
 
 unsigned char ticks;
 unsigned char musicReplayerEnabled;
+long bytes_read;
 
 /*
 Game Screen:
@@ -61,4 +62,52 @@ int main(void) {
   }
 
   return 0;
+}
+
+// bytes_read is populated
+// if size = 0 , calculates size
+unsigned char *loadBinaryFile(const char *binaryFilePath, int size) {
+
+  FILE *file;
+  unsigned char *tmpbuffer;
+  
+
+  file = fopen(binaryFilePath, "rb");
+  if (file == NULL) {
+    printf("Error al abrir el archivo\n");
+    return NULL;
+  }
+
+  if (size==0) { // if size param is ==0, we reckong file size
+    if (fseek(file, 0, SEEK_END) != 0) {
+      printf("Error: cannot move the end of the file\n");
+      fclose(file);
+      return NULL; // Error en fseek
+    }
+
+    // Obtener la posición (tamaño del archivo)
+    size = ftell(file);
+
+    fseek(file, 0, SEEK_SET);
+  }
+
+  // Asignar memoria dinámica para el buffer
+  tmpbuffer = (unsigned char *)malloc(size);
+  if (tmpbuffer == NULL) {
+    printf("Error al asignar memoria\n");
+    fclose(file);
+    return NULL;
+  }
+
+  // Leer el archivo en el buffer
+  bytes_read = fread(tmpbuffer, 1, size, file);
+  if (bytes_read != size) {
+    printf("Error al leer el archivo\n");
+    free(tmpbuffer);
+    fclose(file);
+    return NULL;
+  }
+
+  fclose(file);
+  return tmpbuffer;
 }

@@ -25,5 +25,9 @@ void getReadyStreet();
 void initFirstTimeOnMemoryBitmapMiniMap();
 void updateDetailMiniMapOnScreenByLookAtDirection();
 void updateProtaBlinkOnMiniMap();
+void reverse_memcpy(void *dst, const void *src, unsigned short n);
+void copy_rotated_map_portion_plus90(unsigned char *dest, unsigned char *src, int src_x, int src_y, int dest_x, int dest_y, int copy_width, int copy_height);
+void copy_rotated_map_portion_minus90(unsigned char *dest, unsigned char *src, int src_x, int src_y, int dest_x, int dest_y, int copy_width, int copy_height);
+void paint4x4SquareAtMiniMapXY(unsigned char column, unsigned char row, unsigned char color);
 
 #endif

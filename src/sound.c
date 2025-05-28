@@ -1,6 +1,7 @@
 
 #include "sound.h"
-#include "video.h"
+#include "map.h"
+#include "main.h"
 #include <conio.h>
 #include <stdio.h>
 #include <stdlib.h>
