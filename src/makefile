@@ -1,5 +1,5 @@
 # Makefile para Open Watcom
-OBJ=main.o video.o actors.o glmain.o gslgame.o protal.o ene0l.o map.o sound.o collisio.o
+OBJ=obj/main.o obj/video.o obj/actors.o obj/glmain.o obj/gslgame.o obj/logic/protal.o obj/logic/ene0l.o obj/map.o obj/sound.o obj/collisio.o
 CC=wcc386
 CFLAGS=-od 
 LINK=wcl386
@@ -9,41 +9,41 @@ LINK=wcl386
 all: ddw3.exe
 
 ddw3.exe: $(OBJ)
-    $(LINK) $(OBJ) -fe=ddw3.exe -l=dos4g -fm=symbols.txt -d2
-#-Wl,@options.txt
+    $(LINK) $(OBJ) -fe=ddw3.exe -l=dos4g
+#-d2 -Wl,@options.txt -fm=symbols.txt
 
-main.o: main.c video.h actors.h
-    $(CC) $(CFLAGS) main.c
+obj/main.o: main.c
+    $(CC) $(CFLAGS) $< -fo=$@
 
-video.o: video.c video.h
-    $(CC) $(CFLAGS) video.c
+obj/video.o: video.c
+    $(CC) $(CFLAGS) $< -fo=$@
 
-actors.o: actors.c actors.h
-    $(CC) $(CFLAGS) actors.c
+obj/actors.o: actors.c
+    $(CC) $(CFLAGS) $< -fo=$@
 
-glmain.o: glmain.c glmain.h
-    $(CC) $(CFLAGS) glmain.c
+obj/glmain.o: glmain.c
+    $(CC) $(CFLAGS) $< -fo=$@
 
-gslgame.o: gslgame.c gslgame.h
-    $(CC) $(CFLAGS) gslgame.c
+obj/gslgame.o: gslgame.c
+    $(CC) $(CFLAGS) $< -fo=$@
 
-protal.o: logic/protal.c actors.h
-    $(CC) $(CFLAGS) logic/protal.c
+obj/logic/protal.o: logic/protal.c
+    $(CC) $(CFLAGS) $< -fo=$@
 
-ene0l.o: logic/ene0l.c actors.h
-    $(CC) $(CFLAGS) logic/ene0l.c
+obj/logic/ene0l.o: logic/ene0l.c
+    $(CC) $(CFLAGS) $< -fo=$@
 
-map.o: map.c map.h
-    $(CC) $(CFLAGS) map.c
+obj/map.o: map.c
+    $(CC) $(CFLAGS) $< -fo=$@
 
-sound.o: sound.c sound.h
-    $(CC) $(CFLAGS) sound.c
+obj/sound.o: sound.c
+    $(CC) $(CFLAGS) $< -fo=$@
 
-collisio.o: collisio.c collisio.h
-    $(CC) $(CFLAGS) collisio.c
+obj/collisio.o: collisio.c
+    $(CC) $(CFLAGS) $< -fo=$@
 
-clean:
-    rm *.o 
+clean: .SYMBOLIC
+    rm obj/*.o obj/logic/*.o 
 	rm *.exe
-	rm *.err
-    rm symbols*.txt
+	rm *.err logic/*.err
+#    rm symbols*.txt
