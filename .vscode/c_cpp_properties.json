@@ -4,7 +4,7 @@
             "name": "Linux",
             "includePath": [
                 "${workspaceFolder}/**",
-                "${workspaceFolder}/../WATCOM/H/**"
+                "${workspaceFolder}/../../open-watcom-2/h/**"
             ],
             "defines": [],
             "compilerPath": "/usr/bin/clang",

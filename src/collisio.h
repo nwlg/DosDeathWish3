@@ -4,5 +4,7 @@
 
 extern unsigned char actorsSortByStreetX[MAX_NUMBER_ACTORS];
 
+void initActorsSortByStreetXArray();
+void sortAndGetNewActorsSortByStreetX();
 
 #endif

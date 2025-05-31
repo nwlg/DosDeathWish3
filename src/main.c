@@ -7,7 +7,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
+#include "collisio.h"
+#include <dos.h>
+#include <time.h>
 
 unsigned char ticks;
 unsigned char musicReplayerEnabled;
@@ -26,7 +28,58 @@ void waitNFrames(int frames) {
   }
 }
 
+void printSortedActors() {
+  int i;
+  printf("Actores ordenados por posición X:\n");
+  for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
+      unsigned char idx = actorsSortByStreetX[i];
+      printf("Índice: %d, Id: %d, X: %d\n", idx, actorList[idx].Id, actorList[idx].X.Xbytes.X);
+  }
+}
+
+unsigned long get_bios_ticks() {
+  union REGS regs;
+  regs.w.ax = 0x0000; // Función 0x00 de int 0x1A: obtener ticks
+  int386(0x1A, &regs, &regs);
+  return ((unsigned long)regs.w.cx << 16) | regs.w.dx;
+}
+
+
 int main(void) {
+  int i;
+  unsigned long start,end;
+  double time_taken;
+//////
+  actorList[0].Id = 3; actorList[0].X.Xbytes.X = 30;  // Habilitado, X=30
+  actorList[1].Id = 0; actorList[1].X.Xbytes.X = 10;  // Deshabilitado, X=10
+  actorList[2].Id = 2; actorList[2].X.Xbytes.X = 20;  // Habilitado, X=20
+  actorList[3].Id = 5; actorList[3].X.Xbytes.X = 50;  // Habilitado, X=50
+  actorList[4].Id = 0; actorList[4].X.Xbytes.X = 40;  // Deshabilitado, X=40
+
+  // Inicializar el arreglo de índices
+  initActorsSortByStreetXArray();
+
+  // Medir el tiempo de ejecución de sortAndGetNewActorsSortByStreetX
+  start = get_bios_ticks();
+  for (i = 0; i < 1000; i++) {
+    sortAndGetNewActorsSortByStreetX();
+  }
+  end = get_bios_ticks();
+
+  // Calcular el tiempo en segundos
+  time_taken = ((double)(end - start)) / CLOCKS_PER_SEC;
+
+  // Imprimir el resultado del ordenamiento
+  printSortedActors();
+
+  time_taken = ((double)(end - start)) / 18.2 / 1000.0;
+  // Imprimir el tiempo de ejecución
+  printf("Tiempo de ejecución de sortAndGetNewActorsSortByStreetX: %f segundos\n", time_taken);
+
+//////////
+
+
+  return 0;
 
   ticks = 0;
   musicReplayerEnabled = 0;

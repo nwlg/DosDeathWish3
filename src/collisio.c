@@ -6,15 +6,23 @@
 unsigned char actorsSortByStreetX[MAX_NUMBER_ACTORS];
 
 int compare(const void* a, const void* b) {
-    int left = *(const int*)a;
-    int right = *(const int*)b;
-    if (actorList[left].Id==0) {
+    unsigned char left = *(const unsigned char*)a;
+    unsigned char right = *(const unsigned char*)b;
+
+    if (actorList[left].Id == 0 && actorList[right].Id == 0) {
+        return 0;
+    }
+    if (actorList[left].Id == 0) {
         return 1;
     }
-    if (actorList[left].X.Xbytes.X<actorList[right].X.Xbytes.X) {
+    if (actorList[right].Id == 0) {
         return -1;
     }
-    if (actorList[left].X.Xbytes.X>actorList[right].X.Xbytes.X) {
+    // Ambos habilitados, comparar X
+    if (actorList[left].X.Xbytes.X < actorList[right].X.Xbytes.X) {
+        return -1;
+    }
+    if (actorList[left].X.Xbytes.X > actorList[right].X.Xbytes.X) {
         return 1;
     }
     return 0;
@@ -28,5 +36,5 @@ void initActorsSortByStreetXArray(){
 }
 
 void sortAndGetNewActorsSortByStreetX(){
-        qsort(actorsSortByStreetX, MAX_NUMBER_ACTORS, sizeof(unsigned short), compare);
+        qsort(actorsSortByStreetX, MAX_NUMBER_ACTORS, sizeof(unsigned char), compare);
 }
