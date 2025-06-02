@@ -36,5 +36,15 @@ void initActorsSortByStreetXArray(){
 }
 
 void sortAndGetNewActorsSortByStreetX(){
-        qsort(actorsSortByStreetX, MAX_NUMBER_ACTORS, sizeof(unsigned char), compare);
+    int i;
+    qsort(actorsSortByStreetX, MAX_NUMBER_ACTORS, sizeof(unsigned char), compare);
+    //assign to actors
+    i=0;
+    while (actorList[actorsSortByStreetX[i]].Id!=0){
+         actorList[actorsSortByStreetX[i]].IndexAtActorsSortByStreetX = i;
+         i++;
+    }
+     if (i<MAX_NUMBER_ACTORS) {
+         actorList[actorsSortByStreetX[i]].IndexAtActorsSortByStreetX = 0xFF;
+     }
 }

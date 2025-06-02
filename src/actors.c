@@ -118,6 +118,7 @@ unsigned char addActor(unsigned char actorType, unsigned short X,
   actorList[i].KillLogic = actorDefaultByType[actorType].KillLogic;
   actorList[i].SpriteId = actorDefaultByType[actorType].SpriteId;
   actorList[i].Life = actorDefaultByType[actorType].Life;
+  actorList[i].IndexAtActorsSortByStreetX = 0;
   actorList[i].LogicUpdate = actorDefaultByType[actorType].LogicUpdate;
   actorList[i].UpdateScenes = actorDefaultByType[actorType].UpdateScenes;
   actorList[i].LogicInit = actorDefaultByType[actorType].LogicInit;

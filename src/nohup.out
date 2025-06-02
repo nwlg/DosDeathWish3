@@ -1,0 +1,4 @@
+LOG: Early LOG Init complete
+LOG: "" is not a valid value for variable: configuration tool theme.
+It might now be reset to the default value: 
+No path chosen by user, exiting

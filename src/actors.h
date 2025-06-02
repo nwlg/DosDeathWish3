@@ -96,6 +96,7 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
   unsigned char Parameter0;   // Passed on creation
   unsigned char Counter0;
   unsigned char Counter1;
+  unsigned char IndexAtActorsSortByStreetX; // actorsSortByStreetX sorted , so index indicates where this actor is located on the street
 
   void (*LogicInit)(int i);
   void (*LogicUpdate)(int i);

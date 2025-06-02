@@ -33,7 +33,7 @@ void printSortedActors() {
   printf("Actores ordenados por posición X:\n");
   for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
       unsigned char idx = actorsSortByStreetX[i];
-      printf("Índice: %d, Id: %d, X: %d\n", idx, actorList[idx].Id, actorList[idx].X.Xbytes.X);
+      printf("Índice: %d, Id: %d, X: %d Location: %d\n", idx, actorList[idx].Id, actorList[idx].X.Xbytes.X, actorList[idx].IndexAtActorsSortByStreetX);
   }
 }
 
@@ -46,24 +46,26 @@ unsigned long get_bios_ticks() {
 
 
 int main(void) {
+//////
   int i;
   unsigned long start,end;
   double time_taken;
-//////
-  actorList[0].Id = 3; actorList[0].X.Xbytes.X = 30;  // Habilitado, X=30
-  actorList[1].Id = 0; actorList[1].X.Xbytes.X = 10;  // Deshabilitado, X=10
-  actorList[2].Id = 2; actorList[2].X.Xbytes.X = 20;  // Habilitado, X=20
-  actorList[3].Id = 5; actorList[3].X.Xbytes.X = 50;  // Habilitado, X=50
-  actorList[4].Id = 0; actorList[4].X.Xbytes.X = 40;  // Deshabilitado, X=40
+
+  cleanActors();
+  actorList[0].Id = 3; actorList[0].X.Xbytes.X = 30; actorList[0].IndexAtActorsSortByStreetX=255;
+  actorList[1].Id = 0; actorList[1].X.Xbytes.X = 10; actorList[1].IndexAtActorsSortByStreetX=255;
+  actorList[2].Id = 2; actorList[2].X.Xbytes.X = 20; actorList[2].IndexAtActorsSortByStreetX=255;
+  actorList[3].Id = 5; actorList[3].X.Xbytes.X = 50; actorList[3].IndexAtActorsSortByStreetX=255;
+  actorList[4].Id = 0; actorList[4].X.Xbytes.X = 40; actorList[4].IndexAtActorsSortByStreetX=255;
 
   // Inicializar el arreglo de índices
   initActorsSortByStreetXArray();
 
   // Medir el tiempo de ejecución de sortAndGetNewActorsSortByStreetX
   start = get_bios_ticks();
-  for (i = 0; i < 1000; i++) {
+  //for (i = 0; i < 1000; i++) {
     sortAndGetNewActorsSortByStreetX();
-  }
+  //}
   end = get_bios_ticks();
 
   // Calcular el tiempo en segundos
@@ -75,11 +77,11 @@ int main(void) {
   time_taken = ((double)(end - start)) / 18.2 / 1000.0;
   // Imprimir el tiempo de ejecución
   printf("Tiempo de ejecución de sortAndGetNewActorsSortByStreetX: %f segundos\n", time_taken);
+  return 0;
 
 //////////
 
 
-  return 0;
 
   ticks = 0;
   musicReplayerEnabled = 0;

@@ -47,3 +47,4 @@ clean: .SYMBOLIC
 	rm *.exe
 	rm *.err logic/*.err
 #    rm symbols*.txt
+
