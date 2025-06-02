@@ -11,9 +11,12 @@
 #include <dos.h>
 #include <time.h>
 
+#include <conio.h>
+
 unsigned char ticks;
 unsigned char musicReplayerEnabled;
 long bytes_read;
+unsigned char keyPressed;
 
 /*
 Game Screen:
@@ -45,8 +48,45 @@ unsigned long get_bios_ticks() {
 }
 
 
-int main(void) {
-//////
+void __interrupt __far my_keyboard_handler(void) {  
+  unsigned char temp,k;
+
+  k = inp(0x60); // Leer código de escaneo del teclado
+  // clear buffer
+  outp(0x61, (temp = inp(0x61)) | 0x80);
+  outp(0x61, temp);
+
+  //keyPressed = k;
+  if ((k & 0x80)==0) {
+    keyPressed = k & 0x7f;
+  } else {
+    keyPressed = 0;
+  }
+  
+  // Enviar EOI al PIC  
+  outp(0x20, 0x20);
+}
+
+                             
+int main(void) {  
+  void (__interrupt __far *prev_int_09)();
+
+  bytes_read=0;
+  prev_int_09 = _dos_getvect( 0x09);
+  _asm{
+    int 3
+  }
+  _dos_setvect(0x09,my_keyboard_handler);
+
+  // while (bytes_read!=255) {
+  //   if(bytes_read!=0){
+  //     printf("%d\n",bytes_read);
+  //   }
+  // }
+
+ 
+
+/*
   int i;
   unsigned long start,end;
   double time_taken;
@@ -79,8 +119,7 @@ int main(void) {
   printf("Tiempo de ejecución de sortAndGetNewActorsSortByStreetX: %f segundos\n", time_taken);
   return 0;
 
-//////////
-
+*/
 
 
   ticks = 0;
@@ -116,6 +155,7 @@ int main(void) {
     ticks++;
   }
 
+  _dos_setvect( 0x1c, prev_int_09 );
   return 0;
 }
 

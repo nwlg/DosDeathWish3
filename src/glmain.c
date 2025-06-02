@@ -45,6 +45,7 @@ void gameLogicMain() {
   // read controls
   previousControllerStatus=controllerStatus;
   controllerStatus = getControllerStatus();
+  printf("%x\n",controllerStatus);
 
   // based on gameStatus
   switch (gameStatus) {
@@ -128,6 +129,7 @@ void gameLogicExit() {
 }
 
 unsigned char getControllerStatus() {
+/*
   unsigned char scan_code;
   _asm {
       in al, 60h        // Leer el puerto del teclado
@@ -137,6 +139,8 @@ no_data:
       mov scan_code, 0  // Establecer scan_code a 0
 end:
   }
-  return scan_code;
+
+  return scan_code;*/
+  return keyPressed;
 }
 
