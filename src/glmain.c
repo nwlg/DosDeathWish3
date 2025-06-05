@@ -45,7 +45,7 @@ void gameLogicMain() {
   // read controls
   previousControllerStatus=controllerStatus;
   controllerStatus = getControllerStatus();
-  printf("%x\n",controllerStatus);
+  //printf("%x\n",controllerStatus);
 
   // based on gameStatus
   switch (gameStatus) {

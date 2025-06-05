@@ -44,7 +44,7 @@ obj/collisio.o: collisio.c
 
 clean: .SYMBOLIC
     rm obj/*.o obj/logic/*.o 
-	rm *.exe
+	rm ddw3.exe
 	rm *.err logic/*.err
 #    rm symbols*.txt
 

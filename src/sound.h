@@ -1,6 +1,8 @@
 #ifndef SOUND_H
 #define SOUND_H
 
+#define SOUND_ENABLE  1   //0 false
+
 
 // Sfx stuff
 

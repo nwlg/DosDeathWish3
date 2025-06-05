@@ -22,11 +22,12 @@ SampleData samplesSfx[2];          // Tamaño del samples
 
 //load samples
 void loadSamples(){
+#if SOUND_ENABLE==1
   samplesSfx[0].buffer=loadBinaryFile("bin\\sample0.raw",0);
   samplesSfx[0].size = bytes_read;
   samplesSfx[1].buffer=loadBinaryFile("bin\\sample1.raw",0);
   samplesSfx[1].size = bytes_read;
-
+#endif
 }
 
 void stopSample(){
@@ -48,6 +49,7 @@ unsigned char dspRead() {
 
 // reset DSP
 int dspReset() {
+#if SOUND_ENABLE==1
   outp(SB_RESET_PORT, 1);
   delay(10); // Espera breve
   outp(SB_RESET_PORT, 0);
@@ -55,6 +57,9 @@ int dspReset() {
       return 1; // Reset exitoso
   }
   return 0;
+#else
+  return 1;
+#endif
 }
 
 // set sample freq
@@ -94,6 +99,7 @@ void setupDMA(unsigned char *buffer, unsigned int length) {
 
 // plays sample
 void playSample(unsigned char sampleNumber) {
+#if SOUND_ENABLE==1  
   unsigned char *buffer = samplesSfx[sampleNumber].buffer;
   unsigned int sample_size = samplesSfx[sampleNumber].size;
   
@@ -108,6 +114,7 @@ void playSample(unsigned char sampleNumber) {
   dspWrite(0x00); // Mode: mono , no header
   dspWrite((sample_size - 1) & 0xFF);       // lower length
   dspWrite(((sample_size - 1) >> 8) & 0xFF); // hi length
+#endif
 }
 
 
@@ -149,6 +156,7 @@ void opl_writeB(unsigned char reg, unsigned char val) {
 }
 
 void initSound() {
+#if SOUND_ENABLE==1
   unsigned long data_offset;
   unsigned long opl2Freq;
     
@@ -178,11 +186,12 @@ void initSound() {
     printf("Opl3 vgm detected!\n");
     opl_writeB(0x05, 0x01);
   }
-
+#endif
 }
 
 // to be called per frame
 void playThatFunkyMusic() {
+#if SOUND_ENABLE==1
   unsigned char cmd;
   unsigned char reg;
   unsigned char val;
@@ -222,4 +231,5 @@ void playThatFunkyMusic() {
   }
 
   current_music_tic = current_music_tic - MUSIC_TICKS_PER_FRAME;
+#endif
 }

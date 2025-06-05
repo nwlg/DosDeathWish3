@@ -56,26 +56,33 @@ void __interrupt __far my_keyboard_handler(void) {
   outp(0x61, (temp = inp(0x61)) | 0x80);
   outp(0x61, temp);
 
-  //keyPressed = k;
-  if ((k & 0x80)==0) {
-    keyPressed = k & 0x7f;
-  } else {
-    keyPressed = 0;
-  }
+
+  keyPressed = k;
+  // if ((k & 0x80)==0) {
+  //   keyPressed = k & 0x7f;
+  // } else {
+  //   keyPressed = 0;
+  // }
   
   // Enviar EOI al PIC  
   outp(0x20, 0x20);
 }
 
-                             
+
+/*
+#######                                                           
+#       #    # ##### #####  #   #    #####   ####  # #    # ##### 
+#       ##   #   #   #    #  # #     #    # #    # # ##   #   #   
+#####   # #  #   #   #    #   #      #    # #    # # # #  #   #   
+#       #  # #   #   #####    #      #####  #    # # #  # #   #   
+#       #   ##   #   #   #    #      #      #    # # #   ##   #   
+####### #    #   #   #    #   #      #       ####  # #    #   #   
+*/                           
 int main(void) {  
   void (__interrupt __far *prev_int_09)();
 
   bytes_read=0;
   prev_int_09 = _dos_getvect( 0x09);
-  _asm{
-    int 3
-  }
   _dos_setvect(0x09,my_keyboard_handler);
 
   // while (bytes_read!=255) {
@@ -155,7 +162,7 @@ int main(void) {
     ticks++;
   }
 
-  _dos_setvect( 0x1c, prev_int_09 );
+  _dos_setvect( 0x09, prev_int_09 );
   return 0;
 }
 

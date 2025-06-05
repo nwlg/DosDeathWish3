@@ -1,8 +1,12 @@
 #!/bin/bash
 ../TOOLS/getPalette.sh dashboard.bmp
 rm bitmap.bin
-python3 ../TOOLS/getBitmap.py dashboard.bmp
-python3 ../TOOLS/getBitmap.py enemy0_sprites.bmp
-python3 ../TOOLS/getBitmap.py prota_sprites.bmp
+python3 ../tools/getBitmap.py dashboard.bmp
+python3 ../tools/getBitmap.py prota_running_shooting.bmp
+python3 ../tools/getBitmap.py prota_dying.bmp
+python3 ../tools/getBitmap.py enemy0_running_shooting.bmp
+python3 ../tools/getBitmap.py enemy0_dying.bmp
+python3 ../tools/getBitmap.py enemy1_walking_hitting.bmp
+python3 ../tools/getBitmap.py enemy1_dying.bmp
 
 
