@@ -104,6 +104,17 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
   void (*UpdateScenes)(int i);
 } Actor;
 
+
+
+/*
+ #####  ######  ######  ### ####### #######     #####   #####  ####### #     # #######  #####  
+#     # #     # #     #  #     #    #          #     # #     # #       ##    # #       #     # 
+#       #     # #     #  #     #    #          #       #       #       # #   # #       #       
+ #####  ######  ######   #     #    #####       #####  #       #####   #  #  # #####    #####  
+      # #       #   #    #     #    #                # #       #       #   # # #             # 
+#     # #       #    #   #     #    #          #     # #     # #       #    ## #       #     # 
+ #####  #       #     # ###    #    #######     #####   #####  ####### #     # #######  #####
+*/
 #define PROTA_STILL_LEFT 0
 #define PROTA_RUN_LEFT_0 1
 #define PROTA_RUN_LEFT_1 2
@@ -125,6 +136,11 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ENEMY0_RUN_RIGHT_0 17
 #define ENEMY0_RUN_RIGHT_1 18
 #define ENEMY0_RUN_RIGHT_2 19
+
+
+
+
+
 
 // Directions 1=Up, 2=Down, 3=Left, 4=Right
 #define ACTOR_IDLE 0

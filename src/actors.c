@@ -7,8 +7,15 @@
 #include <stdint.h>
 
 
-unsigned char ProtaScenes[30 * 40 * 14];
-unsigned char Enemy0Scenes[31 * 40 * 6];
+unsigned char Prota_Dying_Scenes[40*320];
+unsigned char Prota_Running_Shooting_Scenes[31*720];
+
+unsigned char Enemy0_Dying_Scenes[40*240];
+unsigned char Enemy0_Running_Shooting_Scenes[31*400];
+
+unsigned char Enemy1_Dying_Scenes[40*240];
+unsigned char Enemy1_Walking_Hitting_Scenes[31*640];
+
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
@@ -23,26 +30,27 @@ ActorInitDefault actorDefaultByType[3] = {
 };
 
 SpriteInfo spriteInfoList[20] = {
-    {30, 40, ProtaScenes + (30 * 40 * 0), -15, -20, &commonShape},
-    {30, 40, ProtaScenes + (30 * 40 * 1), -15, -20, &commonShape},
-    {30, 40, ProtaScenes + (30 * 40 * 2), -15, -20, &commonShape},
-    {30, 40, ProtaScenes + (30 * 40 * 3), -15, -20, &commonShape},
-    {30, 40, ProtaScenes + (30 * 40 * 4), -15, -20, &commonShape},
-    {30, 40, ProtaScenes + (30 * 40 * 5), -15, -20, &commonShape},
-    {30, 40, ProtaScenes + (30 * 40 * 6), -15, -20, &commonShape},
-    {30, 40, ProtaScenes + (30 * 40 * 7), -15, -20, &commonShape},
-    {30, 40, ProtaScenes + (30 * 40 * 8), -15, -20, &commonShape},
-    {30, 40, ProtaScenes + (30 * 40 * 9), -15, -20, &commonShape},
-    {30, 40, ProtaScenes + (30 * 40 * 10), -15, -20, &commonShape},
-    {30, 40, ProtaScenes + (30 * 40 * 11), -15, -20, &commonShape},
-    {30, 40, ProtaScenes + (30 * 40 * 12), -15, -20, &commonShape},
-    {30, 40, ProtaScenes + (30 * 40 * 13), -15, -20, &commonShape},
-    {31, 40, Enemy0Scenes + (31 * 40 * 0), -15, -20, &commonShape},
-    {31, 40, Enemy0Scenes + (31 * 40 * 1), -15, -20, &commonShape},
-    {31, 40, Enemy0Scenes + (31 * 40 * 2), -15, -20, &commonShape},
-    {31, 40, Enemy0Scenes + (31 * 40 * 3), -15, -20, &commonShape},
-    {31, 40, Enemy0Scenes + (31 * 40 * 4), -15, -20, &commonShape},
-    {31, 40, Enemy0Scenes + (31 * 40 * 5), -15, -20, &commonShape}};
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 0), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 1), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 2), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 3), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 4), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 5), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 6), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 7), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 8), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 9), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 10), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 11), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 12), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 13), -15, -20, &commonShape},
+    
+    {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 0), -15, -20, &commonShape},
+    {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 1), -15, -20, &commonShape},
+    {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 2), -15, -20, &commonShape},
+    {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 3), -15, -20, &commonShape},
+    {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 4), -15, -20, &commonShape},
+    {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 5), -15, -20, &commonShape}};
 
 void loadFile(char *filename, unsigned char *dest) {
   FILE *file;
@@ -65,8 +73,14 @@ void loadFile(char *filename, unsigned char *dest) {
 }
 
 void loadSprites() {
-  loadFile("bin\\prota.raw", ProtaScenes);
-  loadFile("bin\\enemy0.raw", Enemy0Scenes);
+  loadFile("bin\\pro_0.raw", Prota_Dying_Scenes);
+  loadFile("bin\\pro_1.raw", Prota_Running_Shooting_Scenes);
+
+  loadFile("bin\\ene0_0.raw", Enemy0_Dying_Scenes);
+  loadFile("bin\\ene0_1.raw", Enemy0_Running_Shooting_Scenes);
+
+  loadFile("bin\\ene1_0.raw", Enemy1_Dying_Scenes);
+  loadFile("bin\\ene1_1.raw", Enemy1_Walking_Hitting_Scenes);
 }
 
 void cleanActors() {
