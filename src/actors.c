@@ -29,7 +29,7 @@ ActorInitDefault actorDefaultByType[3] = {
      &enemy0KillLogic, &enemy0UpdateScenesLogic} // ACTOR_ENEMY0_ID
 };
 
-SpriteInfo spriteInfoList[20] = {
+SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 0), -15, -20, &commonShape},
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 1), -15, -20, &commonShape},
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 2), -15, -20, &commonShape},
@@ -45,12 +45,27 @@ SpriteInfo spriteInfoList[20] = {
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 12), -15, -20, &commonShape},
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 13), -15, -20, &commonShape},
     
-    {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 0), -15, -20, &commonShape},
-    {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 1), -15, -20, &commonShape},
-    {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 2), -15, -20, &commonShape},
-    {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 3), -15, -20, &commonShape},
-    {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 4), -15, -20, &commonShape},
-    {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 5), -15, -20, &commonShape}};
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 14), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 15), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 16), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 17), -15, -20, &commonShape},
+
+    {40, 40, Prota_Dying_Scenes + (40 * 40 * 0), -20, -20, &commonShape},
+    {40, 40, Prota_Dying_Scenes + (40 * 40 * 1), -20, -20, &commonShape},
+    {40, 40, Prota_Dying_Scenes + (40 * 40 * 2), -20, -20, &commonShape},
+    {40, 40, Prota_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
+    {40, 40, Prota_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
+    {40, 40, Prota_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
+    {40, 40, Prota_Dying_Scenes + (40 * 40 * 6), -20, -20, &commonShape},
+    {40, 40, Prota_Dying_Scenes + (40 * 40 * 7), -20, -20, &commonShape}
+
+    // {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 0), -15, -20, &commonShape},
+    // {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 1), -15, -20, &commonShape},
+    // {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 2), -15, -20, &commonShape},
+    // {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 3), -15, -20, &commonShape},
+    // {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 4), -15, -20, &commonShape},
+    // {31, 40, Enemy0_Running_Shooting_Scenes + (31 * 40 * 5), -15, -20, &commonShape}
+    };
 
 void loadFile(char *filename, unsigned char *dest) {
   FILE *file;

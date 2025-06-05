@@ -130,6 +130,22 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define PROTA_RUN_RIGHT_4 12
 #define PROTA_RUN_RIGHT_5 13
 
+#define PROTA_SHOOTING_LEFT_0 14
+#define PROTA_SHOOTING_LEFT_1 15
+#define PROTA_SHOOTING_RIGHT_0 16
+#define PROTA_SHOOTING_RIGHT_1 17
+
+#define PROTA_HURT_LEFT_0 18
+#define PROTA_HURT_LEFT_1 19
+#define PROTA_HURT_RIGHT_0 20
+#define PROTA_HURT_RIGHT_1 21
+#define PROTA_DYING_LEFT_0 22
+#define PROTA_DYING_LEFT_1 23
+#define PROTA_DYING_RIGHT_0 24
+#define PROTA_DYING_RIGHT_1 25
+
+
+
 #define ENEMY0_RUN_LEFT_0 14
 #define ENEMY0_RUN_LEFT_1 15
 #define ENEMY0_RUN_LEFT_2 16
@@ -152,8 +168,11 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_PROTA_ID 1
 #define ACTOR_ENEMY0_ID 2
 
+
+#define NUMBER_OF_SPRITE_SCENES   26
+
 extern Actor actorList[MAX_NUMBER_ACTORS];
-extern SpriteInfo spriteInfoList[20];
+extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
 // SpriteId, Life, CollisionCfg, LogicUpdate, KillLogic, UpdateScenes
 extern ActorInitDefault actorDefaultByType[3];
 
