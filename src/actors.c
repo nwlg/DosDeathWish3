@@ -1,6 +1,7 @@
 #include "actors.h"
 #include "glmain.h"
 #include "logic/ene0l.h"
+#include "logic/ene1l.h"
 #include "logic/protal.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -20,13 +21,15 @@ unsigned char Enemy1_Walking_Hitting_Scenes[31*640];
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
-ActorInitDefault actorDefaultByType[3] = {
+ActorInitDefault actorDefaultByType[4] = {
     {PROTA_STILL_RIGHT, 10, 0, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // ACTOR_PROTA_ID
     {ENEMY0_RUN_RIGHT_0, 10, 0, &enemy0LogicInit, &enemy0LogicUpdate,
-     &enemy0KillLogic, &enemy0UpdateScenesLogic} // ACTOR_ENEMY0_ID
+     &enemy0KillLogic, &enemy0UpdateScenesLogic}, // ACTOR_ENEMY0_ID
+    {ENEMY1_WALKING_RIGHT_0, 10, 0, &enemy1LogicInit, &enemy1LogicUpdate,
+     &enemy1KillLogic, &enemy1UpdateScenesLogic}, // ACTOR_ENEMY1_ID 
 };
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {

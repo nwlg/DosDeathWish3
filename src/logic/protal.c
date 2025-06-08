@@ -51,7 +51,7 @@ void protaLogicUpdate(int i) {
     sampleNumber = sampleNumber + (ticks & 0x01); // 0 or 1
     playSample(sampleNumber);
     // TODO:
-    addActor(ACTOR_ENEMY0_ID, (unsigned short)(currentMapPivot - 10), ACTOR_Y,
+    addActor(ACTOR_ENEMY1_ID, (unsigned short)(currentMapPivot - 10), ACTOR_Y,
              (unsigned char)(rand() % 0x80));
   } else { // stop
     // set right looking at
