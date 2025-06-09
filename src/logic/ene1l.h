@@ -1,6 +1,16 @@
 #ifndef ENE1L_H
 #define ENE1L_H
 
+#define STATUS_ENE1_WALKING         0
+#define STATUS_ENE1_HITTING_0       1
+#define STATUS_ENE1_HITTING_1       2
+#define STATUS_ENE1_HITTING_COOLDOWN  3
+
+#define ENE1_MAX_STEPS 149
+#define ENE1_SPEED 0x0100
+
+#define ENE1_HITTING_FRAMES 5
+
 void enemy1LogicInit(int i);
 
 void enemy1LogicUpdate(int i);
@@ -10,5 +20,7 @@ void enemy1KillLogic(int i);
 void enemy1UpdateScenesLogic(int i);
 
 void enemy1UpdateScenesLogicCore(int i);
+
+unsigned char checkIfCollides(int i);
 
 #endif

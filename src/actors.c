@@ -206,6 +206,9 @@ void updateActorLocationBasedOnSpeed(int actorIndex) {
   unsigned long tmp3bytes;
   signed long tmpSpeed2bytes;
 
+  if (actorList[actorIndex].Moving==0){
+    return;
+  }
   // Y
   actorList[actorIndex].Y.Yword =
       actorList[actorIndex].Y.Yword + actorList[actorIndex].SpeedY.SpeedYWord;

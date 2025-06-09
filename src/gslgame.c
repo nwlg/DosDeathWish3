@@ -6,6 +6,7 @@
 #include "video.h"
 #include <stdlib.h>
 #include <time.h>
+#include "collisio.h"
 
 void gameSubstatus_Game_Init() {
   lookAtDirection = INITIAL_LOOKAT;
@@ -52,6 +53,14 @@ void gameSubstatus_Game_StartScreen() {
 #     # #     # ### #     #    ####### ####### ####### #
 */
 void gameSubstatus_Game_MainLoop() {
+
+  initActorsSortByStreetXArray();
+  sortAndGetNewActorsSortByStreetX();
+
+  // printf("%d",
+  // actorsSortByStreetX[actorList[protaActorIndex].IndexAtActorsSortByStreetX + 1]);
+  // printf("\n");
+
   updateAllActors();
 
   updateScrollLogic();
@@ -60,6 +69,7 @@ void gameSubstatus_Game_MainLoop() {
   updateMasterMapLocation();
   paintSpritesOnScreenMemoryBuffer();
   processUpdateRequest();
+
   
   // printf("lkAt=%d sStart=%d sEnd=%d mMapX=%d mMapY=%d pX=%d pWX=%d pWY=%d sEPxl=%d\n",
   //        lookAtDirection, streetStart, streetEnd, masterMapLocationX,
