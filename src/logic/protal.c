@@ -50,9 +50,7 @@ void protaLogicUpdate(int i) {
              previousControllerStatus != SCAN_SPACE) {
     sampleNumber = sampleNumber + (ticks & 0x01); // 0 or 1
     playSample(sampleNumber);
-    // TODO:
-    addActor((ticks & 0x01) + ACTOR_ENEMY0_ID, (unsigned short)(currentMapPivot - 10), ACTOR_Y,
-             (unsigned char)(rand() % 0x80));
+    // TODO: fire your cannons!
   } else { // stop
     // set right looking at
     if (actorList[i].Direction == ACTOR_RIGHT) {
@@ -66,22 +64,6 @@ void protaLogicUpdate(int i) {
     actorSetSpeedX(i, 0);
 
   }
-
-  /*
-    actorList[i].Counter0--;
-    if (actorList[i].Counter0 == 0) {
-      // Reset
-      actorList[i].Counter0 = PROTA_MAX_STEPS;
-      if (actorList[i].Direction == ACTOR_RIGHT) {
-        actorList[i].Direction = ACTOR_LEFT;
-        actorSetSpeedX(i, -PROTA_SPEED-actorList[i].Parameter0);
-      } else {
-        actorList[i].Direction = ACTOR_RIGHT;
-        actorSetSpeedX(i, PROTA_SPEED+actorList[i].Parameter0);
-      }
-      protaUpdateScenesLogicCore(i);//refresh sprite inmediatly
-    }
-      */
 }
 
 void protaKillLogic(int i) {}

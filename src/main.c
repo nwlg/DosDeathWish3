@@ -87,50 +87,8 @@ int main(void) {
 
   // Seed the random number generator
   srand((unsigned int)time(NULL));
-
-  // while (bytes_read!=255) {
-  //   if(bytes_read!=0){
-  //     printf("%d\n",bytes_read);
-  //   }
-  // }
-
- 
-
-/*
-  int i;
-  unsigned long start,end;
-  double time_taken;
-
-  cleanActors();
-  actorList[0].Id = 3; actorList[0].X.Xbytes.X = 30; actorList[0].IndexAtActorsSortByStreetX=255;
-  actorList[1].Id = 0; actorList[1].X.Xbytes.X = 10; actorList[1].IndexAtActorsSortByStreetX=255;
-  actorList[2].Id = 2; actorList[2].X.Xbytes.X = 20; actorList[2].IndexAtActorsSortByStreetX=255;
-  actorList[3].Id = 5; actorList[3].X.Xbytes.X = 50; actorList[3].IndexAtActorsSortByStreetX=255;
-  actorList[4].Id = 0; actorList[4].X.Xbytes.X = 40; actorList[4].IndexAtActorsSortByStreetX=255;
-
-  // Inicializar el arreglo de índices
-  initActorsSortByStreetXArray();
-
-  // Medir el tiempo de ejecución de sortAndGetNewActorsSortByStreetX
-  start = get_bios_ticks();
-  //for (i = 0; i < 1000; i++) {
-    sortAndGetNewActorsSortByStreetX();
-  //}
-  end = get_bios_ticks();
-
-  // Calcular el tiempo en segundos
-  time_taken = ((double)(end - start)) / CLOCKS_PER_SEC;
-
-  // Imprimir el resultado del ordenamiento
-  printSortedActors();
-
-  time_taken = ((double)(end - start)) / 18.2 / 1000.0;
-  // Imprimir el tiempo de ejecución
-  printf("Tiempo de ejecución de sortAndGetNewActorsSortByStreetX: %f segundos\n", time_taken);
-  return 0;
-
-*/
-
+  // Let's try not to use much this rand() stuff. Just initializing stuff, so shouldn't be called per frame
+  // TODO: create our own randomizing system
 
   ticks = 0;
   musicReplayerEnabled = 0;

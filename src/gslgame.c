@@ -291,7 +291,6 @@ void spawnActors()
   int i;
 
   i=rand()%500;
-  printf("i=%d\n", i);
   if (i < 2)
   {
     direction = ACTOR_LEFT + ((ticks >>1) & 0x01); // 3 or 4
@@ -299,16 +298,14 @@ void spawnActors()
     {
       if (currentMapPivot < streetEndPixels - 160 - 32)
       {
-        //addActor((ticks & 0x01) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y, direction);
-        addActor(ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y, direction);
+        addActor((ticks & 0x01) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y, direction);
       }
     }
     else
     {
       if (currentMapPivot > 32)
       {
-        //addActor((ticks & 0x01) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y, direction);
-        addActor(ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y, direction);
+        addActor((ticks & 0x01) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y, direction);
       }
     }
   }

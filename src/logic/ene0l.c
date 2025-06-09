@@ -15,7 +15,6 @@ void enemy0LogicInit(int i) {
     actorList[i].SpriteId = ENEMY0_RUN_LEFT_0;
     actorSetSpeedX(i, -ENE0_SPEED-(rand() % 0x80));
   }
-
 }
 
 void enemy0LogicUpdate(int i) {
