@@ -27,4 +27,6 @@ void processUpdateRequest();
 void updateProtaWorldLocation();
 void updateMasterMapLocation();
 void getReadyProtaAtStreetLocationAndSetScreenScroll();
+
+void spawnActors();
 #endif

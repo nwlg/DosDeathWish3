@@ -1,31 +1,25 @@
 #include "ene0l.h"
 #include "../actors.h"
 #include "../main.h"
+#include <stdlib.h>
 
-#define ENE0_MAX_STEPS 149
 #define ENE0_SPEED 0x0100
 
 void enemy0LogicInit(int i) {
   actorList[i].Moving = 1;
-  actorList[i].Direction = ACTOR_RIGHT;
-  actorList[i].Counter0 = ENE0_MAX_STEPS;
-  actorSetSpeedX(i, ENE0_SPEED+actorList[i].Parameter0 );
+  actorList[i].Direction = actorList[i].Parameter0;
+  if (actorList[i].Direction==ACTOR_RIGHT) {
+    actorList[i].SpriteId = ENEMY0_RUN_RIGHT_0;
+    actorSetSpeedX(i, ENE0_SPEED+ (rand() % 0x80));
+  } else {
+    actorList[i].SpriteId = ENEMY0_RUN_LEFT_0;
+    actorSetSpeedX(i, -ENE0_SPEED-(rand() % 0x80));
+  }
+
 }
 
 void enemy0LogicUpdate(int i) {
-  actorList[i].Counter0--;
-  if (actorList[i].Counter0 == 0) {
-    // Reset
-    actorList[i].Counter0 = ENE0_MAX_STEPS;
-    if (actorList[i].Direction == ACTOR_RIGHT) {
-      actorList[i].Direction = ACTOR_LEFT;
-      actorSetSpeedX(i, -ENE0_SPEED-actorList[i].Parameter0);
-    } else {
-      actorList[i].Direction = ACTOR_RIGHT;
-      actorSetSpeedX(i, ENE0_SPEED+actorList[i].Parameter0);
-    }
-    enemy0UpdateScenesLogicCore(i);//refresh sprite inmediatly
-  }
+  
 }
 
 void enemy0KillLogic(int i) {}

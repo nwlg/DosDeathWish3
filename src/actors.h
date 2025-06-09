@@ -19,6 +19,8 @@ void updateActorLocationBasedOnSpeed(int actorIndex);
 
 void updateSpriteScene(int actorIndex);
 
+void discardActorNotInbounds(int actorIndex);
+
 #define MAX_NUMBER_ACTORS 20
 
 typedef struct {
@@ -41,7 +43,7 @@ typedef struct {
 typedef struct {
   unsigned char SpriteId;
   unsigned char Life;
-  unsigned char CollisionCfg;
+  unsigned char ControlCfg;
   void (*LogicInit)(int i);
   void (*LogicUpdate)(int i);
   void (*KillLogic)(int i);
@@ -91,7 +93,8 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
   unsigned char SpriteId;
   unsigned char AnimCnt;
   unsigned char Life;         // 0=Kill the actor
-  unsigned char CollisionCfg; // 
+  unsigned char ControlCfg;   //if set 
+                              //bit 0->Actor destroyed out of screen limits 
   unsigned char Direction;    // 1=Up, 2=Down, 3=Left, 4=Right
   unsigned char Parameter0;   // Passed on creation
   unsigned char Counter0;

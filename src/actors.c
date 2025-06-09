@@ -1,5 +1,6 @@
 #include "actors.h"
 #include "glmain.h"
+#include "video.h"
 #include "logic/ene0l.h"
 #include "logic/ene1l.h"
 #include "logic/protal.h"
@@ -7,16 +8,14 @@
 #include <stdlib.h>
 #include <stdint.h>
 
+unsigned char Prota_Dying_Scenes[40 * 320];
+unsigned char Prota_Running_Shooting_Scenes[31 * 720];
 
-unsigned char Prota_Dying_Scenes[40*320];
-unsigned char Prota_Running_Shooting_Scenes[31*720];
+unsigned char Enemy0_Dying_Scenes[40 * 240];
+unsigned char Enemy0_Running_Shooting_Scenes[31 * 400];
 
-unsigned char Enemy0_Dying_Scenes[40*240];
-unsigned char Enemy0_Running_Shooting_Scenes[31*400];
-
-unsigned char Enemy1_Dying_Scenes[40*240];
-unsigned char Enemy1_Walking_Hitting_Scenes[31*640];
-
+unsigned char Enemy1_Dying_Scenes[40 * 240];
+unsigned char Enemy1_Walking_Hitting_Scenes[31 * 640];
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
@@ -26,10 +25,10 @@ ActorInitDefault actorDefaultByType[4] = {
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // ACTOR_PROTA_ID
-    {ENEMY0_RUN_RIGHT_0, 10, 0, &enemy0LogicInit, &enemy0LogicUpdate,
+    {ENEMY0_RUN_RIGHT_0, 10, 0x01, &enemy0LogicInit, &enemy0LogicUpdate,
      &enemy0KillLogic, &enemy0UpdateScenesLogic}, // ACTOR_ENEMY0_ID
-    {ENEMY1_WALKING_RIGHT_0, 10, 0, &enemy1LogicInit, &enemy1LogicUpdate,
-     &enemy1KillLogic, &enemy1UpdateScenesLogic}, // ACTOR_ENEMY1_ID 
+    {ENEMY1_WALKING_RIGHT_0, 10, 0x01, &enemy1LogicInit, &enemy1LogicUpdate,
+     &enemy1KillLogic, &enemy1UpdateScenesLogic}, // ACTOR_ENEMY1_ID
 };
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
@@ -47,7 +46,7 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 11), -15, -20, &commonShape},
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 12), -15, -20, &commonShape},
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 13), -15, -20, &commonShape},
-    
+
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 14), -15, -20, &commonShape},
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 15), -15, -20, &commonShape},
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 16), -15, -20, &commonShape},
@@ -104,15 +103,16 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 2), -20, -20, &commonShape},
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
-    {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape}
-    };
+    {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape}};
 
-void loadFile(char *filename, unsigned char *dest) {
+void loadFile(char *filename, unsigned char *dest)
+{
   FILE *file;
   size_t fileSize;
 
   file = fopen(filename, "rb");
-  if (file == NULL) {
+  if (file == NULL)
+  {
     printf("Error opening file %s\n", filename);
     exit(1);
   }
@@ -127,7 +127,8 @@ void loadFile(char *filename, unsigned char *dest) {
   fclose(file);
 }
 
-void loadSprites() {
+void loadSprites()
+{
   loadFile("bin\\pro_0.raw", Prota_Dying_Scenes);
   loadFile("bin\\pro_1.raw", Prota_Running_Shooting_Scenes);
 
@@ -138,37 +139,43 @@ void loadSprites() {
   loadFile("bin\\ene1_1.raw", Enemy1_Walking_Hitting_Scenes);
 }
 
-void cleanActors() {
+void cleanActors()
+{
   int i;
-  for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
+  for (i = 0; i < MAX_NUMBER_ACTORS; i++)
+  {
     actorList[i].Id = 0;
   }
 }
 
-void cleanActorsButProta() {
+void cleanActorsButProta()
+{
   int i;
-  for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
-    if (i != protaActorIndex) {
+  for (i = 0; i < MAX_NUMBER_ACTORS; i++)
+  {
+    if (i != protaActorIndex)
+    {
       actorList[i].Id = 0;
     }
   }
 }
 
-
-
 unsigned char addActor(unsigned char actorType, unsigned short X,
-                       unsigned char Y, unsigned char Parameter0) {
+                       unsigned char Y, unsigned char Parameter0)
+{
   int i;
   void (*initFunction)(int i);
 
   i = 0;
 
   // Search for free slot
-  while (actorList[i].Id != 0 && i < MAX_NUMBER_ACTORS) {
+  while (actorList[i].Id != 0 && i < MAX_NUMBER_ACTORS)
+  {
     i++;
   }
 
-  if (i >= MAX_NUMBER_ACTORS) {
+  if (i >= MAX_NUMBER_ACTORS)
+  {
     printf("No more Actor slots available.\n");
     exit(1);
   }
@@ -183,7 +190,7 @@ unsigned char addActor(unsigned char actorType, unsigned short X,
   actorList[i].SpeedX.SpeedXWord = 0;
   actorList[i].SpeedY.SpeedYWord = 0;
   actorList[i].Parameter0 = Parameter0;
-  actorList[i].CollisionCfg = actorDefaultByType[actorType].CollisionCfg;
+  actorList[i].ControlCfg = actorDefaultByType[actorType].ControlCfg;
   actorList[i].KillLogic = actorDefaultByType[actorType].KillLogic;
   actorList[i].SpriteId = actorDefaultByType[actorType].SpriteId;
   actorList[i].Life = actorDefaultByType[actorType].Life;
@@ -201,18 +208,20 @@ unsigned char addActor(unsigned char actorType, unsigned short X,
 
 void destroyActor(int actorIndex) { actorList[actorIndex].Id = 0; }
 
-void updateActorLocationBasedOnSpeed(int actorIndex) {
+void updateActorLocationBasedOnSpeed(int actorIndex)
+{
   unsigned long tmpX;
   unsigned long tmp3bytes;
   signed long tmpSpeed2bytes;
 
-  if (actorList[actorIndex].Moving==0){
+  if (actorList[actorIndex].Moving == 0)
+  {
     return;
   }
   // Y
   actorList[actorIndex].Y.Yword =
       actorList[actorIndex].Y.Yword + actorList[actorIndex].SpeedY.SpeedYWord;
-  
+
   // X
   tmp3bytes = ((unsigned long)((unsigned long)((actorList[actorIndex].X.Xbytes.X << 8) | (unsigned long)actorList[actorIndex].X.Xbytes.Xdec)));
   tmpSpeed2bytes = (signed long)actorList[actorIndex].SpeedX.SpeedXWord;
@@ -223,22 +232,42 @@ void updateActorLocationBasedOnSpeed(int actorIndex) {
   actorList[actorIndex].X.Xbytes.X = (unsigned short)((tmpX >> 8) & 0x0000FFFF);
 }
 
-void actorSetSpeedX(int actorIndex, signed short speedX) {
+void actorSetSpeedX(int actorIndex, signed short speedX)
+{
   actorList[actorIndex].SpeedX.SpeedXWord = speedX;
 }
 
-void actorSetSpeedY(int actorIndex, signed short speedY) {
+void actorSetSpeedY(int actorIndex, signed short speedY)
+{
   actorList[actorIndex].SpeedY.SpeedYWord = speedY;
 }
 
 void actorSetSpeed(int actorIndex, signed short speedX,
-                   signed short speedY) {
+                   signed short speedY)
+{
   actorSetSpeedX(actorIndex, speedX);
   actorSetSpeedX(actorIndex, speedY);
 }
 
-void updateSpriteScene(int actorIndex) {
+// Beware of might be called and Actor.Id could be 0!
+void updateSpriteScene(int actorIndex)
+{
   void (*updateSpriteFunction)(int i);
-  updateSpriteFunction = actorList[actorIndex].UpdateScenes;
-  updateSpriteFunction(actorIndex);
+  if (actorList[actorIndex].Id != 0)
+  {
+    updateSpriteFunction = actorList[actorIndex].UpdateScenes;
+    updateSpriteFunction(actorIndex);
+  }
+}
+
+void discardActorNotInbounds(int actorIndex)
+{
+  if ((actorList[actorIndex].ControlCfg & 0x01) != 0)
+  {                                                                  // shall we check screen bounds?
+    if (actorList[actorIndex].X.Xbytes.X < (currentMapPivot - 10) || // check screen bounds
+        actorList[actorIndex].X.Xbytes.X > (currentMapPivot + 320 + 10))
+    { // remove from engine
+      actorList[actorIndex].Id = 0;
+    }
+  }
 }

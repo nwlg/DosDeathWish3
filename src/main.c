@@ -85,6 +85,9 @@ int main(void) {
   prev_int_09 = _dos_getvect( 0x09);
   _dos_setvect(0x09,my_keyboard_handler);
 
+  // Seed the random number generator
+  srand((unsigned int)time(NULL));
+
   // while (bytes_read!=255) {
   //   if(bytes_read!=0){
   //     printf("%d\n",bytes_read);
