@@ -31,7 +31,7 @@ void enemy1LogicUpdate(int i) {
 void enemy1KillLogic(int i) {}
 
 void enemy1UpdateScenesLogic(int i) {
-  // 3 scenes per side
+  // 6 scenes per side
   if ((ticks & 0x07) == 0) {
     enemy1UpdateScenesLogicCore(i);
   }
