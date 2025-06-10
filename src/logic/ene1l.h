@@ -8,8 +8,7 @@
 
 #define ENE1_MAX_STEPS 149
 #define ENE1_SPEED 0x0100
-
-#define ENE1_HITTING_FRAMES 5
+#define ENE1_HITTING_FRAMES 10
 
 void enemy1LogicInit(int i);
 

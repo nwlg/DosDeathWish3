@@ -8,7 +8,7 @@ void enemy1LogicInit(int i)
 {
   actorList[i].Moving = 1;
   actorList[i].Direction = actorList[i].Parameter0;
-  actorList[i].Counter0 = ENE1_MAX_STEPS;
+  // actorList[i].Counter0 = ENE1_MAX_STEPS;
   actorList[i].Status = STATUS_ENE1_WALKING;
   if (actorList[i].Direction == ACTOR_RIGHT)
   {

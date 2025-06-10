@@ -1,6 +1,16 @@
 #ifndef ENE0L_H
 #define ENE0L_H
 
+
+#define STATUS_ENE0_RUNNING         0
+#define STATUS_ENE0_BEFORE_SHOOTING 1
+#define STATUS_ENE0_SHOOTING        2
+#define STATUS_ENE0_AFTER_SHOOTING  3
+
+#define ENE0_SPEED 0x0100
+#define ENE0_MAX_STEPS 150
+#define ENE0_SHOOTING_FRAMES 10
+
 void enemy0LogicInit(int i);
 
 void enemy0LogicUpdate(int i);
