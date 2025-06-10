@@ -8,7 +8,6 @@
 #define STATUS_ENE0_AFTER_SHOOTING  3
 
 #define ENE0_SPEED 0x0100
-#define ENE0_MAX_STEPS 150
 #define ENE0_SHOOTING_FRAMES 10
 
 void enemy0LogicInit(int i);
