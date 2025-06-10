@@ -292,7 +292,7 @@ void spawnActors()
     direction = ACTOR_LEFT + ((ticks >>1) & 0x01); // 3 or 4
     if (direction == ACTOR_LEFT)
     {
-      if (currentMapPivot < streetEndPixels - 160 - 32)
+      if (currentMapPivot < streetEndPixels - 160 - 32 -32)
       {
         addActor((ticks & 0x01) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y, direction);
       }
