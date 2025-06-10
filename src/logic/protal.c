@@ -22,14 +22,14 @@ void protaLogicUpdate(int i) {
   unsigned char *theBuffer;
   unsigned int theSize;
 
-  if (controllerStatus == SCAN_RIGHT) {
+  if (controllerStatus == SCAN_RIGHT && actorList[i].X.Xbytes.X<=streetEndPixels+ACTOR_UPPER_STREET_MAX) {
     if (actorList[i].Direction == ACTOR_LEFT ||
         actorList[i].Direction == ACTOR_IDLE) {
       actorList[i].Direction = ACTOR_RIGHT;
       protaUpdateScenesLogicCore(i);
     }
     actorSetSpeedX(i, PROTA_SPEED);
-  } else if (controllerStatus == SCAN_LEFT) {
+  } else if (controllerStatus == SCAN_LEFT && actorList[i].X.Xbytes.X>=ACTOR_LOWER_STREET_MIN) {
     if (actorList[i].Direction == ACTOR_RIGHT ||
         actorList[i].Direction == ACTOR_IDLE) {
       actorList[i].Direction = ACTOR_LEFT;

@@ -21,6 +21,10 @@ void updateSpriteScene(int actorIndex);
 
 void discardActorNotInbounds(int actorIndex);
 
+unsigned char checkIfActorIsAboutToLeaveStreet(int actorIndex);
+
+void turnActorDirection(int actorIndex);
+
 #define MAX_NUMBER_ACTORS 20
 
 typedef struct {
@@ -207,6 +211,8 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 
 
 #define NUMBER_OF_SPRITE_SCENES   64
+#define ACTOR_LOWER_STREET_MIN    32+8
+#define ACTOR_UPPER_STREET_MAX    64+32+16
 
 extern Actor actorList[MAX_NUMBER_ACTORS];
 extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];

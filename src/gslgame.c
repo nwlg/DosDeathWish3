@@ -60,10 +60,6 @@ void gameSubstatus_Game_MainLoop()
   initActorsSortByStreetXArray();
   sortAndGetNewActorsSortByStreetX();
 
-  // printf("%d",
-  // actorsSortByStreetX[actorList[protaActorIndex].IndexAtActorsSortByStreetX + 1]);
-  // printf("\n");
-
   updateAllActors();
 
   updateScrollLogic();
@@ -290,7 +286,7 @@ void spawnActors()
   unsigned char direction;
   int i;
 
-  i=rand()%500;
+  i=rand()%300;
   if (i < 2)
   {
     direction = ACTOR_LEFT + ((ticks >>1) & 0x01); // 3 or 4
@@ -303,7 +299,7 @@ void spawnActors()
     }
     else
     {
-      if (currentMapPivot > 32)
+      if (currentMapPivot > 64)
       {
         addActor((ticks & 0x01) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y, direction);
       }

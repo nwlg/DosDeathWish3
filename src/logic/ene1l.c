@@ -25,6 +25,11 @@ void enemy1LogicInit(int i)
 void enemy1LogicUpdate(int i)
 {
 
+  if (checkIfActorIsAboutToLeaveStreet(i)==1){
+    turnActorDirection(i);
+    enemy1UpdateScenesLogicCore(i);
+  }
+
   actorList[i].Counter0--;
 
   switch (actorList[i].Status)

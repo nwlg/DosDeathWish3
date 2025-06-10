@@ -271,3 +271,18 @@ void discardActorNotInbounds(int actorIndex)
     }
   }
 }
+
+unsigned char checkIfActorIsAboutToLeaveStreet(int actorIndex)
+{
+  if (actorList[actorIndex].X.Xbytes.X<ACTOR_LOWER_STREET_MIN 
+   || actorList[actorIndex].X.Xbytes.X>streetEndPixels+ACTOR_UPPER_STREET_MAX){
+    return 1;
+   } else {
+    return 0;
+   } 
+}
+
+void turnActorDirection(int actorIndex){
+  actorList[actorIndex].Direction = (actorList[actorIndex].Direction == ACTOR_RIGHT) ? ACTOR_LEFT : ACTOR_RIGHT;
+  actorList[actorIndex].SpeedX.SpeedXWord = -actorList[actorIndex].SpeedX.SpeedXWord; // reverse speed
+}

@@ -18,7 +18,10 @@ void enemy0LogicInit(int i) {
 }
 
 void enemy0LogicUpdate(int i) {
-  
+  if (checkIfActorIsAboutToLeaveStreet(i)==1){
+    turnActorDirection(i);
+    enemy0UpdateScenesLogicCore(i);
+  }
 }
 
 void enemy0KillLogic(int i) {}
