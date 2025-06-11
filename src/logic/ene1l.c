@@ -1,8 +1,10 @@
 #include "ene1l.h"
+#include "protal.h"
 #include <stdlib.h>
 #include "../actors.h"
 #include "../main.h"
 #include "../collisio.h"
+#include "../glmain.h"
 
 void enemy1LogicInit(int i)
 {
@@ -47,6 +49,10 @@ void enemy1LogicUpdate(int i)
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)? ENEMY1_HITTING_RIGHT_1:ENEMY1_HITTING_LEFT_1;
       // Maybe play sound here
       // Make the other actor get hurt
+      // TODO: temporary code ... this guy doesn't just hurt prota
+      if (actorList[protaActorIndex].Status==STATUS_PROTA_PLAYER_CONTROL){
+        actorList[protaActorIndex].Status = STATUS_PROTA_HURT_START;
+      }
     }
     break;
 

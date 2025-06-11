@@ -199,11 +199,8 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 
 
 // Directions 1=Up, 2=Down, 3=Left, 4=Right
-#define ACTOR_IDLE 0
-#define ACTOR_UP 1
-#define ACTOR_DOWN 2
-#define ACTOR_LEFT 3
-#define ACTOR_RIGHT 4
+#define ACTOR_LEFT 0
+#define ACTOR_RIGHT 1
 
 #define ACTOR_PROTA_ID 1
 #define ACTOR_ENEMY0_ID 2
