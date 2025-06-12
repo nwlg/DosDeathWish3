@@ -8,5 +8,6 @@ python3 ../tools/getBitmap.py enemy0_running_shooting.bmp
 python3 ../tools/getBitmap.py enemy0_dying.bmp
 python3 ../tools/getBitmap.py enemy1_walking_hitting.bmp
 python3 ../tools/getBitmap.py enemy1_dying.bmp
+python3 ../tools/getBitmap.py milady.bmp
 
 

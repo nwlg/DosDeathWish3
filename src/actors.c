@@ -17,6 +17,8 @@ unsigned char Enemy0_Running_Shooting_Scenes[31 * 400];
 unsigned char Enemy1_Dying_Scenes[40 * 240];
 unsigned char Enemy1_Walking_Hitting_Scenes[31 * 640];
 
+unsigned char Milady_Walking_RaisingSkirt_Scenes[20 * 480];
+
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
@@ -103,7 +105,21 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 2), -20, -20, &commonShape},
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
-    {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape}};
+    {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
+  
+    {20, 40, Milady_Walking_RaisingSkirt_Scenes + (20 * 40 * 0), -20, -20, &commonShape},
+    {20, 40, Milady_Walking_RaisingSkirt_Scenes + (20 * 40 * 1), -20, -20, &commonShape},
+    {20, 40, Milady_Walking_RaisingSkirt_Scenes + (20 * 40 * 2), -20, -20, &commonShape},
+    {20, 40, Milady_Walking_RaisingSkirt_Scenes + (20 * 40 * 3), -20, -20, &commonShape},
+    {20, 40, Milady_Walking_RaisingSkirt_Scenes + (20 * 40 * 4), -20, -20, &commonShape},
+    {20, 40, Milady_Walking_RaisingSkirt_Scenes + (20 * 40 * 5), -20, -20, &commonShape},
+    {20, 40, Milady_Walking_RaisingSkirt_Scenes + (20 * 40 * 6), -20, -20, &commonShape},
+    {20, 40, Milady_Walking_RaisingSkirt_Scenes + (20 * 40 * 7), -20, -20, &commonShape},
+    {20, 40, Milady_Walking_RaisingSkirt_Scenes + (20 * 40 * 8), -20, -20, &commonShape},
+    {20, 40, Milady_Walking_RaisingSkirt_Scenes + (20 * 40 * 9), -20, -20, &commonShape},
+    {20, 40, Milady_Walking_RaisingSkirt_Scenes + (20 * 40 * 10), -20, -20, &commonShape},
+    {20, 40, Milady_Walking_RaisingSkirt_Scenes + (20 * 40 * 11), -20, -20, &commonShape}
+  };
 
 void loadFile(char *filename, unsigned char *dest)
 {
@@ -137,6 +153,8 @@ void loadSprites()
 
   loadFile("bin\\ene1_0.raw", Enemy1_Dying_Scenes);
   loadFile("bin\\ene1_1.raw", Enemy1_Walking_Hitting_Scenes);
+
+  loadFile("bin\\milady.raw", Milady_Walking_RaisingSkirt_Scenes);
 }
 
 void cleanActors()

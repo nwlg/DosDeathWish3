@@ -195,7 +195,18 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ENEMY1_DYING_RIGHT_1 62
 #define ENEMY1_DYING_RIGHT_2 63
 
-
+#define MILADY_WALKING_LEFT_0 64
+#define MILADY_WALKING_LEFT_1 65
+#define MILADY_WALKING_LEFT_2 66
+#define MILADY_WALKING_LEFT_3 67
+#define MILADY_RAISING_SKIRT_LEFT_0 68
+#define MILADY_RAISING_SKIRT_LEFT_1 69
+#define MILADY_WALKING_RIGHT_0 70
+#define MILADY_WALKING_RIGHT_1 71
+#define MILADY_WALKING_RIGHT_2 72
+#define MILADY_WALKING_RIGHT_3 73
+#define MILADY_RAISING_SKIRT_RIGHT_0 74
+#define MILADY_RAISING_SKIRT_RIGHT_1 75
 
 
 // Directions 1=Up, 2=Down, 3=Left, 4=Right
@@ -207,7 +218,7 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_ENEMY1_ID 3
 
 
-#define NUMBER_OF_SPRITE_SCENES   64
+#define NUMBER_OF_SPRITE_SCENES   76
 #define ACTOR_LOWER_STREET_MIN    32+8
 #define ACTOR_UPPER_STREET_MAX    64+32+16
 
