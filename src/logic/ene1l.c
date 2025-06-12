@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include "../actors.h"
 #include "../main.h"
-#include "../collisio.h"
+#include "../collision.h"
 #include "../glmain.h"
 
 void enemy1LogicInit(int i)

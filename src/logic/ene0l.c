@@ -1,4 +1,5 @@
 #include "ene0l.h"
+#include "protal.h"
 #include "../actors.h"
 #include "../main.h"
 #include <stdlib.h>
@@ -20,6 +21,8 @@ void enemy0LogicInit(int i) {
 }
 
 void enemy0LogicUpdate(int i) {
+  unsigned char index;
+
   if (checkIfActorIsAboutToLeaveStreet(i)==1){
     turnActorDirection(i);
     enemy0UpdateScenesLogicCore(i);
@@ -48,6 +51,13 @@ void enemy0LogicUpdate(int i) {
       actorList[i].Counter0 = ENE0_SHOOTING_FRAMES*2;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY0_SHOOTING_RIGHT_1 : ENEMY0_SHOOTING_LEFT_1;
       // TODO: fire your cannons!
+      index = getNextHittableActorIndex(i);
+      if (index != 255) // found hittable actor
+      {
+        if (actorList[index].Id==ACTOR_PROTA_ID){
+          actorList[index].Status = STATUS_PROTA_HURT_START;
+        }
+      }
     }
     break;
 

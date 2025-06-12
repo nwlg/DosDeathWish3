@@ -25,6 +25,10 @@ unsigned char checkIfActorIsAboutToLeaveStreet(int actorIndex);
 
 void turnActorDirection(int actorIndex);
 
+unsigned char getNextHittableActorIndex(int actorIndex);
+
+unsigned char checkHittableActorsAtActorsSortByStreetX(int indexAtActorsSortByStreetX, int actorIndex);
+
 #define MAX_NUMBER_ACTORS 20
 
 typedef struct {
@@ -104,7 +108,7 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
   unsigned char Counter0;
   unsigned char Counter1;
   unsigned char IndexAtActorsSortByStreetX; // actorsSortByStreetX sorted , so index indicates where this actor is located on the street
-
+  unsigned char HittableActors[5]; //255 means empty
   void (*LogicInit)(int i);
   void (*LogicUpdate)(int i);
   void (*KillLogic)(int i); // called when life is 0 (at UpdateAllActors??????)

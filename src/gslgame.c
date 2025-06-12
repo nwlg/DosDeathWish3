@@ -6,7 +6,7 @@
 #include "video.h"
 #include <stdlib.h>
 #include <time.h>
-#include "collisio.h"
+#include "collision.h"
 
 void gameSubstatus_Game_Init()
 {
@@ -286,7 +286,7 @@ void spawnActors()
   unsigned char direction;
   int i;
 
-  i=rand()%300;
+  i=rand()%400;
   if (i < 2)
   {
     direction = ACTOR_LEFT + ((ticks >>1) & 0x01); // 3 or 4
