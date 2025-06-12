@@ -7,7 +7,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "collisio.h"
+#include "collision.h"
 #include <dos.h>
 #include <time.h>
 

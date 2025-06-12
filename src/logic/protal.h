@@ -20,4 +20,5 @@ void protaUpdateScenesLogic(int i);
 
 void protaUpdateScenesLogicCore(int i);
 
+void protaPlayerControl(int i);
 #endif

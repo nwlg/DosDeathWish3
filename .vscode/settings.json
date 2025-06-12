@@ -1,5 +1,6 @@
 {
     "files.associations": {
+        "*.asm": "z80-macroasm",
         "video.h": "c",
         "stdio.h": "c",
         "actors.h": "c",
@@ -23,7 +24,8 @@
         "string.h": "c",
         "map.h": "c",
         "algorithm": "c",
-        "ctime": "c"
+        "ctime": "c",
+        "cstring": "c"
     },
     "C_Cpp.default.cStandard": "c89",
     "C_Cpp.codeAnalysis.clangTidy.enabled": false,
