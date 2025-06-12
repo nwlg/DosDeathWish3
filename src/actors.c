@@ -1,12 +1,14 @@
 #include "actors.h"
 #include "glmain.h"
 #include "video.h"
+#include "collision.h"
 #include "logic/ene0l.h"
 #include "logic/ene1l.h"
 #include "logic/protal.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
+#include <string.h>
 
 unsigned char Prota_Dying_Scenes[40 * 320];
 unsigned char Prota_Running_Shooting_Scenes[31 * 720];
@@ -29,6 +31,14 @@ ActorInitDefault actorDefaultByType[4] = {
      &enemy0KillLogic, &enemy0UpdateScenesLogic}, // ACTOR_ENEMY0_ID
     {ENEMY1_WALKING_RIGHT_0, 10, 0x01, &enemy1LogicInit, &enemy1LogicUpdate,
      &enemy1KillLogic, &enemy1UpdateScenesLogic}, // ACTOR_ENEMY1_ID
+};
+
+// HittableActors
+//  Prota is first entry and so on
+unsigned char hittableActorsByActor[5 * 3] = {
+    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, 255, 255, 255, // ACTOR_PROTA_ID
+    ACTOR_PROTA_ID, 255, 255, 255, 255,              // ACTOR_ENEMY0_ID
+    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, 255, 255, 255   // ACTOR_ENEMY1_ID
 };
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
@@ -199,6 +209,8 @@ unsigned char addActor(unsigned char actorType, unsigned short X,
   actorList[i].UpdateScenes = actorDefaultByType[actorType].UpdateScenes;
   actorList[i].LogicInit = actorDefaultByType[actorType].LogicInit;
 
+  memcpy(actorList[i].HittableActors, hittableActorsByActor + (5 * (actorType - 1)), 5);
+
   // Run init function
   initFunction = actorList[i].LogicInit;
   initFunction(i);
@@ -274,15 +286,86 @@ void discardActorNotInbounds(int actorIndex)
 
 unsigned char checkIfActorIsAboutToLeaveStreet(int actorIndex)
 {
-  if (actorList[actorIndex].X.Xbytes.X<ACTOR_LOWER_STREET_MIN 
-   || actorList[actorIndex].X.Xbytes.X>streetEndPixels+ACTOR_UPPER_STREET_MAX){
+  if (actorList[actorIndex].X.Xbytes.X < ACTOR_LOWER_STREET_MIN || actorList[actorIndex].X.Xbytes.X > streetEndPixels + ACTOR_UPPER_STREET_MAX)
+  {
     return 1;
-   } else {
+  }
+  else
+  {
     return 0;
-   } 
+  }
 }
 
-void turnActorDirection(int actorIndex){
+void turnActorDirection(int actorIndex)
+{
   actorList[actorIndex].Direction = (actorList[actorIndex].Direction == ACTOR_RIGHT) ? ACTOR_LEFT : ACTOR_RIGHT;
   actorList[actorIndex].SpeedX.SpeedXWord = -actorList[actorIndex].SpeedX.SpeedXWord; // reverse speed
+}
+
+// return actorList index or 255 (nothing hittable)
+unsigned char getNextHittableActorIndex(int actorIndex)
+{ // actorsSortByStreetX
+  int i;
+  unsigned char retVal;
+
+  if (actorList[actorIndex].Direction == ACTOR_RIGHT)
+  {
+    if (actorList[actorIndex].IndexAtActorsSortByStreetX == MAX_NUMBER_ACTORS - 1)
+    {
+      return 255;
+    }
+    i = actorList[actorIndex].IndexAtActorsSortByStreetX + 1;
+    while (i < MAX_NUMBER_ACTORS)
+    {
+      if (actorsSortByStreetX[i] == 255)
+      {
+        return 255;
+      }
+      if ((retVal = checkHittableActorsAtActorsSortByStreetX(i, actorIndex)) != 255)
+      {
+        return retVal; // actor index at actorList
+      }
+      i++;
+    }
+    return 255;
+  }
+  else
+  { // ACTOR_LEFT
+    if (actorList[actorIndex].IndexAtActorsSortByStreetX == 0)
+    {
+      return 255;
+    }
+    i = actorList[actorIndex].IndexAtActorsSortByStreetX - 1;
+    while (i>=0)
+    {
+      if (actorsSortByStreetX[i] == 255)
+      {
+        return 255;
+      }
+      if ((retVal = checkHittableActorsAtActorsSortByStreetX(i, actorIndex)) != 255)
+      {
+        return retVal; // actor index at actorList
+      }
+      i--;
+    }
+    return 255;
+  }
+}
+
+// return actorIndex at actorList-found, 255 - not found
+unsigned char checkHittableActorsAtActorsSortByStreetX(int indexAtActorsSortByStreetX, int actorIndex)
+{
+  int i;
+  // search for this actor type
+  // actorList[actorsSortByStreetX[indexAtActorsSortByStreetX]].Id
+  i = 0;
+  while (i < 5)
+  {
+    if (actorList[actorIndex].HittableActors[i] == actorList[actorsSortByStreetX[indexAtActorsSortByStreetX]].Id)
+    {
+      return actorsSortByStreetX[indexAtActorsSortByStreetX];
+    }
+    i++;
+  }
+  return 255;
 }
