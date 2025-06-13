@@ -56,6 +56,7 @@ void gameSubstatus_Game_StartScreen()
 */
 void gameSubstatus_Game_MainLoop()
 {
+  int i;
 
   initActorsSortByStreetXArray();
   sortAndGetNewActorsSortByStreetX();

@@ -26,8 +26,10 @@ void enemy1LogicInit(int i)
 
 void enemy1LogicUpdate(int i)
 {
+  unsigned char nextActorIndex;
 
-  if (checkIfActorIsAboutToLeaveStreet(i)==1){
+  if (checkIfActorIsAboutToLeaveStreet(i) == 1)
+  {
     turnActorDirection(i);
     enemy1UpdateScenesLogicCore(i);
   }
@@ -46,13 +48,11 @@ void enemy1LogicUpdate(int i)
     {
       actorList[i].Status = STATUS_ENE1_HITTING_1;
       actorList[i].Counter0 = ENE1_HITTING_FRAMES;
-      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)? ENEMY1_HITTING_RIGHT_1:ENEMY1_HITTING_LEFT_1;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY1_HITTING_RIGHT_1 : ENEMY1_HITTING_LEFT_1;
       // Maybe play sound here
-      // Make the other actor get hurt
-      // TODO: temporary code ... this guy doesn't just hurt prota
-      if (actorList[protaActorIndex].Status==STATUS_PROTA_PLAYER_CONTROL){
-        actorList[protaActorIndex].Status = STATUS_PROTA_HURT_START;
-      }
+      // Make the other actor hurt
+      nextActorIndex = actorList[i].Counter1;
+      actorList[nextActorIndex].Status = actorList[nextActorIndex].IAmHitStatus;
     }
     break;
 
@@ -61,7 +61,8 @@ void enemy1LogicUpdate(int i)
     {
       actorList[i].Status = STATUS_ENE1_HITTING_COOLDOWN;
       actorList[i].Counter0 = ENE1_HITTING_FRAMES * 3;
-      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)? ENEMY1_WALKING_RIGHT_1:ENEMY1_WALKING_LEFT_1;; // stand by
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY1_WALKING_RIGHT_1 : ENEMY1_WALKING_LEFT_1;
+      ; // stand by
     }
     break;
 
@@ -76,6 +77,36 @@ void enemy1LogicUpdate(int i)
         actorList[i].Moving = 1; // enable movement
       }
     }
+    break;
+
+  case STATUS_ENE1_HURT_START:
+    actorList[i].Moving = 0;
+    actorList[i].Status = STATUS_ENE1_HURT_0;
+    actorList[i].Counter0 = ENE1_HURT_FRAMES*2;
+    actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY1_DYING_RIGHT_0 : ENEMY1_DYING_LEFT_0;
+    break;
+
+  case STATUS_ENE1_HURT_0:
+    actorList[i].Counter0--;
+    if (actorList[i].Counter0 == 0)
+    {
+      actorList[i].Status = STATUS_ENE1_HURT_1;
+      actorList[i].Counter0 = ENE1_HURT_FRAMES*2;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY1_DYING_RIGHT_1 : ENEMY1_DYING_LEFT_1;
+    }
+    break;
+
+  case STATUS_ENE1_HURT_1:
+    actorList[i].Counter0--;
+    if (actorList[i].Counter0 == 0)
+    {
+      actorList[i].Status = STATUS_ENE1_DEAD;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY1_DYING_RIGHT_2 : ENEMY1_DYING_LEFT_2;
+    }
+    break;
+
+  case STATUS_ENE1_DEAD:
+    actorList[i].Life = 0;
     break;
   }
 }
@@ -119,33 +150,21 @@ unsigned char checkIfCollides(int i)
 {
   unsigned char nextActorIndex;
 
-  if (actorList[i].Direction == ACTOR_RIGHT)
+  nextActorIndex = getNextHittableActorIndex(i);
+  if (nextActorIndex != 255) // found hittable actor
   {
-    // not need to check bounds if IndexAtActorsSortByStreetX + 1 is larger than array size. We won't have so many active actors
-    nextActorIndex = actorsSortByStreetX[actorList[i].IndexAtActorsSortByStreetX + 1];
-  }
-  else
-  { //check left!
-    // check if actorList[i].IndexAtActorsSortByStreetX is 0!
-    nextActorIndex = (actorList[i].IndexAtActorsSortByStreetX == 0) ? 255 : actorsSortByStreetX[actorList[i].IndexAtActorsSortByStreetX - 1];
-  }
-
-  if (nextActorIndex != 255)
-  {
-    // there is another actor in the right
-    // check type
-    if (actorList[nextActorIndex].Id == ACTOR_PROTA_ID)
+    if (actorList[nextActorIndex].Id == ACTOR_ENEMY0_ID && ((rand()%100)!=1)){
+      return 0; // do not hit enemy0. It should not be always hit 
+    }
+    if (actorList[nextActorIndex].Life != 0 && getActorsDistanceAbs(i, nextActorIndex) < 20)
     {
-      // Actor hittable, let's check distance
-      if (getActorsDistanceAbs(i, nextActorIndex) < 20)
-      {
-        actorList[i].Status = STATUS_ENE1_HITTING_0;
-        actorList[i].Counter0 = ENE1_HITTING_FRAMES;
-        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)? 
-          ENEMY1_HITTING_RIGHT_0:ENEMY1_HITTING_LEFT_0;
-        actorList[i].Moving = 0; // stop moving
-        return 1;
-      }
+      actorList[i].Counter1 = nextActorIndex; // Use later. Write the index of the other actor for later 
+
+      actorList[i].Status = STATUS_ENE1_HITTING_0;
+      actorList[i].Counter0 = ENE1_HITTING_FRAMES;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY1_HITTING_RIGHT_0 : ENEMY1_HITTING_LEFT_0;
+      actorList[i].Moving = 0; // stop moving
+      return 1;
     }
   }
   return 0;

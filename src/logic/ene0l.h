@@ -6,9 +6,15 @@
 #define STATUS_ENE0_BEFORE_SHOOTING 1
 #define STATUS_ENE0_SHOOTING        2
 #define STATUS_ENE0_AFTER_SHOOTING  3
+#define STATUS_ENE0_HURT_START      4
+#define STATUS_ENE0_HURT_0          5
+#define STATUS_ENE0_HURT_1          6
+#define STATUS_ENE0_DEAD            7
 
 #define ENE0_SPEED 0x0100
 #define ENE0_SHOOTING_FRAMES 10
+
+#define ENE0_HURT_FRAMES 10
 
 void enemy0LogicInit(int i);
 

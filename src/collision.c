@@ -8,7 +8,17 @@ unsigned char actorsSortByStreetX[MAX_NUMBER_ACTORS];
 int compare(const void* a, const void* b) {
     unsigned char left = *(const unsigned char*)a;
     unsigned char right = *(const unsigned char*)b;
-
+    // TODO: this makes avoid dead bodies, but we need to start all actors life to 255 at cleanActors()
+    if (actorList[left].Life == 0 && actorList[right].Life == 0) {
+        return 0;
+    }
+    if (actorList[left].Life == 0) {
+        return 1;
+    }
+    if (actorList[right].Life == 0) {
+        return -1;
+    }
+    // END TODO:
     if (actorList[left].Id == 0 && actorList[right].Id == 0) {
         return 0;
     }

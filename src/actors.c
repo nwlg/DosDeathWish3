@@ -25,13 +25,13 @@ CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
 ActorInitDefault actorDefaultByType[4] = {
-    {PROTA_STILL_RIGHT, 10, 0, &protaLogicInit, &protaLogicUpdate,
+    {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START ,&protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
-    {PROTA_STILL_RIGHT, 10, 0, &protaLogicInit, &protaLogicUpdate,
+    {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START,&protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // ACTOR_PROTA_ID
-    {ENEMY0_RUN_RIGHT_0, 10, 0x01, &enemy0LogicInit, &enemy0LogicUpdate,
+    {ENEMY0_RUN_RIGHT_0, 10, 0x01, STATUS_ENE0_HURT_START, &enemy0LogicInit, &enemy0LogicUpdate,
      &enemy0KillLogic, &enemy0UpdateScenesLogic}, // ACTOR_ENEMY0_ID
-    {ENEMY1_WALKING_RIGHT_0, 10, 0x01, &enemy1LogicInit, &enemy1LogicUpdate,
+    {ENEMY1_WALKING_RIGHT_0, 10, 0x01, STATUS_ENE1_HURT_START, &enemy1LogicInit, &enemy1LogicUpdate,
      &enemy1KillLogic, &enemy1UpdateScenesLogic}, // ACTOR_ENEMY1_ID
 };
 
@@ -172,6 +172,7 @@ void cleanActors()
   for (i = 0; i < MAX_NUMBER_ACTORS; i++)
   {
     actorList[i].Id = 0;
+    actorList[i].Life = 255;
   }
 }
 
@@ -225,6 +226,7 @@ unsigned char addActor(unsigned char actorType, unsigned short X,
   actorList[i].LogicUpdate = actorDefaultByType[actorType].LogicUpdate;
   actorList[i].UpdateScenes = actorDefaultByType[actorType].UpdateScenes;
   actorList[i].LogicInit = actorDefaultByType[actorType].LogicInit;
+  actorList[i].IAmHitStatus = actorDefaultByType[actorType].IAmHitStatus;
 
   memcpy(actorList[i].HittableActors, hittableActorsByActor + (5 * (actorType - 1)), 5);
 

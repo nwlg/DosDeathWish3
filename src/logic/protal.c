@@ -62,8 +62,8 @@ void protaKillLogic(int i) {}
 
 void protaUpdateScenesLogic(int i)
 {
-  if (actorList[i].Status == STATUS_PROTA_PLAYER_CONTROL && 
-  actorList[i].SpeedX.SpeedXWord!=0)
+  if (actorList[i].Status == STATUS_PROTA_PLAYER_CONTROL &&
+      actorList[i].SpeedX.SpeedXWord != 0)
   {
     // 6 scenes per side
     if ((ticks & 0x07) == 0)
@@ -97,6 +97,7 @@ void protaUpdateScenesLogicCore(int i)
 void protaPlayerControl(int i)
 {
   int sampleNumber = 0;
+  unsigned char index;
 
   if (controllerStatus == SCAN_RIGHT && actorList[i].X.Xbytes.X <= streetEndPixels + ACTOR_UPPER_STREET_MAX)
   {
@@ -135,7 +136,12 @@ void protaPlayerControl(int i)
   {
     sampleNumber = sampleNumber + (ticks & 0x01); // 0 or 1
     playSample(sampleNumber);
-    // TODO: fire your cannons!
+    // fire your cannons!
+    index = getNextHittableActorIndex(i);
+    if (index != 255) // found hittable actor
+    {
+        actorList[index].Status = actorList[index].IAmHitStatus;
+    }
   }
   else
   { // stop
