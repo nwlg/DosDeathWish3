@@ -116,7 +116,7 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
-  
+
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 0), -20, -20, &commonShape},
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 1), -20, -20, &commonShape},
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 2), -20, -20, &commonShape},
@@ -128,8 +128,7 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 8), -20, -20, &commonShape},
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 9), -20, -20, &commonShape},
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 10), -20, -20, &commonShape},
-    {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 11), -20, -20, &commonShape}
-  };
+    {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 11), -20, -20, &commonShape}};
 
 void loadFile(char *filename, unsigned char *dest)
 {
@@ -320,11 +319,31 @@ void turnActorDirection(int actorIndex)
   actorList[actorIndex].SpeedX.SpeedXWord = -actorList[actorIndex].SpeedX.SpeedXWord; // reverse speed
 }
 
-// return actorList index or 255 (nothing hittable)
-unsigned char getNextHittableActorIndex(int actorIndex)
-{ // actorsSortByStreetX
-  int i;
+// Helper function to find the next hittable actor index
+static unsigned char findNextHittableActorIndex(int startIndex, int endIndex, int step, int actorIndex)
+{
+  int i = startIndex;
   unsigned char retVal;
+
+  while (i != endIndex)
+  {
+    if (actorsSortByStreetX[i] == 255)
+    {
+      return 255;
+    }
+    if ((retVal = checkHittableActorsAtActorsSortByStreetX(i, actorIndex)) != 255)
+    {
+      return retVal; // actor index at actorList
+    }
+    i += step;
+  }
+  return 255;
+}
+
+// Return actorList index or 255 (nothing hittable)
+unsigned char getNextHittableActorIndex(int actorIndex)
+{
+  int startIndex, endIndex, step;
 
   if (actorList[actorIndex].Direction == ACTOR_RIGHT)
   {
@@ -332,20 +351,9 @@ unsigned char getNextHittableActorIndex(int actorIndex)
     {
       return 255;
     }
-    i = actorList[actorIndex].IndexAtActorsSortByStreetX + 1;
-    while (i < MAX_NUMBER_ACTORS)
-    {
-      if (actorsSortByStreetX[i] == 255)
-      {
-        return 255;
-      }
-      if ((retVal = checkHittableActorsAtActorsSortByStreetX(i, actorIndex)) != 255)
-      {
-        return retVal; // actor index at actorList
-      }
-      i++;
-    }
-    return 255;
+    startIndex = actorList[actorIndex].IndexAtActorsSortByStreetX + 1;
+    endIndex = MAX_NUMBER_ACTORS;
+    step = 1;
   }
   else
   { // ACTOR_LEFT
@@ -353,37 +361,31 @@ unsigned char getNextHittableActorIndex(int actorIndex)
     {
       return 255;
     }
-    i = actorList[actorIndex].IndexAtActorsSortByStreetX - 1;
-    while (i>=0)
-    {
-      if (actorsSortByStreetX[i] == 255)
-      {
-        return 255;
-      }
-      if ((retVal = checkHittableActorsAtActorsSortByStreetX(i, actorIndex)) != 255)
-      {
-        return retVal; // actor index at actorList
-      }
-      i--;
-    }
-    return 255;
+    startIndex = actorList[actorIndex].IndexAtActorsSortByStreetX - 1;
+    endIndex = -1;
+    step = -1;
   }
+
+  return findNextHittableActorIndex(startIndex, endIndex, step, actorIndex);
 }
 
-// return actorIndex at actorList-found, 255 - not found
+// Return actorIndex at actorList-found, 255 - not found
 unsigned char checkHittableActorsAtActorsSortByStreetX(int indexAtActorsSortByStreetX, int actorIndex)
 {
+  unsigned char *hittableActors = actorList[actorIndex].HittableActors;
+  unsigned char targetActorId = actorList[actorsSortByStreetX[indexAtActorsSortByStreetX]].Id;
   int i;
-  // search for this actor type
-  // actorList[actorsSortByStreetX[indexAtActorsSortByStreetX]].Id
-  i = 0;
-  while (i < 5)
+
+  for (i = 0; i < 5; i++)
   {
-    if (actorList[actorIndex].HittableActors[i] == actorList[actorsSortByStreetX[indexAtActorsSortByStreetX]].Id)
+    if (hittableActors[i] == 255)
     {
-      return actorsSortByStreetX[indexAtActorsSortByStreetX];
+      return 255; // No more hittable actors
     }
-    i++;
+    if (hittableActors[i] == targetActorId)
+    {
+      return actorsSortByStreetX[indexAtActorsSortByStreetX]; // Found a match
+    }
   }
-  return 255;
+  return 255; // No match found
 }
