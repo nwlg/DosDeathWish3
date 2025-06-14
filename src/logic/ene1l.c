@@ -5,6 +5,7 @@
 #include "../main.h"
 #include "../collision.h"
 #include "../glmain.h"
+#include "../sound.h"
 
 void enemy1LogicInit(int i)
 {
@@ -49,7 +50,8 @@ void enemy1LogicUpdate(int i)
       actorList[i].Status = STATUS_ENE1_HITTING_1;
       actorList[i].Counter0 = ENE1_HITTING_FRAMES;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY1_HITTING_RIGHT_1 : ENEMY1_HITTING_LEFT_1;
-      // Maybe play sound here
+      // play sound here
+      playSample(SFX_CLUBHIT);
       // Make the other actor hurt
       nextActorIndex = actorList[i].Counter1;
       actorList[nextActorIndex].Status = actorList[nextActorIndex].IAmHitStatus;

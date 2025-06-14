@@ -132,7 +132,7 @@ void protaUpdateScenesLogicCore(int i)
 
 void protaPlayerControl(int i)
 {
-  int sampleNumber = 0;
+  //int sampleNumber = 0;
   unsigned char index;
 
   if (controllerStatus == SCAN_RIGHT && actorList[i].X.Xbytes.X <= streetEndPixels + ACTOR_UPPER_STREET_MAX)
@@ -153,15 +153,15 @@ void protaPlayerControl(int i)
     }
     actorSetSpeedX(i, -PROTA_SPEED);
   }
-  else if (controllerStatus == SCAN_UP &&
-           previousControllerStatus != SCAN_UP)
+  else if (controllerStatus == SCAN_DOWN &&
+           previousControllerStatus != SCAN_DOWN)
   { // turn -90
     // destroy any other updateRequests
     updateRequests = 0x04;
     actorSetSpeedX(i, 0);
   }
-  else if (controllerStatus == SCAN_DOWN &&
-           previousControllerStatus != SCAN_DOWN)
+  else if (controllerStatus == SCAN_UP &&
+           previousControllerStatus != SCAN_UP)
   { // turn +90
     // destroy any other updateRequests
     updateRequests = 0x08;
@@ -170,8 +170,8 @@ void protaPlayerControl(int i)
   else if (controllerStatus == SCAN_SPACE &&
            previousControllerStatus != SCAN_SPACE)
   {
-    sampleNumber = sampleNumber + (ticks & 0x01); // 0 or 1
-    playSample(sampleNumber);
+    //sampleNumber = sampleNumber + (ticks & 0x01); // 0 or 1
+    playSample(SFX_SHOTGUN);
     // fire your cannons!
     // first we need to check if there is still ammunition
     // if so, let's shoot

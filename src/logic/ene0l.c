@@ -2,6 +2,7 @@
 #include "protal.h"
 #include "../actors.h"
 #include "../main.h"
+#include "../sound.h"
 #include <stdlib.h>
 
 void enemy0LogicInit(int i)
@@ -64,6 +65,7 @@ void enemy0LogicUpdate(int i)
         if (actorList[index].Life != 0)
         {
           actorList[index].Status = actorList[index].IAmHitStatus;
+          playSample(SFX_VESTHIT);
         }
       }
     }

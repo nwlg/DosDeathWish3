@@ -15,7 +15,7 @@ unsigned long current_music_offset;
 unsigned long start_music_offset;
 unsigned long current_music_tic;
 
-SampleData samplesSfx[2];          // Tamaño del samples
+SampleData samplesSfx[3];          // Tamaño del samples
 
 
 /////// samples
@@ -23,10 +23,12 @@ SampleData samplesSfx[2];          // Tamaño del samples
 //load samples
 void loadSamples(){
 #if SOUND_ENABLE==1
-  samplesSfx[0].buffer=loadBinaryFile("bin\\sample0.raw",0);
+  samplesSfx[0].buffer=loadBinaryFile("bin\\shotgun.raw",0);
   samplesSfx[0].size = bytes_read;
-  samplesSfx[1].buffer=loadBinaryFile("bin\\sample1.raw",0);
+  samplesSfx[1].buffer=loadBinaryFile("bin\\clubhit.raw",0);
   samplesSfx[1].size = bytes_read;
+  samplesSfx[2].buffer=loadBinaryFile("bin\\vesthit.raw",0);
+  samplesSfx[2].size = bytes_read;
 #endif
 }
 

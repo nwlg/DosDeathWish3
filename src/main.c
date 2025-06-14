@@ -102,7 +102,7 @@ int main(void) {
   }
 
   loadSamples();
-  playSample(SFX_BITVISION_SOFTWARE);
+  //playSample(SFX_BITVISION_SOFTWARE);
 
   memset(frameBufferOnRam,1,64000+(32*200+32*200));
   while (1) {

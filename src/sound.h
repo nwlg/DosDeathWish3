@@ -7,9 +7,9 @@
 // Sfx stuff
 
 // Sfx samples
-#define SFX_BITVISION_SOFTWARE  0
-#define SFX_VICTORY  1
-
+#define SFX_SHOTGUN  0
+#define SFX_CLUBHIT  1
+#define SFX_VESTHIT  2
 
 #define SB_RESET_PORT 0x226  // Puerto de reset (base + 6)
 #define SB_READ_PORT  0x22A  // Puerto de lectura (base + A)
@@ -41,7 +41,7 @@ extern unsigned long current_music_offset;
 extern unsigned long start_music_offset;
 extern unsigned long current_music_tic;
 
-extern SampleData samplesSfx[2];   
+extern SampleData samplesSfx[3];   
 
 
 // Sfx
