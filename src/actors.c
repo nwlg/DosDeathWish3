@@ -34,16 +34,17 @@ ActorInitDefault actorDefaultByType[5] = {
      &enemy0KillLogic, &enemy0UpdateScenesLogic}, // ACTOR_ENEMY0_ID
     {ENEMY1_WALKING_RIGHT_0, 10, 0x01, STATUS_ENE1_HURT_START, &enemy1LogicInit, &enemy1LogicUpdate,
      &enemy1KillLogic, &enemy1UpdateScenesLogic}, // ACTOR_ENEMY1_ID
-    {MILADY_WALKING_RIGHT_0, 10, 0x01, 0,&miladyLogicInit, &miladyLogicUpdate,
+    {MILADY_WALKING_RIGHT_0, 10, 0x01, NO_STATUS ,&miladyLogicInit, &miladyLogicUpdate,
      &miladyKillLogic, &miladyUpdateScenesLogic}, // ACTOR_MILADY_ID
 };
 
 // HittableActors
 //  Prota is first entry and so on
-unsigned char hittableActorsByActor[5 * 3] = {
+unsigned char hittableActorsByActor[5 * 4] = {
     ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, 255, 255, 255, // ACTOR_PROTA_ID
     ACTOR_PROTA_ID, 255, 255, 255, 255,              // ACTOR_ENEMY0_ID
-    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, 255, 255, 255   // ACTOR_ENEMY1_ID
+    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, 255, 255, 255,  // ACTOR_ENEMY1_ID
+    255, 255, 255, 255, 255                          // ACTOR_MILADY_ID
 };
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {

@@ -71,12 +71,6 @@ void gameSubstatus_Game_MainLoop()
   processUpdateRequest();
 
   spawnActors();
-
-  // printf("lkAt=%d sStart=%d sEnd=%d mMapX=%d mMapY=%d pX=%d pWX=%d pWY=%d sEPxl=%d\n",
-  //        lookAtDirection, streetStart, streetEnd, masterMapLocationX,
-  //        masterMapLocationY, actorList[protaActorIndex].X.Xbytes.X,
-  //        (protaWorldX >> 8) & 0x0000FFFF, (protaWorldY >> 8) & 0x0000FFFF,
-  //        streetEndPixels);
 }
 
 void gameSubstatus_Game_EndScreen() { nextSubStatus(); }
@@ -295,14 +289,14 @@ void spawnActors()
     {
       if (currentMapPivot < streetEndPixels - 160 - 32 -32)
       {
-        addActor((ticks & 0x01) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y, direction);
+        addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y, direction);
       }
     }
     else
     {
       if (currentMapPivot > 64)
       {
-        addActor((ticks & 0x01) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y, direction);
+        addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y, direction);
       }
     }
   }

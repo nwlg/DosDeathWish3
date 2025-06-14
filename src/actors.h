@@ -225,6 +225,7 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_ENEMY1_ID 3
 #define ACTOR_MILADY_ID 4
 
+#define NO_STATUS 0
 
 #define NUMBER_OF_SPRITE_SCENES   76
 #define ACTOR_LOWER_STREET_MIN    32+8
