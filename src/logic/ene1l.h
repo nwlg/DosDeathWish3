@@ -5,10 +5,16 @@
 #define STATUS_ENE1_HITTING_0       1
 #define STATUS_ENE1_HITTING_1       2
 #define STATUS_ENE1_HITTING_COOLDOWN  3
+#define STATUS_ENE1_HURT_START      5
+#define STATUS_ENE1_HURT_0          6
+#define STATUS_ENE1_HURT_1          7
+#define STATUS_ENE1_DEAD            8
 
 #define ENE1_MAX_STEPS 149
 #define ENE1_SPEED 0x0100
 #define ENE1_HITTING_FRAMES 10
+
+#define ENE1_HURT_FRAMES 10
 
 void enemy1LogicInit(int i);
 

@@ -52,6 +52,7 @@ typedef struct {
   unsigned char SpriteId;
   unsigned char Life;
   unsigned char ControlCfg;
+  unsigned char IAmHitStatus;
   void (*LogicInit)(int i);
   void (*LogicUpdate)(int i);
   void (*KillLogic)(int i);
@@ -109,6 +110,7 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
   unsigned char Counter1;
   unsigned char IndexAtActorsSortByStreetX; // actorsSortByStreetX sorted , so index indicates where this actor is located on the street
   unsigned char HittableActors[5]; //255 means empty
+  unsigned char IAmHitStatus;
   void (*LogicInit)(int i);
   void (*LogicUpdate)(int i);
   void (*KillLogic)(int i); // called when life is 0 (at UpdateAllActors??????)
