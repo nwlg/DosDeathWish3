@@ -83,11 +83,10 @@ void protaLogicUpdate(int i)
   case STATUS_PROTA_SHOOTING_2:
     actorList[i].Counter0--;
     if (actorList[i].Counter0 == 0)
-    {
+    { // come back the regular status
       actorList[i].Moving = 1; //allow movement
-      actorList[i].SpeedX.SpeedXWord = 0;
+      actorList[i].SpeedX.SpeedXWord = 0x0000;
       actorList[i].Status = STATUS_PROTA_PLAYER_CONTROL;
-      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_RUN_RIGHT_0 : PROTA_RUN_LEFT_0;
     }
     break;
 
