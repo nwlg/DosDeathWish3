@@ -22,6 +22,7 @@ void protaLogicInit(int i)
 
 void protaLogicUpdate(int i)
 {
+  unsigned char index;
 
   switch (actorList[i].Status)
   {
@@ -55,7 +56,43 @@ void protaLogicUpdate(int i)
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_RUN_RIGHT_0 : PROTA_RUN_LEFT_0;
     }
     break;
+  
+
+  case STATUS_PROTA_SHOOTING_0:
+    actorList[i].Moving = 0; // stop moving
+    index = getNextHittableActorIndex(i);
+    if (index != 255) // found hittable actor
+    {
+        actorList[index].Status = actorList[index].IAmHitStatus;
+    }
+    actorList[i].Status = STATUS_PROTA_SHOOTING_1;
+    actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2;
+    actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_RIGHT_0 : PROTA_SHOOTING_LEFT_0;
+    break;
+
+  case STATUS_PROTA_SHOOTING_1:
+    actorList[i].Counter0--;
+    if (actorList[i].Counter0 == 0)
+    {
+      actorList[i].Status = STATUS_PROTA_SHOOTING_2;
+      actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_RIGHT_1 : PROTA_SHOOTING_LEFT_1;
+    }
+    break;
+
+  case STATUS_PROTA_SHOOTING_2:
+    actorList[i].Counter0--;
+    if (actorList[i].Counter0 == 0)
+    {
+      actorList[i].Moving = 1; //allow movement
+      actorList[i].SpeedX.SpeedXWord = 0;
+      actorList[i].Status = STATUS_PROTA_PLAYER_CONTROL;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_RUN_RIGHT_0 : PROTA_RUN_LEFT_0;
+    }
+    break;
+
   }
+
 }
 
 void protaKillLogic(int i) {}
@@ -137,11 +174,9 @@ void protaPlayerControl(int i)
     sampleNumber = sampleNumber + (ticks & 0x01); // 0 or 1
     playSample(sampleNumber);
     // fire your cannons!
-    index = getNextHittableActorIndex(i);
-    if (index != 255) // found hittable actor
-    {
-        actorList[index].Status = actorList[index].IAmHitStatus;
-    }
+    // first we need to check if there is still ammunition
+    // if so, let's shoot
+    actorList[i].Status = STATUS_PROTA_SHOOTING_0;
   }
   else
   { // stop

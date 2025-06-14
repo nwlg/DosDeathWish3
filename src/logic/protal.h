@@ -6,9 +6,13 @@
 #define STATUS_PROTA_HURT_START             1
 #define STATUS_PROTA_HURT_0                 2
 #define STATUS_PROTA_HURT_1                 3
+#define STATUS_PROTA_SHOOTING_0             4
+#define STATUS_PROTA_SHOOTING_1             5
+#define STATUS_PROTA_SHOOTING_2             6
 
 
 #define PROTA_HURT_FRAMES 10
+#define PROTA_SHOOTING_FRAMES 10
 
 void protaLogicInit(int i);
 
