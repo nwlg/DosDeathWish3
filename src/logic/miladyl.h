@@ -1,0 +1,23 @@
+#ifndef MILADYL_H
+#define MILADYL_H
+
+
+#define STATUS_MILADY_WALKING           0
+#define STATUS_MILADY_RAISING_SKIRT_0   1
+#define STATUS_MILADY_RAISING_SKIRT_1   2
+
+#define MILADY_SPEED 0x0092
+#define MILADY_INIT_RAISE_SKIRT 250
+#define MILADY_RAISING_SKIRT 25
+
+void miladyLogicInit(int i);
+
+void miladyLogicUpdate(int i);
+
+void miladyKillLogic(int i);
+
+void miladyUpdateScenesLogic(int i);
+
+void miladyUpdateScenesLogicCore(int i);
+
+#endif
