@@ -203,12 +203,13 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define MILADY_WALKING_LEFT_1 65
 #define MILADY_WALKING_LEFT_2 66
 #define MILADY_WALKING_LEFT_3 67
-#define MILADY_RAISING_SKIRT_LEFT_0 68
-#define MILADY_RAISING_SKIRT_LEFT_1 69
-#define MILADY_WALKING_RIGHT_0 70
-#define MILADY_WALKING_RIGHT_1 71
-#define MILADY_WALKING_RIGHT_2 72
-#define MILADY_WALKING_RIGHT_3 73
+#define MILADY_WALKING_RIGHT_0 68
+#define MILADY_WALKING_RIGHT_1 69
+#define MILADY_WALKING_RIGHT_2 70
+#define MILADY_WALKING_RIGHT_3 71
+
+#define MILADY_RAISING_SKIRT_LEFT_0 72
+#define MILADY_RAISING_SKIRT_LEFT_1 73
 #define MILADY_RAISING_SKIRT_RIGHT_0 74
 #define MILADY_RAISING_SKIRT_RIGHT_1 75
 
@@ -220,6 +221,7 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_PROTA_ID 1
 #define ACTOR_ENEMY0_ID 2
 #define ACTOR_ENEMY1_ID 3
+#define ACTOR_MILADY_ID 4
 
 
 #define NUMBER_OF_SPRITE_SCENES   76
@@ -229,6 +231,6 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 extern Actor actorList[MAX_NUMBER_ACTORS];
 extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
 // SpriteId, Life, CollisionCfg, LogicUpdate, KillLogic, UpdateScenes
-extern ActorInitDefault actorDefaultByType[4];
+extern ActorInitDefault actorDefaultByType[5];
 
 #endif

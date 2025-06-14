@@ -3,6 +3,7 @@
 #include "video.h"
 #include "collision.h"
 #include "logic/ene0l.h"
+#include "logic/miladyl.h"
 #include "logic/ene1l.h"
 #include "logic/protal.h"
 #include <stdio.h>
@@ -24,7 +25,7 @@ unsigned char Milady_Walking_RaisingSkirt_Scenes[20 * 456];
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
-ActorInitDefault actorDefaultByType[4] = {
+ActorInitDefault actorDefaultByType[5] = {
     {PROTA_STILL_RIGHT, 10, 0, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, &protaLogicInit, &protaLogicUpdate,
@@ -33,6 +34,8 @@ ActorInitDefault actorDefaultByType[4] = {
      &enemy0KillLogic, &enemy0UpdateScenesLogic}, // ACTOR_ENEMY0_ID
     {ENEMY1_WALKING_RIGHT_0, 10, 0x01, &enemy1LogicInit, &enemy1LogicUpdate,
      &enemy1KillLogic, &enemy1UpdateScenesLogic}, // ACTOR_ENEMY1_ID
+    {MILADY_WALKING_RIGHT_0, 10, 0x01, &miladyLogicInit, &miladyLogicUpdate,
+     &miladyKillLogic, &miladyUpdateScenesLogic}, // ACTOR_MILADY_ID
 };
 
 // HittableActors
@@ -125,6 +128,7 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 5), -20, -20, &commonShape},
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 6), -20, -20, &commonShape},
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 7), -20, -20, &commonShape},
+    
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 8), -20, -20, &commonShape},
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 9), -20, -20, &commonShape},
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 10), -20, -20, &commonShape},
