@@ -5,6 +5,7 @@
 #define STATUS_MILADY_WALKING           0
 #define STATUS_MILADY_RAISING_SKIRT_0   1
 #define STATUS_MILADY_RAISING_SKIRT_1   2
+#define STATUS_MILADY_JUST_WAIT         3
 
 #define MILADY_SPEED 0x0092
 #define MILADY_INIT_RAISE_SKIRT 250
@@ -13,6 +14,8 @@
 void miladyLogicInit(int i);
 
 void miladyLogicUpdate(int i);
+
+void miladyWalkAgain(int i);
 
 void miladyKillLogic(int i);
 
