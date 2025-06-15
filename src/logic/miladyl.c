@@ -2,6 +2,7 @@
 #include "../actors.h"
 #include "../main.h"
 #include <stdlib.h>
+#include <stdio.h>
 
 
 
@@ -21,23 +22,25 @@ void miladyLogicInit(int i){
 }
 
 void miladyLogicUpdate(int i){
-  int z;
-  z=rand()%10;
-
+  int z=0;
+  
   if (checkIfActorIsAboutToLeaveStreet(i)==1){
     turnActorDirection(i);
     miladyUpdateScenesLogicCore(i);
   }
 
-  actorList[i].Counter0--;
   actorList[i].Counter1--;
 
   switch (actorList[i].Status)
   {
     case STATUS_MILADY_WALKING:
-      if(actorList[i].Counter0 == 0 && z > 4){
-        actorList[i].Status = STATUS_MILADY_RAISING_SKIRT_0;
-        actorList[i].Counter1 = MILADY_RAISING_SKIRT;  
+      z=(rand()%4)+1;
+      actorList[i].Counter0--;
+      if(actorList[i].Counter0 == 0 && z > 2){
+         z = (rand() % 4) + 1; 
+         actorList[i].Counter0 = z;
+         actorList[i].Status = STATUS_MILADY_RAISING_SKIRT_0;
+         actorList[i].Counter1 = MILADY_RAISING_SKIRT;  
       }
       break;
 
@@ -53,9 +56,15 @@ void miladyLogicUpdate(int i){
       case STATUS_MILADY_RAISING_SKIRT_1:
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? MILADY_RAISING_SKIRT_RIGHT_1 : MILADY_RAISING_SKIRT_LEFT_1;
       if(actorList[i].Counter1 == 0){
-        actorList[i].Counter0 = MILADY_INIT_RAISE_SKIRT;
-        actorList[i].Status = STATUS_MILADY_WALKING;
-        actorList[i].Moving = 1;
+         actorList[i].Counter0 --;
+        if( actorList[i].Counter0 == 0){
+          actorList[i].Counter0 = MILADY_INIT_RAISE_SKIRT;
+          actorList[i].Status = STATUS_MILADY_WALKING;
+          actorList[i].Moving = 1;
+        }else{
+          actorList[i].Status = STATUS_MILADY_RAISING_SKIRT_0;
+          actorList[i].Counter1 = MILADY_RAISING_SKIRT;
+        }
       }
       break;
   }
