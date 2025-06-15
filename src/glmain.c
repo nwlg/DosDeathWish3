@@ -30,6 +30,8 @@ unsigned char controllerStatus;
 unsigned char previousControllerStatus;
 unsigned char protaActorIndex;
 
+unsigned char currentSelectedWeapon;  // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
+
 void initStatusAndSubStatus() {
   gameStatus = 0;
   gameSubStatus = 0;

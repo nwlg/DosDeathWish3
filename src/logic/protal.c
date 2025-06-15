@@ -56,14 +56,13 @@ void protaLogicUpdate(int i)
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_RUN_RIGHT_0 : PROTA_RUN_LEFT_0;
     }
     break;
-  
 
   case STATUS_PROTA_SHOOTING_0:
     actorList[i].Moving = 0; // stop moving
     index = getNextHittableActorIndex(i);
     if (index != 255) // found hittable actor
     {
-        actorList[index].Status = actorList[index].IAmHitStatus;
+      actorList[index].Status = actorList[index].IAmHitStatus;
     }
     actorList[i].Status = STATUS_PROTA_SHOOTING_1;
     actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2;
@@ -83,15 +82,13 @@ void protaLogicUpdate(int i)
   case STATUS_PROTA_SHOOTING_2:
     actorList[i].Counter0--;
     if (actorList[i].Counter0 == 0)
-    { // come back the regular status
-      actorList[i].Moving = 1; //allow movement
+    {                          // come back the regular status
+      actorList[i].Moving = 1; // allow movement
       actorList[i].SpeedX.SpeedXWord = 0x0000;
       actorList[i].Status = STATUS_PROTA_PLAYER_CONTROL;
     }
     break;
-
   }
-
 }
 
 void protaKillLogic(int i) {}
@@ -132,7 +129,7 @@ void protaUpdateScenesLogicCore(int i)
 
 void protaPlayerControl(int i)
 {
-  //int sampleNumber = 0;
+  // int sampleNumber = 0;
   unsigned char index;
 
   if (controllerStatus == SCAN_RIGHT && actorList[i].X.Xbytes.X <= streetEndPixels + ACTOR_UPPER_STREET_MAX)
@@ -170,12 +167,24 @@ void protaPlayerControl(int i)
   else if (controllerStatus == SCAN_SPACE &&
            previousControllerStatus != SCAN_SPACE)
   {
-    //sampleNumber = sampleNumber + (ticks & 0x01); // 0 or 1
+    // sampleNumber = sampleNumber + (ticks & 0x01); // 0 or 1
     playSample(SFX_SHOTGUN);
     // fire your cannons!
     // first we need to check if there is still ammunition
     // if so, let's shoot
     actorList[i].Status = STATUS_PROTA_SHOOTING_0;
+  }
+  else if (controllerStatus == SCAN_M && previousControllerStatus != SCAN_M)
+  {
+    currentSelectedWeapon = (currentSelectedWeapon + 1) & 0x03; //between 0-3
+    //repaint weapon (TODO: and remaining bullets for this weapon)
+    overwriteBufferWithAnotherBufferExt(
+          frameBufferOnRam + (DASHBOARD_WEAPON_Y*384) + (DASHBOARD_WEAPON_X+32),
+          weaponsOnDashboard + ((32*16)*currentSelectedWeapon),
+          32, 16, GAME_SCREEN_WIDTH+64);
+/*
+overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 135) + 32,
+                                      dashboard, 320, 65, 384);*/
   }
   else
   { // stop

@@ -8,9 +8,13 @@
 #define BACKGROUNDMAP_MAX_WIDTH 9*320
 #define BACKGROUNDMAP_MAX_HEIGHT 128
 
+#define DASHBOARD_WEAPON_X 187
+#define DASHBOARD_WEAPON_Y 174
+
 extern unsigned char frameBufferOnRam[64000+(32*200+32*200)]; // (32*200+32*200) are extra side buffer
 extern unsigned char *backgroundMap;
 extern unsigned char *dashboard;
+extern unsigned char *weaponsOnDashboard;
 extern unsigned char *fullMiniMapBitmapOnRam;
 
 extern unsigned short currentMapPivot;

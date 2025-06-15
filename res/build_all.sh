@@ -9,5 +9,5 @@ python3 ../tools/getBitmap.py enemy0_dying.bmp
 python3 ../tools/getBitmap.py enemy1_walking_hitting.bmp
 python3 ../tools/getBitmap.py enemy1_dying.bmp
 python3 ../tools/getBitmap.py milady_walking_RaisingSkirt.bmp
-
+python3 ../tools/getBitmap.py weapons_dashboard.bmp
 

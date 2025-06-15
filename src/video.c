@@ -10,6 +10,7 @@
 unsigned char frameBufferOnRam[64000+(32*200+32*200)]; // (32*200+32*200) are extra side buffer
 unsigned char *backgroundMap;// current whole street bitmap is stored in here
 unsigned char *dashboard;
+unsigned char *weaponsOnDashboard;
 unsigned char *fullMiniMapBitmapOnRam;
 unsigned short currentMapPivot;
 unsigned char scrollDirection;

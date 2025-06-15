@@ -25,8 +25,10 @@ void gameSubstatus_Game_Init()
   dashboard = loadBinaryFile("bin\\dboard.raw", 320 * 65);
   overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 135) + 32,
                                       dashboard, 320, 65, 384);
+  weaponsOnDashboard = loadBinaryFile("bin\\weapons.raw", 32*64);
 
   cleanActors();
+  currentSelectedWeapon = 0;
   // Add prota
   protaActorIndex = addActor(ACTOR_PROTA_ID, 160, ACTOR_Y, ACTOR_RIGHT);
 

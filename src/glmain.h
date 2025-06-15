@@ -23,6 +23,8 @@ extern unsigned char controllerStatus;
 extern unsigned char previousControllerStatus;
 extern unsigned char protaActorIndex;
 
+extern unsigned char currentSelectedWeapon;
+
 #define ACTOR_Y     57
 
 #define LOOKAT_NORTH    0
@@ -46,7 +48,8 @@ extern unsigned char protaActorIndex;
 #define SCAN_LEFT  0x4B
 #define SCAN_RIGHT 0x4D
 #define SCAN_SPACE 0x39
-
+#define SCAN_N     0x31
+#define SCAN_M     0x32
 
 void initStatusAndSubStatus();
 void nextStatus();
