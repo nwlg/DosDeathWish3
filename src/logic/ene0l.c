@@ -1,5 +1,6 @@
 #include "ene0l.h"
 #include "protal.h"
+#include "../glmain.h"
 #include "../actors.h"
 #include "../main.h"
 #include "../sound.h"
@@ -112,7 +113,7 @@ void enemy0LogicUpdate(int i)
     if (actorList[i].Counter0 == 0)
     {
       actorList[i].Status = STATUS_ENE0_DEAD;
-      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY0_DYING_RIGHT_2 : ENEMY0_DYING_LEFT_2;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY0_DYING_RIGHT_2 : ENEMY0_DYING_LEFT_2;  
     }
     break;
 
