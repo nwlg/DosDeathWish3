@@ -269,8 +269,7 @@ void protaPlayerControl(int i)
     updateRequests = 0x08;
     actorSetSpeedX(i, 0);
   }
-  else if (controllerStatus == SCAN_SPACE &&
-           previousControllerStatus != SCAN_SPACE)
+  else if (controllerStatus == SCAN_SPACE /*&& previousControllerStatus != SCAN_SPACE*/)
   {
     // sampleNumber = sampleNumber + (ticks & 0x01); // 0 or 1
     playSample(SFX_SHOTGUN);
