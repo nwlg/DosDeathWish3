@@ -63,7 +63,7 @@ void protaLogicUpdate(int i)
     switch (currentSelectedWeapon) // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
     {
     case 0: // bazooka
-      actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2;
+      actorList[i].Counter0 = PROTA_SHOOTING_FRAMES;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_BAZOOKA_RIGHT_0 : PROTA_SHOOTING_BAZOOKA_LEFT_0;
       break;
     case 1:                                          // gun
@@ -101,7 +101,7 @@ void protaLogicUpdate(int i)
       switch (currentSelectedWeapon) // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
       {
       case 0: // bazooka
-        actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2;
+        actorList[i].Counter0 = PROTA_SHOOTING_FRAMES + PROTA_SHOOTING_FRAMES/4;
         actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_BAZOOKA_RIGHT_1 : PROTA_SHOOTING_BAZOOKA_LEFT_1;
         break;
       case 1:                                          // gun
@@ -138,9 +138,9 @@ void protaLogicUpdate(int i)
         index = getNextHittableActorIndex(i);
         if (index != 255) // found hittable actor
         {
-          actorList[index].Status = actorList[index].IAmHitStatus;
+          actorList[index].Status = actorList[index].IAmHitStatus + 1; // exploding status
         }
-        actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2;
+        actorList[i].Counter0 = PROTA_SHOOTING_FRAMES + PROTA_SHOOTING_FRAMES/2;
         actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_BAZOOKA_RIGHT_2 : PROTA_SHOOTING_BAZOOKA_LEFT_2;
         actorList[i].Status = STATUS_PROTA_SHOOTING_3;
         break;

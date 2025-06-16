@@ -6,9 +6,11 @@
 #define STATUS_ENE1_HITTING_1       2
 #define STATUS_ENE1_HITTING_COOLDOWN  3
 #define STATUS_ENE1_HURT_START      5
-#define STATUS_ENE1_HURT_0          6
-#define STATUS_ENE1_HURT_1          7
-#define STATUS_ENE1_DEAD            8
+#define STATUS_ENE1_EXPLODE         6
+#define STATUS_ENE1_HURT_0          7
+#define STATUS_ENE1_HURT_1          8
+#define STATUS_ENE1_DEAD            9
+
 
 #define ENE1_MAX_STEPS 149
 #define ENE1_SPEED 0x0100

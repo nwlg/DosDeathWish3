@@ -97,6 +97,12 @@ void enemy0LogicUpdate(int i)
     actorList[i].Counter0 = ENE0_HURT_FRAMES*2;
     actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY0_DYING_RIGHT_0 : ENEMY0_DYING_LEFT_0;
     break;
+  
+  // +1 hurt_start
+  case STATUS_ENE0_EXPLODE:
+    addActor(ACTOR_EXPLOSION_ID, actorList[i].X.Xbytes.X, actorList[i].Y.Ybytes.Y, actorList[i].Direction);
+    actorList[i].Id = 0;
+    break;
 
   case STATUS_ENE0_HURT_0:
     actorList[i].Counter0--;

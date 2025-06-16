@@ -6,6 +6,7 @@
 #include "logic/miladyl.h"
 #include "logic/ene1l.h"
 #include "logic/protal.h"
+#include "logic/exploding.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -27,7 +28,7 @@ unsigned char Actor_Explosion_Dying_Scenes[40 * 400];
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
-ActorInitDefault actorDefaultByType[5] = {
+ActorInitDefault actorDefaultByType[6] = {
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START,&protaLogicInit, &protaLogicUpdate,
@@ -38,15 +39,18 @@ ActorInitDefault actorDefaultByType[5] = {
      &enemy1KillLogic, &enemy1UpdateScenesLogic}, // ACTOR_ENEMY1_ID
     {MILADY_WALKING_RIGHT_0, 10, 0x01, NO_STATUS ,&miladyLogicInit, &miladyLogicUpdate,
      &miladyKillLogic, &miladyUpdateScenesLogic}, // ACTOR_MILADY_ID
+    {ACTOR_EXPLOSION_DYING_RIGHT_0, 10, 0x01, NO_STATUS ,&explodingLogicInit, &explodingLogicUpdate,
+     &explodingKillLogic, &explodingUpdateScenesLogic} // ACTOR_EXPLOSION_ID
 };
 
 // HittableActors
 //  Prota is first entry and so on
-unsigned char hittableActorsByActor[5 * 4] = {
+unsigned char hittableActorsByActor[5 * 5] = {
     ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, 255, 255, 255, // ACTOR_PROTA_ID
     ACTOR_PROTA_ID, 255, 255, 255, 255,              // ACTOR_ENEMY0_ID
     ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, 255, 255, 255,  // ACTOR_ENEMY1_ID
-    255, 255, 255, 255, 255                          // ACTOR_MILADY_ID
+    255, 255, 255, 255, 255,                         // ACTOR_MILADY_ID
+    255, 255, 255, 255, 255                          // ACTOR_EXPLOSION_ID
 };
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
@@ -277,7 +281,7 @@ unsigned char addActor(unsigned char actorType, unsigned short X,
   actorList[i].LogicUpdate = actorDefaultByType[actorType].LogicUpdate;
   actorList[i].UpdateScenes = actorDefaultByType[actorType].UpdateScenes;
   actorList[i].LogicInit = actorDefaultByType[actorType].LogicInit;
-  actorList[i].IAmHitStatus = actorDefaultByType[actorType].IAmHitStatus;
+  actorList[i].IAmHitStatus = actorDefaultByType[actorType].IAmHitStatus; //+1 is exploding
 
   memcpy(actorList[i].HittableActors, hittableActorsByActor + (5 * (actorType - 1)), 5);
 
