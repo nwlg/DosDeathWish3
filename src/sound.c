@@ -15,7 +15,7 @@ unsigned long current_music_offset;
 unsigned long start_music_offset;
 unsigned long current_music_tic;
 
-SampleData samplesSfx[3];          // Tamaño del samples
+SampleData samplesSfx[5];          // Tamaño del samples
 
 
 /////// samples
@@ -29,6 +29,10 @@ void loadSamples(){
   samplesSfx[1].size = bytes_read;
   samplesSfx[2].buffer=loadBinaryFile("bin\\vesthit.raw",0);
   samplesSfx[2].size = bytes_read;
+  samplesSfx[3].buffer=loadBinaryFile("bin\\boom.raw",0);
+  samplesSfx[3].size = bytes_read;
+  samplesSfx[4].buffer=loadBinaryFile("bin\\gun.raw",0);
+  samplesSfx[4].size = bytes_read;
 #endif
 }
 
