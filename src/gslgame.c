@@ -292,6 +292,7 @@ void spawnActors()
       if (currentMapPivot < streetEndPixels - 160 - 32 -32)
       {
         addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y, direction);
+        
       }
     }
     else
