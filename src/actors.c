@@ -12,7 +12,7 @@
 #include <string.h>
 
 unsigned char Prota_Dying_Scenes[40 * 320];
-unsigned char Prota_Running_Shooting_Scenes[31 * 720];
+unsigned char Prota_Running_Shooting_Scenes[31 * 800];
 unsigned char Prota_Running_Shooting_Gun_Bazooka_Scenes[30 * 1040];
 
 unsigned char Enemy0_Dying_Scenes[40 * 240];
@@ -173,7 +173,10 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 6), -20, -20, &commonShape},
     {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 7), -20, -20, &commonShape},
     {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 8), -20, -20, &commonShape},
-    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 9), -20, -20, &commonShape}    
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 9), -20, -20, &commonShape},
+    //machine gun
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 18), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 19), -15, -20, &commonShape}
   };
 
 void loadFile(char *filename, unsigned char *dest)

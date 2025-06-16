@@ -255,6 +255,9 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_EXPLOSION_DYING_RIGHT_3  110
 #define ACTOR_EXPLOSION_DYING_RIGHT_4  111
 
+#define PROTA_SHOOTING_MACHINEGUN_LEFT_0 112
+#define PROTA_SHOOTING_MACHINEGUN_RIGHT_0 113
+
 
 // Directions 0=Left, 1=Right
 #define ACTOR_LEFT 0
@@ -267,7 +270,7 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 
 #define NO_STATUS 0
 
-#define NUMBER_OF_SPRITE_SCENES   112
+#define NUMBER_OF_SPRITE_SCENES   114
 #define ACTOR_LOWER_STREET_MIN    32+8
 #define ACTOR_UPPER_STREET_MAX    64+32+16
 
