@@ -13,6 +13,7 @@
 
 unsigned char Prota_Dying_Scenes[40 * 320];
 unsigned char Prota_Running_Shooting_Scenes[31 * 720];
+unsigned char Prota_Running_Shooting_Gun_Bazooka_Scenes[30 * 1040];
 
 unsigned char Enemy0_Dying_Scenes[40 * 240];
 unsigned char Enemy0_Running_Shooting_Scenes[31 * 400];
@@ -21,6 +22,7 @@ unsigned char Enemy1_Dying_Scenes[40 * 240];
 unsigned char Enemy1_Walking_Hitting_Scenes[31 * 640];
 
 unsigned char Milady_Walking_RaisingSkirt_Scenes[20 * 456];
+unsigned char Actor_Explosion_Sying_Scenes[40 * 200];
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
@@ -161,6 +163,7 @@ void loadSprites()
 {
   loadFile("bin\\pro_0.raw", Prota_Dying_Scenes);
   loadFile("bin\\pro_1.raw", Prota_Running_Shooting_Scenes);
+  loadFile("bin\\pro_2.raw", Prota_Running_Shooting_Gun_Bazooka_Scenes);
 
   loadFile("bin\\ene0_0.raw", Enemy0_Dying_Scenes);
   loadFile("bin\\ene0_1.raw", Enemy0_Running_Shooting_Scenes);
@@ -169,6 +172,7 @@ void loadSprites()
   loadFile("bin\\ene1_1.raw", Enemy1_Walking_Hitting_Scenes);
 
   loadFile("bin\\milady_0.raw", Milady_Walking_RaisingSkirt_Scenes);
+  loadFile("bin\\explosio.raw", Actor_Explosion_Sying_Scenes);
 }
 
 void cleanActors()
