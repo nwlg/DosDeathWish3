@@ -22,7 +22,7 @@ unsigned char Enemy1_Dying_Scenes[40 * 240];
 unsigned char Enemy1_Walking_Hitting_Scenes[31 * 640];
 
 unsigned char Milady_Walking_RaisingSkirt_Scenes[20 * 456];
-unsigned char Actor_Explosion_Sying_Scenes[40 * 200];
+unsigned char Actor_Explosion_Dying_Scenes[40 * 400];
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
@@ -135,7 +135,46 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 8), -20, -20, &commonShape},
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 9), -20, -20, &commonShape},
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 10), -20, -20, &commonShape},
-    {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 11), -20, -20, &commonShape}};
+    {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 11), -20, -20, &commonShape},
+
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 0), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 1), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 2), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 3), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 4), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 5), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 6), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 7), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 8), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 9), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 10), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 11), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 12), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 13), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 14), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 15), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 16), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 17), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 18), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 19), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 20), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 21), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 22), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 23), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 24), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 25), -15, -20, &commonShape},
+
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 0), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 1), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 2), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 6), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 7), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 8), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 9), -20, -20, &commonShape}    
+  };
 
 void loadFile(char *filename, unsigned char *dest)
 {
@@ -172,7 +211,7 @@ void loadSprites()
   loadFile("bin\\ene1_1.raw", Enemy1_Walking_Hitting_Scenes);
 
   loadFile("bin\\milady_0.raw", Milady_Walking_RaisingSkirt_Scenes);
-  loadFile("bin\\explosio.raw", Actor_Explosion_Sying_Scenes);
+  loadFile("bin\\explosio.raw", Actor_Explosion_Dying_Scenes);
 }
 
 void cleanActors()
