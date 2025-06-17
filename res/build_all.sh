@@ -1,5 +1,7 @@
 #!/bin/bash
-../TOOLS/getPalette.sh dashboard.bmp
+../tools/getPalette.sh loading_screen_logo.bmp
+mv palette.bin openpal.bin
+../tools/getPalette.sh dashboard.bmp
 rm bitmap.bin
 python3 ../tools/getBitmap.py prota_running_shooting.bmp
 python3 ../tools/getBitmap.py prota_running_shooting_gun_bazooka.bmp
@@ -14,5 +16,6 @@ python3 ../tools/getBitmap.py dashboard.bmp
 python3 ../tools/getBitmap.py weapons_dashboard.bmp
 python3 ../tools/getBitmap.py oldLady_walking_hitting.bmp
 python3 ../tools/getBitmap.py oldLady_dying.bmp
+python3 ../tools/getBitmap.py loading_screen_logo.bmp
 
 

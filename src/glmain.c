@@ -32,6 +32,9 @@ unsigned char protaActorIndex;
 
 unsigned char currentSelectedWeapon;  // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
 
+unsigned char *openingScreen;
+
+
 void initStatusAndSubStatus() {
   gameStatus = 0;
   gameSubStatus = 0;
@@ -71,8 +74,16 @@ void gameLogicMain() {
 
 void gameLogicIntro() {
   set_video_mode(0X13);
-  loadSprites();
 
+  loadPaletteMCGA("bin\\openpal.bin");
+  openingScreen = loadBinaryFile("bin\\opening.raw", 320 * 200);
+
+  overwriteBufferWithAnotherBufferExt((char *)SCREEN_LIN_ADDR, openingScreen, 320, 200, 320);
+
+  while (getControllerStatus() != SCAN_SPACE) {
+  }
+
+  loadSprites();
   //load mastermap
   masterMap = loadBinaryFile("bin\\map\\mmap.raw",MASTER_MAP_WIDTH*MASTER_MAP_HEIGHT);
   //load mapresources
