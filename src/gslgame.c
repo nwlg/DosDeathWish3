@@ -28,7 +28,7 @@ void gameSubstatus_Game_Init()
   weaponsOnDashboard = loadBinaryFile("bin\\weapons.raw", 32*64);
 
   cleanActors();
-  currentSelectedWeapon = 0;
+  currentSelectedWeapon = WEAPON_BAZOOKA;
   // Add prota
   protaActorIndex = addActor(ACTOR_PROTA_ID, 160, ACTOR_Y, ACTOR_RIGHT);
 
@@ -283,7 +283,7 @@ void spawnActors()
   unsigned char direction;
   int i;
 
-  i=rand()%400;
+  i=rand()%200;
   if (i < 2)
   {
     direction = ACTOR_LEFT + ((ticks >>1) & 0x01); // 3 or 4

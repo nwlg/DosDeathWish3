@@ -91,7 +91,7 @@ void miladyLogicUpdate(int i) {
   }
 }
 
-static void miladyWalkAgain(int i)
+void miladyWalkAgain(int i)
 {
   actorList[i].Counter2 = (rand() % (5 * 60)) + 2; // 0 to 5 seconds
   actorList[i].Status = STATUS_MILADY_WALKING;

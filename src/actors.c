@@ -444,6 +444,29 @@ static unsigned char findNextHittableActorIndex(int startIndex, int endIndex, in
   return 255;
 }
 
+// finds from prota perspective
+static unsigned char findNextHittableActorIndexBazooka(int startIndex, int endIndex, int step)
+{
+  int i = startIndex;
+  unsigned char retVal;
+
+  while (i != endIndex)
+  {
+    if (actorsSortByStreetX[i] == 255)
+    {
+      return 255;
+    }
+    if ((retVal = checkHittableActorsAtActorsSortByStreetX(i, protaActorIndex)) != 255)
+    {
+      return retVal; // actor index at actorList
+    }
+    i += step;
+  }
+  return 255;
+}
+
+
+
 // Return actorList index or 255 (nothing hittable)
 unsigned char getNextHittableActorIndex(int actorIndex)
 {
@@ -472,6 +495,38 @@ unsigned char getNextHittableActorIndex(int actorIndex)
 
   return findNextHittableActorIndex(startIndex, endIndex, step, actorIndex);
 }
+
+
+
+// Return actorList index or 255 (nothing hittable)
+unsigned char getNextHittableActorIndexForBazooka(int actorIndex)
+{
+  int startIndex, endIndex, step;
+
+  if (actorList[protaActorIndex].Direction == ACTOR_RIGHT) // check from prota direction perspective
+  {
+    if (actorList[actorIndex].IndexAtActorsSortByStreetX == MAX_NUMBER_ACTORS - 1)
+    {
+      return 255;
+    }
+    startIndex = actorList[actorIndex].IndexAtActorsSortByStreetX + 1;
+    endIndex = MAX_NUMBER_ACTORS;
+    step = 1;
+  }
+  else
+  { // ACTOR_LEFT
+    if (actorList[actorIndex].IndexAtActorsSortByStreetX == 0)
+    {
+      return 255;
+    }
+    startIndex = actorList[actorIndex].IndexAtActorsSortByStreetX - 1;
+    endIndex = -1;
+    step = -1;
+  }
+
+  return findNextHittableActorIndexBazooka(startIndex, endIndex, step);
+}
+
 
 // Return actorIndex at actorList-found, 255 - not found
 unsigned char checkHittableActorsAtActorsSortByStreetX(int indexAtActorsSortByStreetX, int actorIndex)

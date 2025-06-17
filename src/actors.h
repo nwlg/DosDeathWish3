@@ -28,6 +28,7 @@ unsigned char checkIfActorIsAboutToLeaveStreetOffset(int actorIndex, int offset)
 void turnActorDirection(int actorIndex);
 
 unsigned char getNextHittableActorIndex(int actorIndex);
+unsigned char getNextHittableActorIndexForBazooka(int actorIndex);
 
 unsigned char checkHittableActorsAtActorsSortByStreetX(int indexAtActorsSortByStreetX, int actorIndex);
 

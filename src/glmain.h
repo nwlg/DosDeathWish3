@@ -51,6 +51,13 @@ extern unsigned char currentSelectedWeapon;
 #define SCAN_N     0x31
 #define SCAN_M     0x32
 
+// 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
+#define WEAPON_BAZOOKA      0
+#define WEAPON_GUN          1
+#define WEAPON_MACHINEGUN   2
+#define WEAPON_SHOTGUN      3
+
+
 void initStatusAndSubStatus();
 void nextStatus();
 void nextSubStatus();
