@@ -111,6 +111,13 @@ void enemy0LogicUpdate(int i)
       actorList[i].Status = STATUS_ENE0_HURT_1;
       actorList[i].Counter0 = ENE0_HURT_FRAMES*2;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY0_DYING_RIGHT_1 : ENEMY0_DYING_LEFT_1;
+      //machine gun?
+      if (currentSelectedWeapon==2 && checkIfActorIsAboutToLeaveStreetOffset(i,8)!=1){
+        actorList[i].Moving = 1; // allow movement
+        actorList[i].SpeedX.SpeedXWord = actorList[protaActorIndex].Direction==ACTOR_RIGHT ? ENE0_SPEED + (rand() % 4) : -ENE0_SPEED - (rand() % 4);
+      } else {
+        actorList[i].Moving = 0; // stop moving
+      }
     }
     break;
 
@@ -125,6 +132,7 @@ void enemy0LogicUpdate(int i)
 
   case STATUS_ENE0_DEAD:
     actorList[i].Life = 0;
+    actorList[i].Moving = 0; //because of machine gun
     break;
   }
 }

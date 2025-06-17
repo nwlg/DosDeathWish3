@@ -23,6 +23,8 @@ void discardActorNotInbounds(int actorIndex);
 
 unsigned char checkIfActorIsAboutToLeaveStreet(int actorIndex);
 
+unsigned char checkIfActorIsAboutToLeaveStreetOffset(int actorIndex, int offset);
+
 void turnActorDirection(int actorIndex);
 
 unsigned char getNextHittableActorIndex(int actorIndex);

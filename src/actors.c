@@ -370,6 +370,19 @@ unsigned char checkIfActorIsAboutToLeaveStreet(int actorIndex)
   }
 }
 
+// intended for machine gun
+unsigned char checkIfActorIsAboutToLeaveStreetOffset(int actorIndex, int offset)
+{
+  if (actorList[actorIndex].X.Xbytes.X < ACTOR_LOWER_STREET_MIN+offset || actorList[actorIndex].X.Xbytes.X + offset > streetEndPixels + ACTOR_UPPER_STREET_MAX)
+  {
+    return 1;
+  }
+  else
+  {
+    return 0;
+  }
+}
+
 void turnActorDirection(int actorIndex)
 {
   actorList[actorIndex].Direction = (actorList[actorIndex].Direction == ACTOR_RIGHT) ? ACTOR_LEFT : ACTOR_RIGHT;
