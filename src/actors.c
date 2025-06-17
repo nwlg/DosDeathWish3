@@ -23,7 +23,12 @@ unsigned char Enemy1_Dying_Scenes[40 * 240];
 unsigned char Enemy1_Walking_Hitting_Scenes[31 * 640];
 
 unsigned char Milady_Walking_RaisingSkirt_Scenes[20 * 456];
+
 unsigned char Actor_Explosion_Dying_Scenes[40 * 400];
+
+unsigned char OldLady_Dying_Scenes[39 * 96];
+unsigned char OldLady_Walking_Hitting_Scenes[28 * 630];
+
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
@@ -180,7 +185,33 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 9), -20, -20, &commonShape},
     //machine gun
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 18), -15, -20, &commonShape},
-    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 19), -15, -20, &commonShape}
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 19), -15, -20, &commonShape},
+
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 0), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 1), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 2), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 3), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 4), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 5), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 6), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 7), -15, -20, &commonShape},
+
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 8), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 9), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 10), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 11), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 12), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 13), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 14), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 15), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 16), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 17), -15, -20, &commonShape},
+
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 0), -20, -20, &commonShape},
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 1), -20, -20, &commonShape},
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 2), -20, -20, &commonShape},
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 3), -20, -20, &commonShape}
+
   };
 
 void loadFile(char *filename, unsigned char *dest)
@@ -219,6 +250,9 @@ void loadSprites()
 
   loadFile("bin\\milady_0.raw", Milady_Walking_RaisingSkirt_Scenes);
   loadFile("bin\\explosio.raw", Actor_Explosion_Dying_Scenes);
+
+  loadFile("bin\\oldLdy_0.raw", OldLady_Dying_Scenes);
+  loadFile("bin\\oldLdy_1.raw", OldLady_Walking_Hitting_Scenes);
 }
 
 void cleanActors()

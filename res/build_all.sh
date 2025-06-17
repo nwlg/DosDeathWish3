@@ -12,5 +12,7 @@ python3 ../tools/getBitmap.py milady_walking_RaisingSkirt.bmp
 python3 ../tools/getBitmap.py actor_explosion_dying.bmp
 python3 ../tools/getBitmap.py dashboard.bmp
 python3 ../tools/getBitmap.py weapons_dashboard.bmp
+python3 ../tools/getBitmap.py oldLady_walking_hitting.bmp
+python3 ../tools/getBitmap.py oldLady_dying.bmp
 
 
