@@ -123,7 +123,7 @@ void protaLogicUpdate(int i)
         // actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_MACHINEGUN_RIGHT_0 : PROTA_SHOOTING_MACHINEGUN_LEFT_0;
         break;
       case WEAPON_SHOTGUN: // shotgun
-        actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2;
+        actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2 + PROTA_SHOOTING_FRAMES;
         actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_RIGHT_1 : PROTA_SHOOTING_LEFT_1;
         break;
       }

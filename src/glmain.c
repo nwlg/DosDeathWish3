@@ -73,6 +73,8 @@ void gameLogicMain() {
 }
 
 void gameLogicIntro() {
+  unsigned char aKey;
+
   set_video_mode(0X13);
 
   loadPaletteMCGA("bin\\openpal.bin");
@@ -80,9 +82,11 @@ void gameLogicIntro() {
 
   overwriteBufferWithAnotherBufferExt((char *)SCREEN_LIN_ADDR, openingScreen, 320, 200, 320);
 
-  while (getControllerStatus() != SCAN_SPACE) {
+  //wait for keypress
+  aKey = getControllerStatus();
+  while (aKey==getControllerStatus()){
   }
-
+  
   loadSprites();
   //load mastermap
   masterMap = loadBinaryFile("bin\\map\\mmap.raw",MASTER_MAP_WIDTH*MASTER_MAP_HEIGHT);

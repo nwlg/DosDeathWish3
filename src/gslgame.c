@@ -283,7 +283,7 @@ void spawnActors()
   unsigned char direction;
   int i;
 
-  i=rand()%200;
+  i=rand()%300;
   if (i < 2)
   {
     direction = ACTOR_LEFT + ((ticks >>1) & 0x01); // 3 or 4
