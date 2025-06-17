@@ -1,15 +1,18 @@
 #!/bin/bash
 ../TOOLS/getPalette.sh dashboard.bmp
 rm bitmap.bin
-python3 ../tools/getBitmap.py dashboard.bmp
 python3 ../tools/getBitmap.py prota_running_shooting.bmp
+python3 ../tools/getBitmap.py prota_running_shooting_gun_bazooka.bmp
 python3 ../tools/getBitmap.py prota_dying.bmp
 python3 ../tools/getBitmap.py enemy0_running_shooting.bmp
 python3 ../tools/getBitmap.py enemy0_dying.bmp
 python3 ../tools/getBitmap.py enemy1_walking_hitting.bmp
 python3 ../tools/getBitmap.py enemy1_dying.bmp
 python3 ../tools/getBitmap.py milady_walking_RaisingSkirt.bmp
+python3 ../tools/getBitmap.py actor_explosion_dying.bmp
+python3 ../tools/getBitmap.py dashboard.bmp
 python3 ../tools/getBitmap.py weapons_dashboard.bmp
 python3 ../tools/getBitmap.py oldLady_walking_hitting.bmp
 python3 ../tools/getBitmap.py oldLady_dying.bmp
+
 

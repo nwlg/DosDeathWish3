@@ -6,13 +6,15 @@
 #include "logic/miladyl.h"
 #include "logic/ene1l.h"
 #include "logic/protal.h"
+#include "logic/exploding.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
 #include <string.h>
 
 unsigned char Prota_Dying_Scenes[40 * 320];
-unsigned char Prota_Running_Shooting_Scenes[31 * 720];
+unsigned char Prota_Running_Shooting_Scenes[31 * 800];
+unsigned char Prota_Running_Shooting_Gun_Bazooka_Scenes[30 * 1040];
 
 unsigned char Enemy0_Dying_Scenes[40 * 240];
 unsigned char Enemy0_Running_Shooting_Scenes[31 * 400];
@@ -22,13 +24,16 @@ unsigned char Enemy1_Walking_Hitting_Scenes[31 * 640];
 
 unsigned char Milady_Walking_RaisingSkirt_Scenes[20 * 456];
 
+unsigned char Actor_Explosion_Dying_Scenes[40 * 400];
+
 unsigned char OldLady_Dying_Scenes[39 * 96];
 unsigned char OldLady_Walking_Hitting_Scenes[28 * 630];
+
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
-ActorInitDefault actorDefaultByType[5] = {
+ActorInitDefault actorDefaultByType[6] = {
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START,&protaLogicInit, &protaLogicUpdate,
@@ -39,15 +44,18 @@ ActorInitDefault actorDefaultByType[5] = {
      &enemy1KillLogic, &enemy1UpdateScenesLogic}, // ACTOR_ENEMY1_ID
     {MILADY_WALKING_RIGHT_0, 10, 0x01, NO_STATUS ,&miladyLogicInit, &miladyLogicUpdate,
      &miladyKillLogic, &miladyUpdateScenesLogic}, // ACTOR_MILADY_ID
+    {ACTOR_EXPLOSION_DYING_RIGHT_0, 10, 0x01, NO_STATUS ,&explodingLogicInit, &explodingLogicUpdate,
+     &explodingKillLogic, &explodingUpdateScenesLogic} // ACTOR_EXPLOSION_ID
 };
 
 // HittableActors
 //  Prota is first entry and so on
-unsigned char hittableActorsByActor[5 * 4] = {
+unsigned char hittableActorsByActor[5 * 5] = {
     ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, 255, 255, 255, // ACTOR_PROTA_ID
     ACTOR_PROTA_ID, 255, 255, 255, 255,              // ACTOR_ENEMY0_ID
     ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, 255, 255, 255,  // ACTOR_ENEMY1_ID
-    255, 255, 255, 255, 255                          // ACTOR_MILADY_ID
+    255, 255, 255, 255, 255,                         // ACTOR_MILADY_ID
+    255, 255, 255, 255, 255                          // ACTOR_EXPLOSION_ID
 };
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
@@ -138,6 +146,47 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 10), -20, -20, &commonShape},
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 11), -20, -20, &commonShape},
 
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 0), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 1), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 2), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 3), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 4), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 5), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 6), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 7), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 8), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 9), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 10), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 11), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 12), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 13), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 14), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 15), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 16), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 17), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 18), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 19), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 20), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 21), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 22), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 23), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 24), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Gun_Bazooka_Scenes + (30 * 40 * 25), -15, -20, &commonShape},
+
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 0), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 1), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 2), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 6), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 7), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 8), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 9), -20, -20, &commonShape},
+    //machine gun
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 18), -15, -20, &commonShape},
+    {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 19), -15, -20, &commonShape},
+
     {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 0), -15, -20, &commonShape},
     {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 1), -15, -20, &commonShape},
     {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 2), -15, -20, &commonShape},
@@ -161,7 +210,9 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 0), -20, -20, &commonShape},
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 1), -20, -20, &commonShape},
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 2), -20, -20, &commonShape},
-    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 3), -20, -20, &commonShape}};
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 3), -20, -20, &commonShape}
+
+  };
 
 void loadFile(char *filename, unsigned char *dest)
 {
@@ -189,6 +240,7 @@ void loadSprites()
 {
   loadFile("bin\\pro_0.raw", Prota_Dying_Scenes);
   loadFile("bin\\pro_1.raw", Prota_Running_Shooting_Scenes);
+  loadFile("bin\\pro_2.raw", Prota_Running_Shooting_Gun_Bazooka_Scenes);
 
   loadFile("bin\\ene0_0.raw", Enemy0_Dying_Scenes);
   loadFile("bin\\ene0_1.raw", Enemy0_Running_Shooting_Scenes);
@@ -197,6 +249,7 @@ void loadSprites()
   loadFile("bin\\ene1_1.raw", Enemy1_Walking_Hitting_Scenes);
 
   loadFile("bin\\milady_0.raw", Milady_Walking_RaisingSkirt_Scenes);
+  loadFile("bin\\explosio.raw", Actor_Explosion_Dying_Scenes);
 
   loadFile("bin\\oldLdy_0.raw", OldLady_Dying_Scenes);
   loadFile("bin\\oldLdy_1.raw", OldLady_Walking_Hitting_Scenes);
@@ -262,7 +315,7 @@ unsigned char addActor(unsigned char actorType, unsigned short X,
   actorList[i].LogicUpdate = actorDefaultByType[actorType].LogicUpdate;
   actorList[i].UpdateScenes = actorDefaultByType[actorType].UpdateScenes;
   actorList[i].LogicInit = actorDefaultByType[actorType].LogicInit;
-  actorList[i].IAmHitStatus = actorDefaultByType[actorType].IAmHitStatus;
+  actorList[i].IAmHitStatus = actorDefaultByType[actorType].IAmHitStatus; //+1 is exploding
 
   memcpy(actorList[i].HittableActors, hittableActorsByActor + (5 * (actorType - 1)), 5);
 
@@ -342,6 +395,19 @@ void discardActorNotInbounds(int actorIndex)
 unsigned char checkIfActorIsAboutToLeaveStreet(int actorIndex)
 {
   if (actorList[actorIndex].X.Xbytes.X < ACTOR_LOWER_STREET_MIN || actorList[actorIndex].X.Xbytes.X > streetEndPixels + ACTOR_UPPER_STREET_MAX)
+  {
+    return 1;
+  }
+  else
+  {
+    return 0;
+  }
+}
+
+// intended for machine gun
+unsigned char checkIfActorIsAboutToLeaveStreetOffset(int actorIndex, int offset)
+{
+  if (actorList[actorIndex].X.Xbytes.X < ACTOR_LOWER_STREET_MIN+offset || actorList[actorIndex].X.Xbytes.X + offset > streetEndPixels + ACTOR_UPPER_STREET_MAX)
   {
     return 1;
   }

@@ -1,5 +1,6 @@
 #include "ene0l.h"
 #include "protal.h"
+#include "../glmain.h"
 #include "../actors.h"
 #include "../main.h"
 #include "../sound.h"
@@ -96,6 +97,12 @@ void enemy0LogicUpdate(int i)
     actorList[i].Counter0 = ENE0_HURT_FRAMES*2;
     actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY0_DYING_RIGHT_0 : ENEMY0_DYING_LEFT_0;
     break;
+  
+  // +1 hurt_start
+  case STATUS_ENE0_EXPLODE:
+    addActor(ACTOR_EXPLOSION_ID, actorList[i].X.Xbytes.X, actorList[i].Y.Ybytes.Y, actorList[i].Direction);
+    actorList[i].Id = 0;
+    break;
 
   case STATUS_ENE0_HURT_0:
     actorList[i].Counter0--;
@@ -104,6 +111,13 @@ void enemy0LogicUpdate(int i)
       actorList[i].Status = STATUS_ENE0_HURT_1;
       actorList[i].Counter0 = ENE0_HURT_FRAMES*2;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY0_DYING_RIGHT_1 : ENEMY0_DYING_LEFT_1;
+      //machine gun?
+      if (currentSelectedWeapon==2 && checkIfActorIsAboutToLeaveStreetOffset(i,8)!=1){
+        actorList[i].Moving = 1; // allow movement
+        actorList[i].SpeedX.SpeedXWord = actorList[protaActorIndex].Direction==ACTOR_RIGHT ? ENE0_SPEED + (rand() % 4) : -ENE0_SPEED - (rand() % 4);
+      } else {
+        actorList[i].Moving = 0; // stop moving
+      }
     }
     break;
 
@@ -112,12 +126,13 @@ void enemy0LogicUpdate(int i)
     if (actorList[i].Counter0 == 0)
     {
       actorList[i].Status = STATUS_ENE0_DEAD;
-      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY0_DYING_RIGHT_2 : ENEMY0_DYING_LEFT_2;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY0_DYING_RIGHT_2 : ENEMY0_DYING_LEFT_2;  
     }
     break;
 
   case STATUS_ENE0_DEAD:
     actorList[i].Life = 0;
+    actorList[i].Moving = 0; //because of machine gun
     break;
   }
 }

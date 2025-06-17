@@ -59,14 +59,40 @@ void protaLogicUpdate(int i)
 
   case STATUS_PROTA_SHOOTING_0:
     actorList[i].Moving = 0; // stop moving
-    index = getNextHittableActorIndex(i);
-    if (index != 255) // found hittable actor
-    {
-      actorList[index].Status = actorList[index].IAmHitStatus;
-    }
     actorList[i].Status = STATUS_PROTA_SHOOTING_1;
-    actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2;
-    actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_RIGHT_0 : PROTA_SHOOTING_LEFT_0;
+    switch (currentSelectedWeapon) // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
+    {
+    case 0: // bazooka
+      actorList[i].Counter0 = PROTA_SHOOTING_FRAMES;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_BAZOOKA_RIGHT_0 : PROTA_SHOOTING_BAZOOKA_LEFT_0;
+      break;
+    case 1:                                          // gun
+      actorList[i].Counter0 = PROTA_SHOOTING_FRAMES; // fast
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_GUN_RIGHT_0 : PROTA_SHOOTING_GUN_LEFT_0;
+      break;
+    case 2:
+      // hit
+      index = getNextHittableActorIndex(i);
+      if (index != 255) // found hittable actor
+      {
+        actorList[index].Status = actorList[index].IAmHitStatus;
+      } // machinegun
+      playSample(SFX_GUN);
+      actorList[i].Counter0 = PROTA_SHOOTING_FRAMES / 2; // very fast
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_MACHINEGUN_RIGHT_0 : PROTA_SHOOTING_MACHINEGUN_LEFT_0;
+      break;
+    case 3: // shotgun
+      // hit
+      index = getNextHittableActorIndex(i);
+      if (index != 255) // found hittable actor
+      {
+        actorList[index].Status = actorList[index].IAmHitStatus;
+      }
+      playSample(SFX_SHOTGUN);
+      actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_RIGHT_0 : PROTA_SHOOTING_LEFT_0;
+      break;
+    }
     break;
 
   case STATUS_PROTA_SHOOTING_1:
@@ -74,15 +100,77 @@ void protaLogicUpdate(int i)
     if (actorList[i].Counter0 == 0)
     {
       actorList[i].Status = STATUS_PROTA_SHOOTING_2;
-      actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2;
-      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_RIGHT_1 : PROTA_SHOOTING_LEFT_1;
+      switch (currentSelectedWeapon) // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
+      {
+      case 0: // bazooka
+        actorList[i].Counter0 = PROTA_SHOOTING_FRAMES + PROTA_SHOOTING_FRAMES / 4;
+        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_BAZOOKA_RIGHT_1 : PROTA_SHOOTING_BAZOOKA_LEFT_1;
+        break;
+      case 1: // gun
+        // hit
+        index = getNextHittableActorIndex(i);
+        if (index != 255) // found hittable actor
+        {
+          actorList[index].Status = actorList[index].IAmHitStatus;
+        }
+        playSample(SFX_GUN);
+        actorList[i].Counter0 = PROTA_SHOOTING_FRAMES; // fast
+        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_GUN_RIGHT_1 : PROTA_SHOOTING_GUN_LEFT_1;
+        break;
+      case 2:                                              // machinegun
+        actorList[i].Counter0 = PROTA_SHOOTING_FRAMES / 2; // very fast
+        // actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_MACHINEGUN_RIGHT_0 : PROTA_SHOOTING_MACHINEGUN_LEFT_0;
+        break;
+      case 3: // shotgun
+        actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2;
+        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_RIGHT_1 : PROTA_SHOOTING_LEFT_1;
+        break;
+      }
     }
     break;
 
   case STATUS_PROTA_SHOOTING_2:
     actorList[i].Counter0--;
     if (actorList[i].Counter0 == 0)
-    {                          // come back the regular status
+    {
+
+      switch (currentSelectedWeapon) // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
+      {
+      case 0: // bazooka
+        // hit
+        index = getNextHittableActorIndex(i);
+        if (index != 255) // found hittable actor
+        {
+          actorList[index].Status = actorList[index].IAmHitStatus + 1; // exploding status
+        }
+        playSample(SFX_BOOM);
+        actorList[i].Counter0 = PROTA_SHOOTING_FRAMES + PROTA_SHOOTING_FRAMES / 2;
+        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_BAZOOKA_RIGHT_2 : PROTA_SHOOTING_BAZOOKA_LEFT_2;
+        actorList[i].Status = STATUS_PROTA_SHOOTING_3;
+        break;
+      case 1:                                          // gun
+        actorList[i].Counter0 = PROTA_SHOOTING_FRAMES; // fast
+        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_SHOOTING_GUN_RIGHT_2 : PROTA_SHOOTING_GUN_LEFT_2;
+        actorList[i].Status = STATUS_PROTA_SHOOTING_3;
+        break;
+      case 2:                                              // machinegun
+        actorList[i].Counter0 = PROTA_SHOOTING_FRAMES / 2; // very fast
+        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? PROTA_STILL_RIGHT : PROTA_STILL_LEFT;
+        actorList[i].Status = STATUS_PROTA_SHOOTING_3;
+        break;
+      case 3:                    // shotgun
+        actorList[i].Moving = 1; // allow movement
+        actorList[i].SpeedX.SpeedXWord = 0x0000;
+        actorList[i].Status = STATUS_PROTA_PLAYER_CONTROL;
+        break;
+      }
+    }
+    break;
+
+  case STATUS_PROTA_SHOOTING_3:
+    actorList[i].Counter0--;
+    if (actorList[i].Counter0 == 0)
+    {
       actorList[i].Moving = 1; // allow movement
       actorList[i].SpeedX.SpeedXWord = 0x0000;
       actorList[i].Status = STATUS_PROTA_PLAYER_CONTROL;
@@ -110,18 +198,39 @@ void protaUpdateScenesLogicCore(int i)
 {
   unsigned char snumber;
   snumber = actorList[i].SpriteId + 1;
-  if (actorList[i].Direction == ACTOR_RIGHT)
-  {
-    if (snumber > PROTA_RUN_RIGHT_5 || snumber < PROTA_RUN_RIGHT_0)
+
+  if (currentSelectedWeapon != 1)
+  { // weapon is not gun
+    if (actorList[i].Direction == ACTOR_RIGHT)
     {
-      snumber = PROTA_RUN_RIGHT_0;
+      if (snumber > PROTA_RUN_RIGHT_5 || snumber < PROTA_RUN_RIGHT_0)
+      {
+        snumber = PROTA_RUN_RIGHT_0;
+      }
+    }
+    else
+    {
+      if (snumber > PROTA_RUN_LEFT_5 || snumber < PROTA_RUN_LEFT_0)
+      {
+        snumber = PROTA_RUN_LEFT_0;
+      }
     }
   }
   else
-  {
-    if (snumber > PROTA_RUN_LEFT_5 || snumber < PROTA_RUN_LEFT_0)
+  { // selected weapon is gun
+    if (actorList[i].Direction == ACTOR_RIGHT)
     {
-      snumber = PROTA_RUN_LEFT_0;
+      if (snumber > PROTA_RUN_NO_WEAPON_RIGHT_5 || snumber < PROTA_RUN_NO_WEAPON_RIGHT_0)
+      {
+        snumber = PROTA_RUN_NO_WEAPON_RIGHT_0;
+      }
+    }
+    else
+    {
+      if (snumber > PROTA_RUN_NO_WEAPON_LEFT_5 || snumber < PROTA_RUN_NO_WEAPON_LEFT_0)
+      {
+        snumber = PROTA_RUN_NO_WEAPON_LEFT_0;
+      }
     }
   }
   actorList[i].SpriteId = snumber;
@@ -164,11 +273,10 @@ void protaPlayerControl(int i)
     updateRequests = 0x08;
     actorSetSpeedX(i, 0);
   }
-  else if (controllerStatus == SCAN_SPACE &&
-           previousControllerStatus != SCAN_SPACE)
+  else if (controllerStatus == SCAN_SPACE /*&& previousControllerStatus != SCAN_SPACE*/)
   {
     // sampleNumber = sampleNumber + (ticks & 0x01); // 0 or 1
-    playSample(SFX_SHOTGUN);
+    // playSample(SFX_SHOTGUN);
     // fire your cannons!
     // first we need to check if there is still ammunition
     // if so, let's shoot
@@ -176,28 +284,23 @@ void protaPlayerControl(int i)
   }
   else if (controllerStatus == SCAN_M && previousControllerStatus != SCAN_M)
   {
-    currentSelectedWeapon = (currentSelectedWeapon + 1) & 0x03; //between 0-3
-    //repaint weapon (TODO: and remaining bullets for this weapon)
+    currentSelectedWeapon = (currentSelectedWeapon + 1) & 0x03; // between 0-3
+    // repaint weapon (TODO: and remaining bullets for this weapon)
     overwriteBufferWithAnotherBufferExt(
-          frameBufferOnRam + (DASHBOARD_WEAPON_Y*384) + (DASHBOARD_WEAPON_X+32),
-          weaponsOnDashboard + ((32*16)*currentSelectedWeapon),
-          32, 16, GAME_SCREEN_WIDTH+64);
-/*
-overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 135) + 32,
-                                      dashboard, 320, 65, 384);*/
+        frameBufferOnRam + (DASHBOARD_WEAPON_Y * 384) + (DASHBOARD_WEAPON_X + 32),
+        weaponsOnDashboard + ((32 * 16) * currentSelectedWeapon),
+        32, 16, GAME_SCREEN_WIDTH + 64);
   }
   else
   { // stop
     // set right looking at
     if (actorList[i].Direction == ACTOR_RIGHT)
     {
-      actorList[i].SpriteId =
-          PROTA_STILL_RIGHT; // next func increases this straight away
+      actorList[i].SpriteId = currentSelectedWeapon != 1 ? PROTA_STILL_RIGHT : PROTA_STILL_NO_WEAPON_RIGHT; // next func increases this straight away
     }
     else if (actorList[i].Direction == ACTOR_LEFT)
     {
-      actorList[i].SpriteId =
-          PROTA_STILL_LEFT; // next func increases this straight away
+      actorList[i].SpriteId = currentSelectedWeapon != 1 ? PROTA_STILL_LEFT : PROTA_STILL_NO_WEAPON_LEFT; // next func increases this straight away
     }
     actorSetSpeedX(i, 0);
   }

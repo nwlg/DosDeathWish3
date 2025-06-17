@@ -23,6 +23,8 @@ void discardActorNotInbounds(int actorIndex);
 
 unsigned char checkIfActorIsAboutToLeaveStreet(int actorIndex);
 
+unsigned char checkIfActorIsAboutToLeaveStreetOffset(int actorIndex, int offset);
+
 void turnActorDirection(int actorIndex);
 
 unsigned char getNextHittableActorIndex(int actorIndex);
@@ -108,6 +110,7 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
   unsigned char Parameter0;   // Passed on creation
   unsigned char Counter0;
   unsigned char Counter1;
+  unsigned short Counter2;  //word counter
   unsigned char IndexAtActorsSortByStreetX; // actorsSortByStreetX sorted , so index indicates where this actor is located on the street
   unsigned char HittableActors[5]; //255 means empty
   unsigned char IAmHitStatus;
@@ -215,33 +218,76 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define MILADY_RAISING_SKIRT_RIGHT_0 74
 #define MILADY_RAISING_SKIRT_RIGHT_1 75
 
-#define OLDLADY_WALKING_LEFT_0 76
-#define OLDLADY_WALKING_LEFT_1 77
-#define OLDLADY_WALKING_LEFT_2 78
-#define OLDLADY_WALKING_LEFT_3 79
-#define OLDLADY_WALKING_RIGHT_0 80
-#define OLDLADY_WALKING_RIGHT_1 81
-#define OLDLADY_WALKING_RIGHT_2 82
-#define OLDLADY_WALKING_RIGHT_3 83
+#define PROTA_STILL_NO_WEAPON_LEFT 76
+#define PROTA_RUN_NO_WEAPON_LEFT_0 77
+#define PROTA_RUN_NO_WEAPON_LEFT_1 78
+#define PROTA_RUN_NO_WEAPON_LEFT_2 79
+#define PROTA_RUN_NO_WEAPON_LEFT_3 80
+#define PROTA_RUN_NO_WEAPON_LEFT_4 81
+#define PROTA_RUN_NO_WEAPON_LEFT_5 82
+#define PROTA_STILL_NO_WEAPON_RIGHT 83
+#define PROTA_RUN_NO_WEAPON_RIGHT_0 84
+#define PROTA_RUN_NO_WEAPON_RIGHT_1 85
+#define PROTA_RUN_NO_WEAPON_RIGHT_2 86
+#define PROTA_RUN_NO_WEAPON_RIGHT_3 87
+#define PROTA_RUN_NO_WEAPON_RIGHT_4 88
+#define PROTA_RUN_NO_WEAPON_RIGHT_5 89
 
-#define OLDLADY_HITTING_LEFT_0 84
-#define OLDLADY_HITTING_LEFT_1 85
-#define OLDLADY_HITTING_LEFT_2 86
-#define OLDLADY_HITTING_LEFT_3 87
-#define OLDLADY_HITTING_LEFT_4 88
-#define OLDLADY_HITTING_RIGHT_0 89
-#define OLDLADY_HITTING_RIGHT_1 90
-#define OLDLADY_HITTING_RIGHT_2 91
-#define OLDLADY_HITTING_RIGHT_3 92
-#define OLDLADY_HITTING_RIGHT_4 93
+#define PROTA_SHOOTING_GUN_LEFT_0 90
+#define PROTA_SHOOTING_GUN_LEFT_1 91
+#define PROTA_SHOOTING_GUN_LEFT_2 92
+#define PROTA_SHOOTING_GUN_RIGHT_0 93
+#define PROTA_SHOOTING_GUN_RIGHT_1 94
+#define PROTA_SHOOTING_GUN_RIGHT_2 95
 
-#define OLDLADY_DYING_LEFT_0 94  
-#define OLDLADY_DYING_LEFT_1 95
-#define OLDLADY_DYING_RIGHT_0 96
-#define OLDLADY_DYING_RIGHT_1 97 
+#define PROTA_SHOOTING_BAZOOKA_LEFT_0 96
+#define PROTA_SHOOTING_BAZOOKA_LEFT_1 97
+#define PROTA_SHOOTING_BAZOOKA_LEFT_2 98
+#define PROTA_SHOOTING_BAZOOKA_RIGHT_0 99
+#define PROTA_SHOOTING_BAZOOKA_RIGHT_1 100
+#define PROTA_SHOOTING_BAZOOKA_RIGHT_2 101
+
+#define ACTOR_EXPLOSION_DYING_LEFT_0  102
+#define ACTOR_EXPLOSION_DYING_LEFT_1  103
+#define ACTOR_EXPLOSION_DYING_LEFT_2  104
+#define ACTOR_EXPLOSION_DYING_LEFT_3  105
+#define ACTOR_EXPLOSION_DYING_LEFT_4  106
+#define ACTOR_EXPLOSION_DYING_RIGHT_0  107
+#define ACTOR_EXPLOSION_DYING_RIGHT_1  108
+#define ACTOR_EXPLOSION_DYING_RIGHT_2  109
+#define ACTOR_EXPLOSION_DYING_RIGHT_3  110
+#define ACTOR_EXPLOSION_DYING_RIGHT_4  111
+
+#define PROTA_SHOOTING_MACHINEGUN_LEFT_0 112
+#define PROTA_SHOOTING_MACHINEGUN_RIGHT_0 113
+
+#define OLDLADY_WALKING_LEFT_0 114
+#define OLDLADY_WALKING_LEFT_1 115
+#define OLDLADY_WALKING_LEFT_2 116
+#define OLDLADY_WALKING_LEFT_3 117
+#define OLDLADY_WALKING_RIGHT_0 118
+#define OLDLADY_WALKING_RIGHT_1 119
+#define OLDLADY_WALKING_RIGHT_2 120
+#define OLDLADY_WALKING_RIGHT_3 121
+
+#define OLDLADY_HITTING_LEFT_0 122
+#define OLDLADY_HITTING_LEFT_1 123
+#define OLDLADY_HITTING_LEFT_2 124
+#define OLDLADY_HITTING_LEFT_3 125
+#define OLDLADY_HITTING_LEFT_4 126
+#define OLDLADY_HITTING_RIGHT_0 127
+#define OLDLADY_HITTING_RIGHT_1 128
+#define OLDLADY_HITTING_RIGHT_2 129
+#define OLDLADY_HITTING_RIGHT_3 130
+#define OLDLADY_HITTING_RIGHT_4 131
+
+#define OLDLADY_DYING_LEFT_0 132  
+#define OLDLADY_DYING_LEFT_1 133
+#define OLDLADY_DYING_RIGHT_0 134
+#define OLDLADY_DYING_RIGHT_1 135
 
 
-// Directions 1=Up, 2=Down, 3=Left, 4=Right
+// Directions 0=Left, 1=Right
 #define ACTOR_LEFT 0
 #define ACTOR_RIGHT 1
 
@@ -249,16 +295,17 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_ENEMY0_ID 2
 #define ACTOR_ENEMY1_ID 3
 #define ACTOR_MILADY_ID 4
+#define ACTOR_EXPLOSION_ID 5
 
 #define NO_STATUS 0
 
-#define NUMBER_OF_SPRITE_SCENES   98
+#define NUMBER_OF_SPRITE_SCENES   136
 #define ACTOR_LOWER_STREET_MIN    32+8
 #define ACTOR_UPPER_STREET_MAX    64+32+16
 
 extern Actor actorList[MAX_NUMBER_ACTORS];
 extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
 // SpriteId, Life, CollisionCfg, LogicUpdate, KillLogic, UpdateScenes
-extern ActorInitDefault actorDefaultByType[5];
+extern ActorInitDefault actorDefaultByType[6];
 
 #endif

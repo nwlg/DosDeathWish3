@@ -1,0 +1,2 @@
+logic/miladyl.c(95): Warning! W137: Extern function 'miladyWalkAgain' redeclared as static
+logic/miladyl.c(95): Note! I2002: 'miladyWalkAgain' defined in: logic/miladyl.h(18)
