@@ -1,6 +1,7 @@
 #include "oldladyl.h"
 #include "../actors.h"
 #include "../main.h"
+#include <stdlib.h>
 
 void oldladyLogicInit(int i) {
   actorList[i].Moving = 1;
@@ -9,10 +10,10 @@ void oldladyLogicInit(int i) {
   actorList[i].Counter0 = 220;
 
   if (actorList[i].Direction == ACTOR_RIGHT) {
-    actorList[i].SpriteId = OLDLADY_WALKING_LEFT_0;
+    actorList[i].SpriteId = OLDLADY_WALKING_RIGHT_0;
     actorSetSpeedX(i, OLDLADY_SPEED + (rand() % 0x10));
   } else {
-    actorList[i].SpriteId = MILADY_WALKING_LEFT_0;
+    actorList[i].SpriteId = OLDLADY_WALKING_LEFT_0;
     actorSetSpeedX(i, -OLDLADY_SPEED - (rand() % 0x10));
   }
 }
@@ -26,11 +27,7 @@ void oldladyLogicUpdate(int i) {
 
   switch (actorList[i].Status) {
     case STATUS_OLDLADY_WALKING:
-      if((actorList[i].Counter0 == 0)){
-        oldladyUpdateScenesLogicCore(i);
-        actorList[i].Counter0 = 200;
-      }
-
+    //nothing here at the moment
     break;
   }
 }
