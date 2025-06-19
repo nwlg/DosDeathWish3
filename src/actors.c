@@ -59,7 +59,7 @@ unsigned char hittableActorsByActor[6 * 5] = {
     ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, 255, 255, 255,  // ACTOR_ENEMY1_ID
     255, 255, 255, 255, 255,                         // ACTOR_MILADY_ID
     255, 255, 255, 255, 255,                         // ACTOR_EXPLOSION_ID
-    255, ACTOR_ENEMY1_ID, 255, 255, 255              // ACTOR_OLDLADY_ID
+    ACTOR_ENEMY1_ID,255, 255, 255, 255               // ACTOR_OLDLADY_ID
 };
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
