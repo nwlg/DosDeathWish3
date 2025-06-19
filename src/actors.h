@@ -297,6 +297,7 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_ENEMY1_ID 3
 #define ACTOR_MILADY_ID 4
 #define ACTOR_EXPLOSION_ID 5
+#define ACTOR_OLDLADY_ID 6
 
 #define NO_STATUS 0
 
@@ -307,6 +308,6 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 extern Actor actorList[MAX_NUMBER_ACTORS];
 extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
 // SpriteId, Life, CollisionCfg, LogicUpdate, KillLogic, UpdateScenes
-extern ActorInitDefault actorDefaultByType[6];
+extern ActorInitDefault actorDefaultByType[7];
 
 #endif

@@ -1,5 +1,5 @@
 # Makefile para Open Watcom
-OBJ=obj/main.o obj/video.o obj/actors.o obj/glmain.o obj/gslgame.o obj/logic/protal.o obj/logic/ene0l.o obj/logic/ene1l.o obj/logic/miladyl.o obj/logic/exploding.o obj/map.o obj/sound.o obj/collision.o
+OBJ=obj/main.o obj/video.o obj/actors.o obj/glmain.o obj/gslgame.o obj/logic/protal.o obj/logic/ene0l.o obj/logic/ene1l.o obj/logic/miladyl.o obj/logic/exploding.o obj/logic/oldladyl.o obj/map.o obj/sound.o obj/collision.o
 CC=wcc386
 CFLAGS=-od 
 LINK=wcl386
@@ -42,6 +42,9 @@ obj/logic/miladyl.o: logic/miladyl.c
 obj/logic/exploding.o: logic/exploding.c
     $(CC) $(CFLAGS) $< -fo=$@
     
+obj/logic/oldladyl.o: logic/oldladyl.c
+    $(CC) $(CFLAGS) $< -fo=$@
+
 obj/map.o: map.c
     $(CC) $(CFLAGS) $< -fo=$@
 

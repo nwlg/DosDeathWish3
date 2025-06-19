@@ -7,6 +7,7 @@
 #include "logic/ene1l.h"
 #include "logic/protal.h"
 #include "logic/exploding.h"
+#include "logic/oldladyl.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -33,7 +34,7 @@ unsigned char OldLady_Walking_Hitting_Scenes[28 * 630];
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
-ActorInitDefault actorDefaultByType[6] = {
+ActorInitDefault actorDefaultByType[7] = {
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START,&protaLogicInit, &protaLogicUpdate,
@@ -45,17 +46,20 @@ ActorInitDefault actorDefaultByType[6] = {
     {MILADY_WALKING_RIGHT_0, 10, 0x01, NO_STATUS ,&miladyLogicInit, &miladyLogicUpdate,
      &miladyKillLogic, &miladyUpdateScenesLogic}, // ACTOR_MILADY_ID
     {ACTOR_EXPLOSION_DYING_RIGHT_0, 10, 0x01, NO_STATUS ,&explodingLogicInit, &explodingLogicUpdate,
-     &explodingKillLogic, &explodingUpdateScenesLogic} // ACTOR_EXPLOSION_ID
+     &explodingKillLogic, &explodingUpdateScenesLogic}, // ACTOR_EXPLOSION_ID
+    {OLDLADY_WALKING_RIGHT_0, 10, 0x01, NO_STATUS ,&oldladyLogicInit, &oldladyLogicUpdate,
+     &oldladyKillLogic, &oldladyUpdateScenesLogic} // ACTOR_OLDLADY_ID
 };
 
 // HittableActors
 //  Prota is first entry and so on
-unsigned char hittableActorsByActor[5 * 5] = {
+unsigned char hittableActorsByActor[6 * 5] = {
     ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, 255, 255, 255, // ACTOR_PROTA_ID
     ACTOR_PROTA_ID, 255, 255, 255, 255,              // ACTOR_ENEMY0_ID
     ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, 255, 255, 255,  // ACTOR_ENEMY1_ID
     255, 255, 255, 255, 255,                         // ACTOR_MILADY_ID
-    255, 255, 255, 255, 255                          // ACTOR_EXPLOSION_ID
+    255, 255, 255, 255, 255,                         // ACTOR_EXPLOSION_ID
+    ACTOR_ENEMY1_ID,255, 255, 255, 255               // ACTOR_OLDLADY_ID
 };
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
@@ -187,25 +191,25 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 18), -15, -20, &commonShape},
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 19), -15, -20, &commonShape},
 
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 0), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 1), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 2), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 3), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 4), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 5), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 6), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 7), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 0), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 1), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 2), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 3), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 4), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 5), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 6), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 7), -15, -15, &commonShape},
 
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 8), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 9), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 10), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 11), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 12), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 13), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 14), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 15), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 16), -15, -20, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 17), -15, -20, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 8), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 9), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 10), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 11), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 12), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 13), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 14), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 15), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 16), -15, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 17), -15, -15, &commonShape},
 
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 0), -20, -20, &commonShape},
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 1), -20, -20, &commonShape},
