@@ -300,6 +300,8 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_OLDLADY_ID 6
 
 #define NO_STATUS 0
+#define GENERIC_BAU_STATUS 0
+
 
 #define NUMBER_OF_SPRITE_SCENES   136
 #define ACTOR_LOWER_STREET_MIN    32+8

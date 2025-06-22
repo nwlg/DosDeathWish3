@@ -2,7 +2,7 @@
 #define OLDLADYL_H
 
 
-#define STATUS_OLDLADY_WALKING                   0
+#define STATUS_OLDLADY_WALKING                   0      //Fixed. Status 0 must alway be the BAU
 #define STATUS_OLDLADY_HURT_START                1
 #define STATUS_OLDLADY_HURT_0                    2
 #define STATUS_OLDLADY_HURT_1                    3   

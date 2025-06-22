@@ -2,7 +2,7 @@
 #define MILADYL_H
 
 
-#define STATUS_MILADY_WALKING           0
+#define STATUS_MILADY_WALKING           0           //Fixed. Status 0 must alway be the BAU
 #define STATUS_MILADY_RAISING_SKIRT_0   1
 #define STATUS_MILADY_RAISING_SKIRT_1   2
 #define STATUS_MILADY_JUST_WAIT         3

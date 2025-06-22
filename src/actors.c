@@ -54,7 +54,7 @@ ActorInitDefault actorDefaultByType[7] = {
 // HittableActors
 //  Prota is first entry and so on
 unsigned char hittableActorsByActor[6 * 5] = {
-    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, 255, 255, 255,                  // ACTOR_PROTA_ID
+    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_OLDLADY_ID, 255, 255,     // ACTOR_PROTA_ID
     ACTOR_PROTA_ID, 255, 255, 255, 255,                               // ACTOR_ENEMY0_ID
     ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, 255, 255,      // ACTOR_ENEMY1_ID
     255, 255, 255, 255, 255,                                          // ACTOR_MILADY_ID
