@@ -26,7 +26,10 @@
         "algorithm": "c",
         "ctime": "c",
         "cstring": "c",
-        "oldladyl.h": "c"
+        "oldladyl.h": "c",
+        "ene2l.h": "c",
+        "ene1l.h": "c",
+        "exploding.h": "c"
     },
     "C_Cpp.default.cStandard": "c89",
     "C_Cpp.codeAnalysis.clangTidy.enabled": false,

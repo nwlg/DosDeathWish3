@@ -5,9 +5,11 @@
 #include "logic/ene0l.h"
 #include "logic/miladyl.h"
 #include "logic/ene1l.h"
+#include "logic/ene2l.h"
 #include "logic/protal.h"
 #include "logic/exploding.h"
 #include "logic/oldladyl.h"
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -34,7 +36,7 @@ unsigned char OldLady_Walking_Hitting_Scenes[28 * 630];
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
-ActorInitDefault actorDefaultByType[7] = {
+ActorInitDefault actorDefaultByType[8] = {
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START,&protaLogicInit, &protaLogicUpdate,
@@ -48,18 +50,22 @@ ActorInitDefault actorDefaultByType[7] = {
     {ACTOR_EXPLOSION_DYING_RIGHT_0, 10, 0x01, NO_STATUS ,&explodingLogicInit, &explodingLogicUpdate,
      &explodingKillLogic, &explodingUpdateScenesLogic}, // ACTOR_EXPLOSION_ID
     {OLDLADY_WALKING_RIGHT_0, 10, 0x01, STATUS_OLDLADY_HURT_START ,&oldladyLogicInit, &oldladyLogicUpdate,
-     &oldladyKillLogic, &oldladyUpdateScenesLogic} // ACTOR_OLDLADY_ID
+     &oldladyKillLogic, &oldladyUpdateScenesLogic}, // ACTOR_OLDLADY_ID
+    {ENEMY1_WALKING_RIGHT_0, 10, 0x01, STATUS_ENE2_HURT_START, &enemy2LogicInit, &enemy2LogicUpdate,
+     &enemy2KillLogic, &enemy2UpdateScenesLogic}, // ACTOR_ENEMY2_ID
+  
 };
 
 // HittableActors
 //  Prota is first entry and so on
-unsigned char hittableActorsByActor[6 * 5] = {
-    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_OLDLADY_ID, 255, 255,     // ACTOR_PROTA_ID
+unsigned char hittableActorsByActor[7 * 5] = {
+    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, ACTOR_OLDLADY_ID, 255,     // ACTOR_PROTA_ID
     ACTOR_PROTA_ID, 255, 255, 255, 255,                               // ACTOR_ENEMY0_ID
     ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, 255, 255,      // ACTOR_ENEMY1_ID
     255, 255, 255, 255, 255,                                          // ACTOR_MILADY_ID
     255, 255, 255, 255, 255,                                          // ACTOR_EXPLOSION_ID
-    ACTOR_ENEMY1_ID,255, 255, 255, 255                                // ACTOR_OLDLADY_ID
+    ACTOR_ENEMY1_ID,255, 255, 255, 255,                               // ACTOR_OLDLADY_ID
+    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, 255, 255       // ACTOR_ENEMY2_ID
 };
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {

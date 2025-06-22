@@ -58,7 +58,7 @@ void enemy1LogicUpdate(int i)
       nextActorIndex = actorList[i].Counter1;
       if(actorList[nextActorIndex].Status == GENERIC_BAU_STATUS){
         actorList[nextActorIndex].Status = actorList[nextActorIndex].IAmHitStatus;
-        actorList[nextActorIndex].Parameter0 = actorList[i].Id;
+        actorList[nextActorIndex].Parameter0 = i;
       }
     }
     break;
