@@ -41,14 +41,24 @@ void oldladyLogicUpdate(int i) {
 
   case STATUS_OLDLADY_HURT_START:
     actorList[i].Moving = 0;
-    actorList[i].Status = STATUS_OLDLADY_FAITH_START;
+    actorList[i].Status = STATUS_OLDLADY_HURT_0;
+    actorList[i].Counter0 = OLDLADY_HURT_FRAMES;
+    actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
+    ? OLDLADY_DYING_RIGHT_0
+    : OLDLADY_DYING_LEFT_0;
     break;
+
+  case STATUS_OLDLADY_EXPLODE:
+    addActor(ACTOR_EXPLOSION_ID, actorList[i].X.Xbytes.X, actorList[i].Y.Ybytes.Y, actorList[i].Direction);
+    actorList[i].Id = 0;
+  break;
+
 
   case STATUS_OLDLADY_HURT_0:
     actorList[i].Counter0--;
     if (actorList[i].Counter0 == 0) {
       actorList[i].Status = STATUS_OLDLADY_HURT_1;
-      actorList[i].Counter0 = OLDLADY_HURT_FRAMES;
+      actorList[i].Counter0 = OLDLADY_HURT_FRAMES*2;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
                                   ? OLDLADY_DYING_RIGHT_1
                                   : OLDLADY_DYING_LEFT_1;
