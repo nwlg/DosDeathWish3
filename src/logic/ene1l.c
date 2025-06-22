@@ -54,7 +54,10 @@ void enemy1LogicUpdate(int i)
       playSample(SFX_CLUBHIT);
       // Make the other actor hurt
       nextActorIndex = actorList[i].Counter1;
-      actorList[nextActorIndex].Status = actorList[nextActorIndex].IAmHitStatus;
+      if(actorList[nextActorIndex].Status == 0){
+        actorList[nextActorIndex].Status = actorList[nextActorIndex].IAmHitStatus;
+        actorList[nextActorIndex].Parameter0 = actorList[i].Id;
+      }
     }
     break;
 

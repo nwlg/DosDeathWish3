@@ -2,6 +2,7 @@
 #include "../actors.h"
 #include "../main.h"
 #include <stdlib.h>
+#include <stdio.h>
 
 void oldladyLogicInit(int i) {
   actorList[i].Moving = 1;
@@ -20,15 +21,112 @@ void oldladyLogicInit(int i) {
 
 void oldladyLogicUpdate(int i) {
 
+  unsigned char z, actorIndex;
+
   if (checkIfActorIsAboutToLeaveStreet(i) == 1) {
     turnActorDirection(i);
     oldladyUpdateScenesLogicCore(i);
   }
 
-  switch (actorList[i].Status) {
+  switch (actorList[i].Status) 
+  {
     case STATUS_OLDLADY_WALKING:
     //nothing here at the moment
     break;
+
+    case STATUS_OLDLADY_HURT_START:
+      actorList[i].Moving = 0;
+      actorList[i].Status = STATUS_OLDLADY_FAITH_START;
+    break;
+
+
+    case STATUS_OLDLADY_HURT_0:
+      actorList[i].Counter0--;
+      if (actorList[i].Counter0 == 0){
+        actorList[i].Status = STATUS_OLDLADY_HURT_1;
+        actorList[i].Counter0 = OLDLADY_HURT_FRAMES;
+        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? OLDLADY_DYING_RIGHT_1 : OLDLADY_DYING_LEFT_1;
+      }
+      break;
+
+    case STATUS_OLDLADY_HURT_1:
+      actorList[i].Counter0--;
+      if (actorList[i].Counter0 == 0) {
+        actorList[i].Status = STATUS_OLDLADY_DEATH;
+      }  
+      break;
+
+    case STATUS_OLDLADY_FAITH_START:
+      actorList[i].Status = STATUS_OLDLADY_FAITH_0;
+      actorList[i].Counter0 = OLDLADY_FAITH_FRAMES;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? OLDLADY_HITTING_RIGHT_0 : OLDLADY_HITTING_LEFT_0;
+      break;
+
+    case STATUS_OLDLADY_FAITH_0:
+      actorList[i].Counter0--;
+      if (actorList[i].Counter0 == 0) {
+        actorList[i].Status = STATUS_OLDLADY_FAITH_1;
+        actorList[i].Counter0 = OLDLADY_FAITH_FRAMES;
+        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? OLDLADY_HITTING_RIGHT_1 : OLDLADY_HITTING_LEFT_1;
+      }  
+      break;
+
+    case STATUS_OLDLADY_FAITH_1:
+      actorList[i].Counter0--;
+      if (actorList[i].Counter0 == 0) {
+        actorList[i].Status = STATUS_OLDLADY_FAITH_2;
+        actorList[i].Counter0 = OLDLADY_FAITH_FRAMES;
+        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? OLDLADY_HITTING_RIGHT_2 : OLDLADY_HITTING_LEFT_2;
+      }  
+
+      break;
+    case STATUS_OLDLADY_FAITH_2:
+      actorList[i].Counter0--;
+      if (actorList[i].Counter0 == 0) {
+        actorList[i].Status = STATUS_OLDLADY_FAITH_3;
+        actorList[i].Counter0 = OLDLADY_FAITH_FRAMES;
+        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? OLDLADY_HITTING_RIGHT_3 : OLDLADY_HITTING_LEFT_3;
+      } 
+      break;
+
+      case STATUS_OLDLADY_FAITH_3:
+      actorList[i].Counter0--;
+      if (actorList[i].Counter0 == 0) {
+        actorList[i].Status = STATUS_OLDLADY_FAITH_4;
+        actorList[i].Counter0 = OLDLADY_FAITH_FRAMES;
+        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? OLDLADY_HITTING_RIGHT_4 : OLDLADY_HITTING_LEFT_4;
+      } 
+      break;
+
+    case STATUS_OLDLADY_FAITH_4:
+      actorList[i].Counter0--;
+      actorIndex = actorList[i].Parameter0;
+      if (actorList[i].Counter0 == 0) {
+        if(actorIndex == 6){
+        z = rand() % 2;
+          if (z==0){
+             actorList[i].Status = STATUS_OLDLADY_HURT_0;     
+             actorList[i].Counter0 = OLDLADY_HURT_FRAMES*2;
+             actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? OLDLADY_DYING_RIGHT_0 : OLDLADY_DYING_LEFT_0;
+           
+          }else{
+             actorList[actorIndex].Status = actorList[actorIndex].IAmHitStatus;
+             actorList[i].Status = STATUS_OLDLADY_WALKING;
+             actorList[i].Moving = 1; 
+            //  printf("status cachiporro: %d",actorList[actorIndex].Status);
+            //  getchar(); 
+          }
+        }else{
+           actorList[i].Status = STATUS_OLDLADY_HURT_0;     
+           actorList[i].Counter0 = OLDLADY_HURT_FRAMES*2;
+           actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? OLDLADY_DYING_RIGHT_0 : OLDLADY_DYING_LEFT_0;
+        }   
+      } 
+     
+      break;
+    case STATUS_OLDLADY_DEATH:
+      actorList[i].Life = 0;
+      break;
   }
 }
 

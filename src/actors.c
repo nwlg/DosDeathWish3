@@ -47,19 +47,19 @@ ActorInitDefault actorDefaultByType[7] = {
      &miladyKillLogic, &miladyUpdateScenesLogic}, // ACTOR_MILADY_ID
     {ACTOR_EXPLOSION_DYING_RIGHT_0, 10, 0x01, NO_STATUS ,&explodingLogicInit, &explodingLogicUpdate,
      &explodingKillLogic, &explodingUpdateScenesLogic}, // ACTOR_EXPLOSION_ID
-    {OLDLADY_WALKING_RIGHT_0, 10, 0x01, NO_STATUS ,&oldladyLogicInit, &oldladyLogicUpdate,
+    {OLDLADY_WALKING_RIGHT_0, 10, 0x01, STATUS_OLDLADY_HURT_START ,&oldladyLogicInit, &oldladyLogicUpdate,
      &oldladyKillLogic, &oldladyUpdateScenesLogic} // ACTOR_OLDLADY_ID
 };
 
 // HittableActors
 //  Prota is first entry and so on
 unsigned char hittableActorsByActor[6 * 5] = {
-    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, 255, 255, 255, // ACTOR_PROTA_ID
-    ACTOR_PROTA_ID, 255, 255, 255, 255,              // ACTOR_ENEMY0_ID
-    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, 255, 255, 255,  // ACTOR_ENEMY1_ID
-    255, 255, 255, 255, 255,                         // ACTOR_MILADY_ID
-    255, 255, 255, 255, 255,                         // ACTOR_EXPLOSION_ID
-    ACTOR_ENEMY1_ID,255, 255, 255, 255               // ACTOR_OLDLADY_ID
+    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, 255, 255, 255,                  // ACTOR_PROTA_ID
+    ACTOR_PROTA_ID, 255, 255, 255, 255,                               // ACTOR_ENEMY0_ID
+    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, 255, 255,      // ACTOR_ENEMY1_ID
+    255, 255, 255, 255, 255,                                          // ACTOR_MILADY_ID
+    255, 255, 255, 255, 255,                                          // ACTOR_EXPLOSION_ID
+    ACTOR_ENEMY1_ID,255, 255, 255, 255                                // ACTOR_OLDLADY_ID
 };
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
@@ -200,21 +200,20 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 6), -15, -15, &commonShape},
     {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 7), -15, -15, &commonShape},
 
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 8), -15, -15, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 9), -15, -15, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 10), -15, -15, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 11), -15, -15, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 12), -15, -15, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 13), -15, -15, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 14), -15, -15, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 15), -15, -15, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 16), -15, -15, &commonShape},
-    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 17), -15, -15, &commonShape},
-
-    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 0), -20, -20, &commonShape},
-    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 1), -20, -20, &commonShape},
-    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 2), -20, -20, &commonShape},
-    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 3), -20, -20, &commonShape}
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 8), -5, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 9), -5, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 10), -5, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 11), -5, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 12), -5, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 13), -5, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 14), -5, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 15), -5, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 16), -5, -15, &commonShape},
+    {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 17), -5, -15, &commonShape},
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 0), -15, -5, &commonShape},
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 1), -15, -5, &commonShape},
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 2), -15, -5, &commonShape},
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 3), -15, -5, &commonShape}
 
   };
 
