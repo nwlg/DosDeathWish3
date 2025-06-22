@@ -5,9 +5,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+// Counter1 will store current DIRECTION even when oldlady faces a different direction whilst is been attacked
+
+
 void oldladyLogicInit(int i) {
   actorList[i].Moving = 1;
   actorList[i].Direction = actorList[i].Parameter0;
+  actorList[i].Counter1 = actorList[i].Direction; 
   actorList[i].Status = STATUS_OLDLADY_WALKING;
   actorList[i].Counter0 = 220;
 
@@ -27,6 +31,7 @@ void oldladyLogicUpdate(int i) {
   if (checkIfActorIsAboutToLeaveStreet(i) == 1) {
     turnActorDirection(i);
     oldladyUpdateScenesLogicCore(i);
+    actorList[i].Counter1 = actorList[i].Direction; 
   }
 
   switch (actorList[i].Status) {
@@ -64,6 +69,10 @@ void oldladyLogicUpdate(int i) {
     actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
                                 ? OLDLADY_HITTING_RIGHT_0
                                 : OLDLADY_HITTING_LEFT_0;
+    
+    actorIndex = actorList[i].Parameter0; // this is the actual agressor index at actorList
+    //actorList[i].Counter1 = actorList[i].Direction; // Previous direction is stored
+    actorList[i].Direction = (actorList[actorIndex].Direction + 1) & 0x01; // BEAWARE OF THIS!!! 0 or 1 !!!
     break;
 
   case STATUS_OLDLADY_FAITH_0:
@@ -122,6 +131,8 @@ void oldladyLogicUpdate(int i) {
         actorList[actorIndex].Status = actorList[actorIndex].IAmHitStatus;
         actorList[i].Status = STATUS_OLDLADY_WALKING;
         actorList[i].Moving = 1;
+        //Restore original direction
+        actorList[i].Direction = actorList[i].Counter1;
         actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
         ? OLDLADY_WALKING_RIGHT_0
         : OLDLADY_WALKING_LEFT_0;
