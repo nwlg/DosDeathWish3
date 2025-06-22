@@ -56,7 +56,7 @@ void enemy2LogicUpdate(int i) {
           actorList[nextActorIndex].Status =
               actorList[nextActorIndex].IAmHitStatus;
         }
-        actorList[nextActorIndex].Parameter0 = actorList[i].Id;
+        actorList[nextActorIndex].Parameter0 = i; //BEWARE OF THIS !!!!
       }
     }
     break;

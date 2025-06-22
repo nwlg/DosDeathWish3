@@ -118,7 +118,7 @@ void oldladyLogicUpdate(int i) {
           actorList[i]
               .Parameter0; // this is the actual agressor index at actorList
 
-      if (actorList[actorIndex].Id == ACTOR_ENEMY2_ID ) { //&& (rand() % 2) == 0
+      if (actorList[actorIndex].Id == ACTOR_ENEMY2_ID && (rand() % 2) == 0) {
         actorList[actorIndex].Status = actorList[actorIndex].IAmHitStatus;
         actorList[i].Status = STATUS_OLDLADY_WALKING;
         actorList[i].Moving = 1;
