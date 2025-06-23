@@ -53,8 +53,7 @@ void enemy2LogicUpdate(int i) {
         if (actorList[nextActorIndex].Id == ACTOR_OLDLADY_ID) {
           actorList[nextActorIndex].Status = STATUS_OLDLADY_FAITH_START;
         } else {
-          actorList[nextActorIndex].Status =
-              actorList[nextActorIndex].IAmHitStatus;
+          actorList[nextActorIndex].Status =  actorList[nextActorIndex].IAmHitStatus;
         }
         actorList[nextActorIndex].Parameter0 = i; //BEWARE OF THIS !!!!
       }
