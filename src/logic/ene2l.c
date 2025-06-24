@@ -177,7 +177,7 @@ unsigned char checkIfCollides2(int i) {
       return 0; // do not hit enemy0. It should not be always hit
     }
     if (actorList[nextActorIndex].Life != 0 &&
-        getActorsDistanceAbs(i, nextActorIndex) < 20) {
+        getActorsDistanceAbs(i, nextActorIndex) < 20 && actorList[nextActorIndex].Status == GENERIC_BAU_STATUS) {
       actorList[i].Counter1 = nextActorIndex; // Use later. Write the index of
                                               // the other actor for later
 
