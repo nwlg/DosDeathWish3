@@ -10,6 +10,7 @@
   - [Street structure](#street-structure)
   - [Street pasive actors](#street-pasive-actors)
   - [Key concepts](#key-concepts)
+  - [Actor statuses](#actor-statuses)
   - [Tools.](#tools)
 
 
@@ -107,6 +108,10 @@ Locations could be included on a list and rendered when a whole street is render
 - Street section: It's a screen area: 320x128. Every section it's a World byte.
 - Street area: Every single street sections contains 4 areas L, R, C & D. TBE
 
+
+## Actor statuses
+- First status (value 0) must alway be BAU status. (so the usual).
+- If status hurting is N, status N+1 is obliterated by bazooka status.
 
 
 ## Tools.

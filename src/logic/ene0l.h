@@ -2,7 +2,7 @@
 #define ENE0L_H
 
 
-#define STATUS_ENE0_RUNNING         0
+#define STATUS_ENE0_RUNNING         0       //Fixed. Status 0 must alway be the BAU
 #define STATUS_ENE0_BEFORE_SHOOTING 1
 #define STATUS_ENE0_SHOOTING        2
 #define STATUS_ENE0_AFTER_SHOOTING  3

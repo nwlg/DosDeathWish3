@@ -1,6 +1,8 @@
 #include "ene1l.h"
 #include "protal.h"
+#include "oldladyl.h"
 #include <stdlib.h>
+#include <math.h>
 #include "../actors.h"
 #include "../main.h"
 #include "../collision.h"
@@ -54,7 +56,10 @@ void enemy1LogicUpdate(int i)
       playSample(SFX_CLUBHIT);
       // Make the other actor hurt
       nextActorIndex = actorList[i].Counter1;
-      actorList[nextActorIndex].Status = actorList[nextActorIndex].IAmHitStatus;
+      if(actorList[nextActorIndex].Status == GENERIC_BAU_STATUS){
+        actorList[nextActorIndex].Status = actorList[nextActorIndex].IAmHitStatus;
+        actorList[nextActorIndex].Parameter0 = i;
+      }
     }
     break;
 
@@ -166,11 +171,16 @@ void enemy1UpdateScenesLogicCore(int i)
 unsigned char checkIfCollides(int i)
 {
   unsigned char nextActorIndex;
+  unsigned char randomNumber;
 
   nextActorIndex = getNextHittableActorIndex(i);
   if (nextActorIndex != 255) // found hittable actor
-  {
-    if (actorList[nextActorIndex].Id == ACTOR_ENEMY0_ID && ((rand()%100)!=1)){
+  {    
+    randomNumber = rand()%100;
+    if ((actorList[nextActorIndex].Id == ACTOR_ENEMY0_ID ||  actorList[nextActorIndex].Id == ACTOR_OLDLADY_ID) 
+    && (randomNumber>3)
+    && actorList[nextActorIndex].Status==GENERIC_BAU_STATUS
+  ){
       return 0; // do not hit enemy0. It should not be always hit 
     }
     if (actorList[nextActorIndex].Life != 0 && getActorsDistanceAbs(i, nextActorIndex) < 20)

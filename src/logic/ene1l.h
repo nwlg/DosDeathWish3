@@ -1,7 +1,7 @@
 #ifndef ENE1L_H
 #define ENE1L_H
 
-#define STATUS_ENE1_WALKING         0
+#define STATUS_ENE1_WALKING         0           //Fixed. Status 0 must alway be the BAU
 #define STATUS_ENE1_HITTING_0       1
 #define STATUS_ENE1_HITTING_1       2
 #define STATUS_ENE1_HITTING_COOLDOWN  3

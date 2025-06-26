@@ -2,7 +2,7 @@
 #define PROTAL_H
 
 
-#define STATUS_PROTA_PLAYER_CONTROL         0
+#define STATUS_PROTA_PLAYER_CONTROL         0           //Fixed. Status 0 must alway be the BAU
 #define STATUS_PROTA_HURT_START             1
 #define STATUS_PROTA_HURT_0                 2
 #define STATUS_PROTA_HURT_1                 3

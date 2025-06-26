@@ -292,14 +292,17 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_LEFT 0
 #define ACTOR_RIGHT 1
 
-#define ACTOR_PROTA_ID 1
-#define ACTOR_ENEMY0_ID 2
-#define ACTOR_ENEMY1_ID 3
-#define ACTOR_MILADY_ID 4
-#define ACTOR_EXPLOSION_ID 5
-#define ACTOR_OLDLADY_ID 6
+#define ACTOR_PROTA_ID      1
+#define ACTOR_ENEMY0_ID     2
+#define ACTOR_ENEMY1_ID     3
+#define ACTOR_MILADY_ID     4
+#define ACTOR_EXPLOSION_ID  5
+#define ACTOR_OLDLADY_ID    6
+#define ACTOR_ENEMY2_ID     7
 
 #define NO_STATUS 0
+#define GENERIC_BAU_STATUS 0
+
 
 #define NUMBER_OF_SPRITE_SCENES   136
 #define ACTOR_LOWER_STREET_MIN    32+8
@@ -308,6 +311,6 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 extern Actor actorList[MAX_NUMBER_ACTORS];
 extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
 // SpriteId, Life, CollisionCfg, LogicUpdate, KillLogic, UpdateScenes
-extern ActorInitDefault actorDefaultByType[7];
+extern ActorInitDefault actorDefaultByType[8];
 
 #endif
