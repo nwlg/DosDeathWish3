@@ -32,6 +32,11 @@ unsigned char Actor_Explosion_Dying_Scenes[40 * 400];
 unsigned char OldLady_Dying_Scenes[39 * 96];
 unsigned char OldLady_Walking_Hitting_Scenes[28 * 630];
 
+unsigned char Enemy2_Dying_Scenes[40 * 240];
+unsigned char Enemy2_running_attacking_Scenes[28 * 640];
+
+
+
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
@@ -219,8 +224,32 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 0), -15, -5, &commonShape},
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 1), -15, -5, &commonShape},
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 2), -15, -5, &commonShape},
-    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 3), -15, -5, &commonShape}
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 3), -15, -5, &commonShape},
 
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 0), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 1), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 2), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 3), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 4), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 5), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 6), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 7), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 8), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 9), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 10), -15, -20, &commonShape},
+
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 11), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 12), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 13), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 14), -15, -20, &commonShape},
+    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 15), -15, -20, &commonShape},
+
+    {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 0), -20, -20, &commonShape},
+    {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 1), -20, -20, &commonShape},
+    {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 2), -20, -20, &commonShape},
+    {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
+    {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
+    {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape}    
   };
 
 void loadFile(char *filename, unsigned char *dest)
@@ -262,6 +291,9 @@ void loadSprites()
 
   loadFile("bin\\oldLdy_0.raw", OldLady_Dying_Scenes);
   loadFile("bin\\oldLdy_1.raw", OldLady_Walking_Hitting_Scenes);
+
+  loadFile("bin\\ene2_0.raw", Enemy2_Dying_Scenes);
+  loadFile("bin\\ene2_1.raw", Enemy2_running_attacking_Scenes);
 }
 
 void cleanActors()

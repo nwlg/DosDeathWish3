@@ -287,6 +287,30 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define OLDLADY_DYING_RIGHT_0 134
 #define OLDLADY_DYING_RIGHT_1 135
 
+#define ENEMY2_RUN_LEFT_0 136
+#define ENEMY2_RUN_LEFT_1 137
+#define ENEMY2_RUN_LEFT_2 138
+#define ENEMY2_RUN_LEFT_3 139
+#define ENEMY2_RUN_LEFT_4 140
+#define ENEMY2_RUN_LEFT_5 141
+#define ENEMY2_RUN_RIGHT_0 142
+#define ENEMY2_RUN_RIGHT_1 143
+#define ENEMY2_RUN_RIGHT_2 144
+#define ENEMY2_RUN_RIGHT_3 145
+#define ENEMY2_RUN_RIGHT_4 146
+#define ENEMY2_RUN_RIGHT_5 147
+
+#define ENEMY2_ATTACKING_LEFT_0 148
+#define ENEMY2_ATTACKING_LEFT_1 149
+#define ENEMY2_ATTACKING_RIGHT_0 150
+#define ENEMY2_ATTACKING_RIGHT_1 151
+
+#define ENEMY2_DYING_LEFT_0 152
+#define ENEMY2_DYING_LEFT_1 153
+#define ENEMY2_DYING_LEFT_2 154
+#define ENEMY2_DYING_RIGHT_0 155
+#define ENEMY2_DYING_RIGHT_1 156
+#define ENEMY2_DYING_RIGHT_2 157
 
 // Directions 0=Left, 1=Right
 #define ACTOR_LEFT 0
@@ -304,7 +328,7 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define GENERIC_BAU_STATUS 0
 
 
-#define NUMBER_OF_SPRITE_SCENES   136
+#define NUMBER_OF_SPRITE_SCENES   158
 #define ACTOR_LOWER_STREET_MIN    32+8
 #define ACTOR_UPPER_STREET_MAX    64+32+16
 
