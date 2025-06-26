@@ -1,6 +1,7 @@
 #!/bin/bash
-for afile in `ls |grep -i .sc2`
+FULLPATH=$1
+for afile in `ls $FULLPATH |grep -i .sc2`
 do
-	java -jar SC2ToBmp.jar ${afile}
+	java -jar SC2ToBmp.jar $FULLPATH/${afile}
 done
 
