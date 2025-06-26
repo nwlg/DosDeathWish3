@@ -1,0 +1,30 @@
+                96 + 128 + 96
+
+
+                32+64+128+64+32
+
+
+left
+2 options
+A) street left closed
+	street_left_closed.bmp
+	street.bmp take topleft to draw top row 32-95(64pixels)x8
+	street.bmp take left 64x64 to draw (32,8)
+	street_down.bmp take bottom 64 witdh, 9 height to draw at(32,84) and to (32,118)
+OR
+b) street left open
+	street.bmp take topleft to draw top row 0-95(96pixels)x8
+	street.bmp take left 32x64 to draw (0,8)
+	street.bmp take left 64x64 to draw (32,8)
+	street_down.bmp take bottom 96 witdh, 9 height to draw at(0,84) and to (0,118)
+
+center
+a) street center closed
+	street_center.bmp 128x92 to draw at (0,96)
+OR
+b) street center open
+	street.bmp take topleft to draw top row 96-224(128pixels)x8
+	street.bmp 128x64
+
+	both cases:
+	street_down.bmp	open or closed (width 128) at (96,118)
