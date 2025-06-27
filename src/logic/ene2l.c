@@ -14,10 +14,10 @@ void enemy2LogicInit(int i) {
   actorList[i].Direction = actorList[i].Parameter0;
   actorList[i].Status = STATUS_ENE2_WALKING;
   if (actorList[i].Direction == ACTOR_RIGHT) {
-    actorList[i].SpriteId = ENEMY1_WALKING_RIGHT_0;
+    actorList[i].SpriteId = ENEMY2_RUN_RIGHT_0;
     actorSetSpeedX(i, ENE2_SPEED + (rand() % 0x80));
   } else {
-    actorList[i].SpriteId = ENEMY1_WALKING_LEFT_0;
+    actorList[i].SpriteId = ENEMY2_RUN_LEFT_0;
     actorSetSpeedX(i, -ENE2_SPEED - (rand() % 0x80));
   }
 }
@@ -43,8 +43,8 @@ void enemy2LogicUpdate(int i) {
       actorList[i].Status = STATUS_ENE2_HITTING_1;
       actorList[i].Counter0 = ENE2_HITTING_FRAMES;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
-                                  ? ENEMY1_HITTING_RIGHT_1
-                                  : ENEMY1_HITTING_LEFT_1;
+                                  ? ENEMY2_ATTACKING_RIGHT_1
+                                  : ENEMY2_ATTACKING_LEFT_1;
       // play sound here
       playSample(SFX_CLUBHIT);
       // Make the other actor hurt
@@ -65,8 +65,8 @@ void enemy2LogicUpdate(int i) {
       actorList[i].Status = STATUS_ENE2_HITTING_COOLDOWN;
       actorList[i].Counter0 = ENE2_HITTING_FRAMES * 3;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
-                                  ? ENEMY1_WALKING_RIGHT_1
-                                  : ENEMY1_WALKING_LEFT_1;
+                                  ? ENEMY2_RUN_RIGHT_1
+                                  : ENEMY2_RUN_LEFT_1;
       ; // stand by
     }
     break;
@@ -87,8 +87,8 @@ void enemy2LogicUpdate(int i) {
     actorList[i].Status = STATUS_ENE2_HURT_0;
     actorList[i].Counter0 = ENE2_HURT_FRAMES * 2;
     actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
-                                ? ENEMY1_DYING_RIGHT_0
-                                : ENEMY1_DYING_LEFT_0;
+                                ? ENEMY2_DYING_LEFT_0
+                                : ENEMY2_DYING_LEFT_0;
     break;
   // +1 hurt_start
   case STATUS_ENE2_EXPLODE:
@@ -103,8 +103,8 @@ void enemy2LogicUpdate(int i) {
       actorList[i].Status = STATUS_ENE2_HURT_1;
       actorList[i].Counter0 = ENE2_HURT_FRAMES * 2;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
-                                  ? ENEMY1_DYING_RIGHT_1
-                                  : ENEMY1_DYING_LEFT_1;
+                                  ? ENEMY2_DYING_RIGHT_1
+                                  : ENEMY2_DYING_LEFT_1;
       // machine gun?
       if (currentSelectedWeapon == WEAPON_MACHINEGUN &&
           checkIfActorIsAboutToLeaveStreetOffset(i, 8) != 1) {
@@ -124,8 +124,8 @@ void enemy2LogicUpdate(int i) {
     if (actorList[i].Counter0 == 0) {
       actorList[i].Status = STATUS_ENE2_DEAD;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
-                                  ? ENEMY1_DYING_RIGHT_2
-                                  : ENEMY1_DYING_LEFT_2;
+                                  ? ENEMY2_DYING_RIGHT_2
+                                  : ENEMY2_DYING_LEFT_2;
     }
     break;
 
@@ -151,12 +151,12 @@ void enemy2UpdateScenesLogicCore(int i) {
   unsigned char snumber;
   snumber = actorList[i].SpriteId + 1;
   if (actorList[i].Direction == ACTOR_RIGHT) {
-    if (snumber > ENEMY1_WALKING_RIGHT_5 || snumber < ENEMY1_WALKING_RIGHT_0) {
-      snumber = ENEMY1_WALKING_RIGHT_0;
+    if (snumber > ENEMY2_RUN_RIGHT_5 || snumber < ENEMY2_RUN_RIGHT_0) {
+      snumber = ENEMY2_RUN_RIGHT_0;
     }
   } else {
-    if (snumber > ENEMY1_WALKING_LEFT_5 || snumber < ENEMY1_WALKING_LEFT_0) {
-      snumber = ENEMY1_WALKING_LEFT_0;
+    if (snumber > ENEMY2_RUN_LEFT_5 || snumber < ENEMY2_RUN_LEFT_0) {
+      snumber = ENEMY2_RUN_LEFT_0;
     }
   }
   actorList[i].SpriteId = snumber;
@@ -184,8 +184,8 @@ unsigned char checkIfCollides2(int i) {
       actorList[i].Status = STATUS_ENE2_HITTING_0;
       actorList[i].Counter0 = ENE2_HITTING_FRAMES;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
-                                  ? ENEMY1_HITTING_RIGHT_0
-                                  : ENEMY1_HITTING_LEFT_0;
+                                  ? ENEMY2_ATTACKING_RIGHT_0
+                                  : ENEMY2_ATTACKING_LEFT_0;
       actorList[i].Moving = 0; // stop moving
       return 1;
     }
