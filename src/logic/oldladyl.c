@@ -61,10 +61,13 @@ void oldladyLogicUpdate(int i)
 
   case STATUS_OLDLADY_SWINGING_LOOP_1:
     actorList[i].Counter0--;
+    actorIndex = actorList[i].Parameter0;
     if (actorList[i].Counter0 == 0)
     {
       actorList[i].Status = STATUS_OLDLADY_FAITH_START;
       actorList[i].Counter0 = OLDLADY_HURT_FRAMES;
+      actorList[actorIndex].Status = STATUS_ENE2_HITTING_0;
+      actorList[actorIndex].Moving = 0;
       actorList[i].Counter2--;
     }
     break;
