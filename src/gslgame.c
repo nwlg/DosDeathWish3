@@ -292,7 +292,7 @@ void spawnActors()
       if (currentMapPivot < streetEndPixels - 160 - 32 -32)
       {
         //addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y, direction);
-        addActor(ACTOR_OLDLADY_ID + (rand()%2), currentMapPivot + 320, ACTOR_Y, direction);
+        addActor(ACTOR_OLDLADY_ID + (rand()%3), currentMapPivot + 320, ACTOR_Y, direction);
       }
     }
     else
@@ -300,7 +300,7 @@ void spawnActors()
       if (currentMapPivot > 64)
       {
         //addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y, direction);
-        addActor(ACTOR_OLDLADY_ID + (rand()%2), currentMapPivot - 0, ACTOR_Y, direction);
+        addActor(ACTOR_OLDLADY_ID + (rand()%3), currentMapPivot - 0, ACTOR_Y, direction);
       }
     }
   }

@@ -9,6 +9,7 @@
 #include "logic/protal.h"
 #include "logic/exploding.h"
 #include "logic/oldladyl.h"
+#include "logic/doctorl.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -35,13 +36,15 @@ unsigned char OldLady_Walking_Hitting_Scenes[28 * 630];
 unsigned char Enemy2_Dying_Scenes[40 * 240];
 unsigned char Enemy2_running_attacking_Scenes[28 * 640];
 
+unsigned char Doctor_running_catching_Scenes[29 * 960];
+
 
 
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
-ActorInitDefault actorDefaultByType[8] = {
+ActorInitDefault actorDefaultByType[9] = {
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START,&protaLogicInit, &protaLogicUpdate,
@@ -58,19 +61,21 @@ ActorInitDefault actorDefaultByType[8] = {
      &oldladyKillLogic, &oldladyUpdateScenesLogic}, // ACTOR_OLDLADY_ID
     {ENEMY1_WALKING_RIGHT_0, 10, 0x01, STATUS_ENE2_HURT_START, &enemy2LogicInit, &enemy2LogicUpdate,
      &enemy2KillLogic, &enemy2UpdateScenesLogic}, // ACTOR_ENEMY2_ID
-  
+    {DOCTOR_RUNNING_RIGHT_0, 10, 0x01, NO_STATUS, &doctorLogicInit, &doctorLogicUpdate,
+     &doctorKillLogic, &doctorUpdateScenesLogic} // ACTOR_DOCTOR_ID
 };
 
 // HittableActors
 //  Prota is first entry and so on
-unsigned char hittableActorsByActor[7 * 5] = {
+unsigned char hittableActorsByActor[8 * 5] = {
     ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, ACTOR_OLDLADY_ID, 255,     // ACTOR_PROTA_ID
     ACTOR_PROTA_ID, 255, 255, 255, 255,                               // ACTOR_ENEMY0_ID
     ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, 255, 255,      // ACTOR_ENEMY1_ID
     255, 255, 255, 255, 255,                                          // ACTOR_MILADY_ID
     255, 255, 255, 255, 255,                                          // ACTOR_EXPLOSION_ID
     ACTOR_ENEMY1_ID,255, 255, 255, 255,                               // ACTOR_OLDLADY_ID
-    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, 255, 255       // ACTOR_ENEMY2_ID
+    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, 255, 255,      // ACTOR_ENEMY2_ID
+    255, 255, 255, 255, 255                                           // ACTOR_DOCTOR_ID
 };
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
@@ -249,7 +254,33 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 2), -20, -20, &commonShape},
     {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
     {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
-    {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape}    
+    {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
+    
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 0), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 1), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 2), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 3), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 4), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 5), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 6), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 7), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 8), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 9), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 10), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 11), -15, -20, &commonShape},
+
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 12), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 13), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 14), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 15), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 16), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 17), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 18), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 19), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 20), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 21), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 22), -15, -20, &commonShape},
+    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 23), -15, -20, &commonShape}
   };
 
 void loadFile(char *filename, unsigned char *dest)
@@ -294,6 +325,8 @@ void loadSprites()
 
   loadFile("bin\\ene2_0.raw", Enemy2_Dying_Scenes);
   loadFile("bin\\ene2_1.raw", Enemy2_running_attacking_Scenes);
+
+  loadFile("bin\\doctor_0.raw", Doctor_running_catching_Scenes);
 }
 
 void cleanActors()

@@ -312,6 +312,32 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ENEMY2_DYING_RIGHT_1 156
 #define ENEMY2_DYING_RIGHT_2 157
 
+#define DOCTOR_RUNNING_LEFT_0     158
+#define DOCTOR_RUNNING_LEFT_1     159
+#define DOCTOR_RUNNING_LEFT_2     160
+#define DOCTOR_RUNNING_LEFT_3     161
+#define DOCTOR_RUNNING_LEFT_4     162
+#define DOCTOR_RUNNING_LEFT_5     163
+#define DOCTOR_RUNNING_RIGHT_0     164
+#define DOCTOR_RUNNING_RIGHT_1     165
+#define DOCTOR_RUNNING_RIGHT_2     166
+#define DOCTOR_RUNNING_RIGHT_3     167
+#define DOCTOR_RUNNING_RIGHT_4     168
+#define DOCTOR_RUNNING_RIGHT_5     169
+
+#define DOCTOR_CATCHING_DEAD_LEFT_0     170
+#define DOCTOR_CATCHING_DEAD_LEFT_1     171
+#define DOCTOR_CATCHING_DEAD_LEFT_2     172
+#define DOCTOR_CATCHING_DEAD_LEFT_3     173
+#define DOCTOR_CATCHING_DEAD_LEFT_4     174
+#define DOCTOR_CATCHING_DEAD_LEFT_5     175
+#define DOCTOR_CATCHING_DEAD_RIGHT_0     176
+#define DOCTOR_CATCHING_DEAD_RIGHT_1     177
+#define DOCTOR_CATCHING_DEAD_RIGHT_2     178
+#define DOCTOR_CATCHING_DEAD_RIGHT_3     179
+#define DOCTOR_CATCHING_DEAD_RIGHT_4     180
+#define DOCTOR_CATCHING_DEAD_RIGHT_5     181
+
 // Directions 0=Left, 1=Right
 #define ACTOR_LEFT 0
 #define ACTOR_RIGHT 1
@@ -323,18 +349,19 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_EXPLOSION_ID  5
 #define ACTOR_OLDLADY_ID    6
 #define ACTOR_ENEMY2_ID     7
+#define ACTOR_DOCTOR_ID     8
 
 #define NO_STATUS 0
 #define GENERIC_BAU_STATUS 0
 
 
-#define NUMBER_OF_SPRITE_SCENES   158
+#define NUMBER_OF_SPRITE_SCENES   182
 #define ACTOR_LOWER_STREET_MIN    32+8
 #define ACTOR_UPPER_STREET_MAX    64+32+16
 
 extern Actor actorList[MAX_NUMBER_ACTORS];
 extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
 // SpriteId, Life, CollisionCfg, LogicUpdate, KillLogic, UpdateScenes
-extern ActorInitDefault actorDefaultByType[8];
+extern ActorInitDefault actorDefaultByType[9];
 
 #endif
