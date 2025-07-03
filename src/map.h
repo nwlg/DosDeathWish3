@@ -13,10 +13,24 @@
 
 
 extern unsigned char *masterMap;
-extern unsigned char *mapLeftBlock;
-extern unsigned char *mapCentralBlock;
-extern unsigned char *mapRightBlock;
-extern unsigned char *mapDownBlock;
+
+extern unsigned char *mapStreetLeftRightOpen;
+extern unsigned char *mapStreetLeftRightClosed;
+extern unsigned char *mapStreetCenterOpen;
+extern unsigned char *mapStreetCenterClosed;
+extern unsigned char *mapStreetDown;
+
+extern unsigned char *mapBathroomCenterClosed;
+extern unsigned char *mapBathroomLeftRightClosed;
+extern unsigned char *mapBathroomLeftRightOpen;
+
+extern unsigned char *mapSittingroomCenterClosed;
+extern unsigned char *mapSittingroomLeftRightClosed;
+extern unsigned char *mapSittingroomLeftRightOpen;
+
+extern unsigned char *mapKitchenCenterClosed;
+extern unsigned char *mapKitchenLeftRightClosed;
+extern unsigned char *mapKitchenLeftRightOpen;
 
 
 void initMapResources();

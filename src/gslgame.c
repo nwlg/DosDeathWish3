@@ -73,6 +73,7 @@ void gameSubstatus_Game_MainLoop()
   processUpdateRequest();
 
   spawnActors();
+
 }
 
 void gameSubstatus_Game_EndScreen() { nextSubStatus(); }
