@@ -66,7 +66,7 @@ void drawStreetLeftSide(unsigned char rawMapValue, unsigned char *destStart, uns
     }
 }
 
-void drawStreetCenter(unsigned char rawMapValue, unsigned char *destStart, unsigned char direction, unsigned char r) {
+void drawStreetCenter(unsigned char rawMapValue, unsigned char *destStart, unsigned char direction, unsigned char locationSubtype) {
 if (rawMapValue==0) { //street center open
     // mapStreetCenterOpen              size 128x92     location center(96,0)
     overwriteBufferWithAnotherBufferExt(destStart + 96, mapStreetCenterOpen + (direction*128*92), 128,
@@ -116,7 +116,7 @@ void drawStreetBottomCenter(unsigned char rawMapValue, unsigned char *destStart)
 void resolveXYNorth(unsigned char masterMapX, unsigned char masterMapY,
                     unsigned char *destStart) {
   // look left, above ,right and below
-  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0x30) >> 4; //0-3
+  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0x30) >> 4; //0-3
   unsigned char rawMapValue;
 
   // left side
@@ -141,7 +141,7 @@ void resolveXYSouth(unsigned char masterMapX, unsigned char masterMapY,
                     unsigned char *destStart) {
                         
   // look left, above ,right and below
-  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0x30) >> 4; //0-3
+  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0x30) >> 4; //0-3
   unsigned char rawMapValue;
 
   // left side
@@ -166,7 +166,7 @@ void resolveXYEast(unsigned char masterMapX, unsigned char masterMapY,
                    unsigned char *destStart) {
 
 // look left, above ,right and below
-  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0x30) >> 4; //0-3
+  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0x30) >> 4; //0-3
   unsigned char rawMapValue;
 
   // left side
@@ -190,7 +190,7 @@ void resolveXYEast(unsigned char masterMapX, unsigned char masterMapY,
 void resolveXYWest(unsigned char masterMapX, unsigned char masterMapY,
                    unsigned char *destStart) {
                     
-  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0x30) >> 4; //0-3
+  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0x30) >> 4; //0-3
   unsigned char rawMapValue;
 
   // left side
