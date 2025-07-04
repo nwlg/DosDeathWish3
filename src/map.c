@@ -66,7 +66,7 @@ void drawStreetLeftSide(unsigned char rawMapValue, unsigned char *destStart, uns
     }
 }
 
-void drawStreetCenter(unsigned char rawMapValue, unsigned char *destStart, unsigned char direction, unsigned char locationSubtype) {
+void drawStreetCenter(unsigned char rawMapValue, unsigned char *destStart, unsigned char direction, unsigned char r) {
 if (rawMapValue==0) { //street center open
     // mapStreetCenterOpen              size 128x92     location center(96,0)
     overwriteBufferWithAnotherBufferExt(destStart + 96, mapStreetCenterOpen + (direction*128*92), 128,
@@ -116,23 +116,23 @@ void drawStreetBottomCenter(unsigned char rawMapValue, unsigned char *destStart)
 void resolveXYNorth(unsigned char masterMapX, unsigned char masterMapY,
                     unsigned char *destStart) {
   // look left, above ,right and below
-  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] && 0x30) >> 4; //0-3
+  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0x30) >> 4; //0-3
   unsigned char rawMapValue;
 
   // left side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xc0;
   drawStreetLeftSide(rawMapValue, destStart, LOOKAT_NORTH);
 
   // center top
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY-1)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY-1)] & 0xc0;
   drawStreetCenter(rawMapValue, destStart, LOOKAT_NORTH,locationSubtype);
 
   // right side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xc0;
   drawStreetRightSide(rawMapValue, destStart, LOOKAT_NORTH);
 
   // bottom center
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xc0;
   drawStreetBottomCenter(rawMapValue, destStart);
 
 }
@@ -141,23 +141,23 @@ void resolveXYSouth(unsigned char masterMapX, unsigned char masterMapY,
                     unsigned char *destStart) {
                         
   // look left, above ,right and below
-  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] && 0x30) >> 4; //0-3
+  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0x30) >> 4; //0-3
   unsigned char rawMapValue;
 
   // left side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xc0;
   drawStreetLeftSide(rawMapValue, destStart, LOOKAT_SOUTH);
 
   // center top
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY+1)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY+1)] & 0xc0;
   drawStreetCenter(rawMapValue, destStart, LOOKAT_SOUTH, locationSubtype);
 
   // right side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xc0;
   drawStreetRightSide(rawMapValue, destStart, LOOKAT_SOUTH);
 
   // bottom center
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xc0;
   drawStreetBottomCenter(rawMapValue, destStart);
 
 }
@@ -166,23 +166,23 @@ void resolveXYEast(unsigned char masterMapX, unsigned char masterMapY,
                    unsigned char *destStart) {
 
 // look left, above ,right and below
-  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] && 0x30) >> 4; //0-3
+  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0x30) >> 4; //0-3
   unsigned char rawMapValue;
 
   // left side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY-1 )] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY-1 )] & 0xc0;
   drawStreetLeftSide(rawMapValue, destStart, LOOKAT_EAST);
 
   // center top
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1 , masterMapY)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1 , masterMapY)] & 0xc0;
   drawStreetCenter(rawMapValue, destStart, LOOKAT_EAST,locationSubtype);
 
   // right side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xc0;
   drawStreetRightSide(rawMapValue, destStart, LOOKAT_EAST);
 
   // bottom center
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xc0;
   drawStreetBottomCenter(rawMapValue, destStart);
 
 }
@@ -190,23 +190,23 @@ void resolveXYEast(unsigned char masterMapX, unsigned char masterMapY,
 void resolveXYWest(unsigned char masterMapX, unsigned char masterMapY,
                    unsigned char *destStart) {
                     
-  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] && 0x30) >> 4; //0-3
+  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0x30) >> 4; //0-3
   unsigned char rawMapValue;
 
   // left side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1 )] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1 )] & 0xc0;
   drawStreetLeftSide(rawMapValue, destStart, LOOKAT_WEST);
 
   // center top
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1 , masterMapY)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1 , masterMapY)] & 0xc0;
   drawStreetCenter(rawMapValue, destStart, LOOKAT_WEST,locationSubtype);
 
   // right side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xc0;
   drawStreetRightSide(rawMapValue, destStart, LOOKAT_WEST);
 
   // bottom center
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] && 0xc0;
+  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xc0;
   drawStreetBottomCenter(rawMapValue, destStart);
                                        
 }
@@ -221,7 +221,7 @@ void getReadyStreet() {
   unsigned char *destStart;
 
 
-  if ((masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] && 0xC0)!=0 ) { //no street?
+  if ((masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0xC0)!=0 ) { //no street?
     return;
   }
 
@@ -232,7 +232,7 @@ void getReadyStreet() {
 
     // look for the first (backwards)
     tmpX = masterMapLocationX - 1;
-    while (masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] == 0) {
+    while ((masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] & 0xc0) == 0) {
       tmpX--;
     }
     initX = tmpX + 1;
@@ -240,7 +240,7 @@ void getReadyStreet() {
 
     // look for the last (forward)
     tmpX = masterMapLocationX + 1;
-    while (masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] == 0) {
+    while ((masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] & 0xc0) == 0) {
       tmpX++;
     }
     endX = tmpX - 1;
@@ -259,7 +259,7 @@ void getReadyStreet() {
 
     // look for the first (forward)
     tmpX = masterMapLocationX + 1;
-    while (masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] == 0) {
+    while ((masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] & 0xc0) == 0) {
       tmpX++;
     }
     initX = tmpX - 1;
@@ -267,7 +267,7 @@ void getReadyStreet() {
 
     // look for the last (backwards)
     tmpX = masterMapLocationX - 1;
-    while (masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] == 0) {
+    while ((masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] & 0xc0) == 0) {
       tmpX--;
     }
     endX = tmpX + 1;
@@ -285,7 +285,7 @@ void getReadyStreet() {
 
     // look for the first (backwards)
     tmpY = masterMapLocationY - 1;
-    while (masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] == 0) {
+    while ((masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] & 0xc0) == 0) {
       tmpY--;
     }
     initY = tmpY + 1;
@@ -294,7 +294,7 @@ void getReadyStreet() {
 
     // look for the last (forward)
     tmpY = masterMapLocationY + 1;
-    while (masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] == 0) {
+    while ((masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] & 0xc0) == 0) {
       tmpY++;
     }
     endY = tmpY - 1;
@@ -313,7 +313,7 @@ void getReadyStreet() {
 
     // look for the first (forward)
     tmpY = masterMapLocationY + 1;
-    while (masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] == 0) {
+    while ((masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] & 0xc0) == 0) {
       tmpY++;
     }
     initY = tmpY - 1;
@@ -321,7 +321,7 @@ void getReadyStreet() {
 
     // look for the last (backwards)
     tmpY = masterMapLocationY - 1;
-    while (masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] == 0) {
+    while ((masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] & 0xc0) == 0) {
       tmpY--;
     }
     endY = tmpY + 1;
@@ -365,7 +365,7 @@ void initFirstTimeOnMemoryBitmapMiniMap() {
           v = y * 4 + dy + 8; // +8 because 2 4x4 blocks down (to center bitmap)
           fullMiniMapBitmapOnRam[v * MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH +
                                  u] =
-              value == 0 ? 2 : 1; // TODO: optimize? probably not
+              (value & 0xc0) == 0 ? 2 : 1; // TODO: optimize? probably not
                                   //  2 or 1 are colours
         }
       }
