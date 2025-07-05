@@ -7,9 +7,12 @@
 #include <stdlib.h>
 #include <time.h>
 #include "collision.h"
+#include <stdio.h>
+unsigned char potentiallyCatchable;
 
 void gameSubstatus_Game_Init()
 {
+  potentiallyCatchable = 255;
   lookAtDirection = INITIAL_LOOKAT;
   masterMapLocationX = INITIAL_MASTERMAPLOCATION_X;
   masterMapLocationY = INITIAL_MASTERMAPLOCATION_Y;
@@ -59,7 +62,8 @@ void gameSubstatus_Game_StartScreen()
 void gameSubstatus_Game_MainLoop()
 {
   int i;
-
+  //potentiallyCatchable = 255;
+  
   initActorsSortByStreetXArray();
   sortAndGetNewActorsSortByStreetX();
 
@@ -91,11 +95,23 @@ void updateAllActors()
     if (actorList[i].Id != 0)
     {
       updateFunction = actorList[i].LogicUpdate;
-
       updateFunction(i);
       updateActorLocationBasedOnSpeed(i);
       discardActorNotInbounds(i);
       updateSpriteScene(i); //checks if actor is not present
+    }
+    
+    if (actorList[i].Id != 0 && actorList[i].Life == 0)
+    {
+      if(actorList[i].Status != actorList[i].IAmHitStatus + 1 && actorList[i].Id != ACTOR_PROTA_ID && actorList[i].Id != ACTOR_EXPLOSION_ID && actorList[i].CaughtByDoctor == 0){
+          
+          potentiallyCatchable = i;
+
+          // printf("BUCLE: actor index: %d  , ID  :%d  actorsSortByStreetX: %d Status: %d  CaughtByDoctor: %d ", i,actorList[i].Id, actorsSortByStreetX[i], actorList[i].Status, actorList[i].CaughtByDoctor );
+          // printf("potentiallyCatchable, index: %d",potentiallyCatchable);
+          // getchar();
+      }
+  
     }
   }
 }
@@ -286,13 +302,17 @@ void spawnActors()
   i=rand()%300;
   if (i < 2)
   {
-    direction = ACTOR_LEFT + ((ticks >>1) & 0x01); // 3 or 4
+    direction = ACTOR_LEFT + ((ticks >>1) & 0x01); // 3 or 4 
     if (direction == ACTOR_LEFT)
     {
       if (currentMapPivot < streetEndPixels - 160 - 32 -32)
       {
         //addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y, direction);
-        addActor(ACTOR_OLDLADY_ID + (rand()%3), currentMapPivot + 320, ACTOR_Y, direction);
+        //addActor(ACTOR_OLDLADY_ID + (rand()%2), currentMapPivot + 320, ACTOR_Y, direction);
+        if(actorList[potentiallyCatchable].CaughtByDoctor == 0 && potentiallyCatchable != 255){
+          addActor(ACTOR_DOCTOR_ID, currentMapPivot + 320, ACTOR_Y, direction);
+          //potentiallyCatchable = 255;
+        }
       }
     }
     else
@@ -300,7 +320,8 @@ void spawnActors()
       if (currentMapPivot > 64)
       {
         //addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y, direction);
-        addActor(ACTOR_OLDLADY_ID + (rand()%3), currentMapPivot - 0, ACTOR_Y, direction);
+        //addActor(ACTOR_OLDLADY_ID + (rand()%2), currentMapPivot - 0, ACTOR_Y, direction);
+        addActor(ACTOR_OLDLADY_ID, currentMapPivot - 0, ACTOR_Y, direction);
       }
     }
   }

@@ -1,7 +1,10 @@
 #include "doctorl.h"
 #include "../actors.h"
 #include "../main.h"
+#include "../gslgame.h"
 #include <stdlib.h>
+#include <stdio.h>
+#include "oldladyl.h"
 
 
 void doctorLogicInit(int i){
@@ -31,10 +34,39 @@ void doctorLogicUpdate(int i){
     doctorUpdateScenesLogicCore(i);
   }
 
-    switch (actorList[i].Status)
+  switch (actorList[i].Status)
   {
   case STATUS_DOCTOR_RUNNING:
-    // nothing here at the moment 
+    //potentiallyCatchable = 255;
+    if(actorList[i].X.Xbytes.X == actorList[potentiallyCatchable].X.Xbytes.X){
+      actorList[i].Status = STATUS_CATCHING_RUNNING_0;
+    }
+    break;
+
+  case STATUS_CATCHING_RUNNING_0:
+    
+    //potentiallyCatchable = 255;
+    //actorList[i].CaughtByDoctor = 1;
+    actorList[i].Status = STATUS_CATCHING_RUNNING_1;
+    if (actorList[i].Direction == ACTOR_RIGHT)
+    {
+      actorList[i].SpriteId = DOCTOR_CATCHING_DEAD_RIGHT_0;
+      actorSetSpeedX(i, -DOCTOR_SPEED + (rand() % 0x10));
+      actorList[potentiallyCatchable].Status ++;
+      actorSetSpeedX(potentiallyCatchable, -DOCTOR_SPEED + (rand() % 0x10));
+    }
+    else
+    {
+      actorList[i].SpriteId = DOCTOR_CATCHING_DEAD_LEFT_0;
+      actorSetSpeedX(i, DOCTOR_SPEED - (rand() % 0x10));
+      actorList[potentiallyCatchable].Status ++;
+      actorSetSpeedX(potentiallyCatchable, DOCTOR_SPEED - (rand() % 0x10));
+    }
+    break;
+
+  case STATUS_CATCHING_RUNNING_1:
+    
+    //actorList[potentiallyCatchable].CaughtByDoctor = 1;
     break;
 
   }
@@ -52,16 +84,24 @@ void doctorUpdateScenesLogic(int i){
       doctorUpdateScenesLogicCore(i);
     }
   }
+  if (actorList[i].Status == STATUS_CATCHING_RUNNING_1)
+  {
+    // 6 scenes per side
+    if ((ticks & 0x07) == 0)
+    {
+      doctorUpdateScenesLogicCoreCatching(i);
+    }
+  }
 }
 
 void doctorUpdateScenesLogicCore(int i){
 
   unsigned char snumber;
   snumber = actorList[i].SpriteId + 1;
+
   if (actorList[i].Direction == ACTOR_RIGHT)
   {
-    if (snumber > DOCTOR_RUNNING_RIGHT_5 ||
-        snumber < DOCTOR_RUNNING_RIGHT_0)
+    if (snumber > DOCTOR_RUNNING_RIGHT_5 || snumber < DOCTOR_RUNNING_RIGHT_0)
     {
       snumber = DOCTOR_RUNNING_RIGHT_0;
     }
@@ -71,6 +111,30 @@ void doctorUpdateScenesLogicCore(int i){
     if (snumber > DOCTOR_RUNNING_LEFT_5 || snumber < DOCTOR_RUNNING_LEFT_0)
     {
       snumber = DOCTOR_RUNNING_LEFT_0;
+    }
+  }
+  actorList[i].SpriteId = snumber;
+}
+
+void doctorUpdateScenesLogicCoreCatching(int i){
+
+  unsigned char snumber;
+  snumber = actorList[i].SpriteId + 1;
+    // printf("Sprite id con snumber: %d", snumber);
+    // getchar();
+
+  if (actorList[i].Direction == ACTOR_RIGHT)
+  {
+    if (snumber > DOCTOR_CATCHING_DEAD_RIGHT_5 || snumber < DOCTOR_CATCHING_DEAD_RIGHT_0)
+    {
+      snumber = DOCTOR_CATCHING_DEAD_RIGHT_0;
+    }
+  }
+  else
+  {
+    if (snumber > DOCTOR_CATCHING_DEAD_LEFT_5 || snumber < DOCTOR_CATCHING_DEAD_LEFT_0)
+    {
+      snumber = DOCTOR_CATCHING_DEAD_LEFT_0;
     }
   }
   actorList[i].SpriteId = snumber;

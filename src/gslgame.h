@@ -29,4 +29,6 @@ void updateMasterMapLocation();
 void getReadyProtaAtStreetLocationAndSetScreenScroll();
 
 void spawnActors();
+
+extern unsigned char potentiallyCatchable;
 #endif

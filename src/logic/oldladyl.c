@@ -3,6 +3,7 @@
 #include "../main.h"
 #include "ene2l.h"
 #include "../glmain.h"
+#include "../gslgame.h"
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -242,6 +243,14 @@ void oldladyLogicUpdate(int i)
     actorList[i].Moving = 0;
     actorList[i].Life = 0;
     break;
+
+  case STATUS_OLDLADY_ATTENDING:
+    actorList[i].Moving = 1;
+    actorList[i].CaughtByDoctor = 1;
+    potentiallyCatchable = 255;
+    // actorList[i].CaughtByDoctor = 1;
+    break;
+
   }
 }
 
