@@ -38,7 +38,17 @@ void oldladyLogicUpdate(int i)
   if (checkIfActorIsAboutToLeaveStreet(i) == 1)
   {
     turnActorDirection(i);
-    oldladyUpdateScenesLogicCore(i);
+    if (actorList[i].Status != STATUS_OLDLADY_ATTENDING)
+    {
+      oldladyUpdateScenesLogicCore(i);
+    }
+    else
+    {
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
+                                  ? OLDLADY_DYING_RIGHT_1
+                                  : OLDLADY_DYING_LEFT_1;
+    }
+
     actorList[i].Counter1 = actorList[i].Direction;
   }
 
@@ -98,13 +108,16 @@ void oldladyLogicUpdate(int i)
                                   : OLDLADY_HITTING_LEFT_1;
       // machine gun?
       if (currentSelectedWeapon == WEAPON_MACHINEGUN &&
-        checkIfActorIsAboutToLeaveStreetOffset(i, 8) != 1) {
+          checkIfActorIsAboutToLeaveStreetOffset(i, 8) != 1)
+      {
         actorList[i].Moving = 1; // allow movement
         actorList[i].SpeedX.SpeedXWord =
             actorList[protaActorIndex].Direction == ACTOR_RIGHT
                 ? OLDLADY_SPEED + (rand() % 4)
                 : -OLDLADY_SPEED - (rand() % 4);
-      } else {
+      }
+      else
+      {
         actorList[i].Moving = 0; // stop moving
       }
     }
@@ -246,7 +259,6 @@ void oldladyLogicUpdate(int i)
 
   case STATUS_OLDLADY_ATTENDING:
     break;
-
   }
 }
 

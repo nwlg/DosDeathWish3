@@ -268,7 +268,7 @@ void spawnActors() {
   unsigned char direction;
   int i;
 
-  i = rand() % 200;
+  i = rand() % 300;
   if (i < 2) {
     direction = ACTOR_LEFT + ((ticks >> 1) & 0x01); // 3 or 4
     if (direction == ACTOR_LEFT) {
@@ -280,13 +280,18 @@ void spawnActors() {
             potentiallyCatchable != 255) {
           addActor(ACTOR_DOCTOR_ID, currentMapPivot + 320, ACTOR_Y, direction);
         }
+        addActor((rand()%2) + ACTOR_OLDLADY_ID, currentMapPivot + 320, ACTOR_Y, direction);
       }
     } else {
       if (currentMapPivot > 64) {
         // addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y,
         // direction); addActor(ACTOR_OLDLADY_ID + (rand()%2), currentMapPivot -
         // 0, ACTOR_Y, direction);
-        addActor(ACTOR_OLDLADY_ID, currentMapPivot - 0, ACTOR_Y, direction);
+        if (actorList[potentiallyCatchable].CaughtByDoctor == 0 &&
+            potentiallyCatchable != 255) {
+          addActor(ACTOR_DOCTOR_ID, currentMapPivot - 0, ACTOR_Y, direction);
+        }
+        addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y, direction);
       }
     }
   }

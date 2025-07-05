@@ -11,6 +11,7 @@
 #define STATUS_ENE0_HURT_0          6
 #define STATUS_ENE0_HURT_1          7
 #define STATUS_ENE0_DEAD            8
+#define STATUS_ENE0_ATTENDING       9
 
 
 #define ENE0_SPEED 0x0100
