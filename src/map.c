@@ -24,194 +24,392 @@ unsigned char *mapKitchenCenterClosed;
 unsigned char *mapKitchenLeftRightClosed;
 unsigned char *mapKitchenLeftRightOpen;
 
-
 // populates all in memory background graphics
-void initMapResources() {
-    mapStreetLeftRightOpen = loadBinaryFile("bin\\map\\stlrop.raw",0);
-    mapStreetLeftRightClosed = loadBinaryFile("bin\\map\\stlrcl.raw",0);
-    mapStreetCenterOpen = loadBinaryFile("bin\\map\\stcop.raw",0);
-    mapStreetCenterClosed = loadBinaryFile("bin\\map\\stccl.raw",0);
-    mapStreetDown = loadBinaryFile("bin\\map\\stdo.raw",0);
+void initMapResources()
+{
+  mapStreetLeftRightOpen = loadBinaryFile("bin\\map\\stlrop.raw", 0);
+  mapStreetLeftRightClosed = loadBinaryFile("bin\\map\\stlrcl.raw", 0);
+  mapStreetCenterOpen = loadBinaryFile("bin\\map\\stcop.raw", 0);
+  mapStreetCenterClosed = loadBinaryFile("bin\\map\\stccl.raw", 0);
+  mapStreetDown = loadBinaryFile("bin\\map\\stdo.raw", 0);
 
-    mapBathroomCenterClosed = loadBinaryFile("bin\\map\\baccl.raw",0);
-    mapBathroomLeftRightClosed = loadBinaryFile("bin\\map\\balrcl.raw",0);
-    mapBathroomLeftRightOpen = loadBinaryFile("bin\\map\\balrop.raw",0);
+  mapBathroomCenterClosed = loadBinaryFile("bin\\map\\baccl.raw", 0);
+  mapBathroomLeftRightClosed = loadBinaryFile("bin\\map\\balrcl.raw", 0);
+  mapBathroomLeftRightOpen = loadBinaryFile("bin\\map\\balrop.raw", 0);
 
-    mapSittingroomCenterClosed = loadBinaryFile("bin\\map\\siccl.raw",0);
-    mapSittingroomLeftRightClosed = loadBinaryFile("bin\\map\\silrcl.raw",0);
-    mapSittingroomLeftRightOpen = loadBinaryFile("bin\\map\\silrop.raw",0);
+  mapSittingroomCenterClosed = loadBinaryFile("bin\\map\\siccl.raw", 0);
+  mapSittingroomLeftRightClosed = loadBinaryFile("bin\\map\\silrcl.raw", 0);
+  mapSittingroomLeftRightOpen = loadBinaryFile("bin\\map\\silrop.raw", 0);
 
-    mapKitchenCenterClosed = loadBinaryFile("bin\\map\\kiccl.raw",0);
-    mapKitchenLeftRightClosed = loadBinaryFile("bin\\map\\kilrcl.raw",0);
-    mapKitchenLeftRightOpen = loadBinaryFile("bin\\map\\kilrop.raw",0);
+  mapKitchenCenterClosed = loadBinaryFile("bin\\map\\kiccl.raw", 0);
+  mapKitchenLeftRightClosed = loadBinaryFile("bin\\map\\kilrcl.raw", 0);
+  mapKitchenLeftRightOpen = loadBinaryFile("bin\\map\\kilrop.raw", 0);
 }
-
-
-
-
 
 ////////////
-void drawStreetLeftSide(unsigned char rawMapValue, unsigned char *destStart, unsigned char direction) {
-    if (rawMapValue == 0) { // street left open
-        // mapStreetLeftRightOpen            size 96x64      location left  (0,0)
-        overwriteBufferWithAnotherBufferExt(destStart, mapStreetLeftRightOpen + (direction * 96 * 64), 96,
-                                            64, BACKGROUNDMAP_MAX_WIDTH);
-        // mapStreetLeftRightOpen y+64       size 96x64      location left  (0,64)
-        overwriteBufferWithAnotherBufferExt(destStart + (64 * BACKGROUNDMAP_MAX_WIDTH), mapStreetLeftRightOpen + (4 * 96 * 64), 96,
-                                            64, BACKGROUNDMAP_MAX_WIDTH);
-    } else {  // street closed
-        // mapStreetLeftRightClosed          size 96x128     location left  (0,0)
-        overwriteBufferWithAnotherBufferExtClipped(destStart, mapStreetLeftRightClosed + (direction * 128 * 128), 128,
-                                                   128, BACKGROUNDMAP_MAX_WIDTH, 96);
+void drawIndoorsLeftSide(unsigned char rawMapValue, unsigned char *destStart, unsigned char roomType)
+{
+  if (rawMapValue == 0)
+  { // street left open
+    switch (roomType)
+    {
+    case 1:
+      // 96x72
+      overwriteBufferWithAnotherBufferExt(destStart, mapBathroomLeftRightOpen + 0, 96,
+                                          72, BACKGROUNDMAP_MAX_WIDTH);
+      break;
+    case 2:
+      // 96x72
+      overwriteBufferWithAnotherBufferExt(destStart, mapSittingroomLeftRightOpen + 0, 96,
+                                          72, BACKGROUNDMAP_MAX_WIDTH);
+      break;
+    case 3:
+      // 96x72
+      overwriteBufferWithAnotherBufferExt(destStart, mapKitchenLeftRightOpen + 0, 96,
+                                          72, BACKGROUNDMAP_MAX_WIDTH);
+      break;
     }
+  }
+  else
+  {
+    // street left closed
+    switch (roomType)
+    {
+    case 1:
+      // 96x128
+      overwriteBufferWithAnotherBufferExt(destStart, mapBathroomLeftRightClosed + 0, 128,
+                                          128, BACKGROUNDMAP_MAX_WIDTH);
+      break;
+    case 2:
+      // 96x128
+      overwriteBufferWithAnotherBufferExtClipped(destStart, mapSittingroomLeftRightClosed + 0, 128,
+                                                 128, BACKGROUNDMAP_MAX_WIDTH, 96);
+      break;
+    case 3:
+      // 96x128
+      overwriteBufferWithAnotherBufferExtClipped(destStart, mapKitchenLeftRightClosed + 0, 128,
+                                                 128, BACKGROUNDMAP_MAX_WIDTH, 96);
+      break;
+    }
+  }
 }
 
-void drawStreetCenter(unsigned char rawMapValue, unsigned char *destStart, unsigned char direction, unsigned char locationSubtype) {
-if (rawMapValue==0) { //street center open
+// TODO: rawMapValue not in use!!!
+void drawIndoorsCenter(unsigned char rawMapValue, unsigned char *destStart, unsigned char roomType, unsigned char direction, unsigned char locationSubtype)
+{
+  switch (roomType)
+  { // 512x288
+  case 1:
+    overwriteBufferWithAnotherBufferExtClipped(destStart + 96, mapBathroomCenterClosed + (512 * 72 * direction) + (128 * locationSubtype), 512,
+                                               72, BACKGROUNDMAP_MAX_WIDTH, 128);
+    break;
+  case 2:
+    overwriteBufferWithAnotherBufferExtClipped(destStart + 96, mapSittingroomCenterClosed + (512 * 72 * direction) + (128 * locationSubtype), 512,
+                                               72, BACKGROUNDMAP_MAX_WIDTH, 128);
+    break;
+  case 3:
+    overwriteBufferWithAnotherBufferExtClipped(destStart + 96, mapKitchenCenterClosed + (512 * 72 * direction) + (128 * locationSubtype), 512,
+                                               72, BACKGROUNDMAP_MAX_WIDTH, 128);
+    break;
+  }
+}
+
+void drawIndoorsRightSide(unsigned char rawMapValue, unsigned char *destStart, unsigned char roomType)
+{
+  if (rawMapValue == 0)
+  {                   // street right open
+    switch (roomType) // TODO: same as drawIndoorsRightSide open!!!!!
+    {
+    case 1:
+      // 96x72
+      overwriteBufferWithAnotherBufferExt(destStart + 96 + 128, mapBathroomLeftRightOpen + 0, 96,
+                                          72, BACKGROUNDMAP_MAX_WIDTH);
+      break;
+    case 2:
+      // 96x72
+      overwriteBufferWithAnotherBufferExt(destStart + 96 + 128, mapSittingroomLeftRightOpen + 0, 96,
+                                          72, BACKGROUNDMAP_MAX_WIDTH);
+      break;
+    case 3:
+      // 96x72
+      overwriteBufferWithAnotherBufferExt(destStart + 96 + 128, mapKitchenLeftRightOpen + 0, 96,
+                                          72, BACKGROUNDMAP_MAX_WIDTH);
+      break;
+    }
+  }
+  else
+  {
+    // street right closed
+    switch (roomType)
+    {
+    case 1:
+      // 96x128
+      overwriteBufferWithAnotherBufferExt(destStart + 96 + 128, mapBathroomLeftRightClosed + 32, 128,
+                                          128, BACKGROUNDMAP_MAX_WIDTH);
+      break;
+    case 2:
+      // 96x128
+      overwriteBufferWithAnotherBufferExtClipped(destStart + 96 + 128, mapSittingroomLeftRightClosed + 32, 128,
+                                                 128, BACKGROUNDMAP_MAX_WIDTH, 96);
+      break;
+    case 3:
+      // 96x128
+      overwriteBufferWithAnotherBufferExtClipped(destStart + 96 + 128, mapKitchenLeftRightClosed + 32, 128,
+                                                 128, BACKGROUNDMAP_MAX_WIDTH, 96);
+      break;
+    }
+  }
+}
+
+void drawStreetLeftSide(unsigned char rawMapValue, unsigned char *destStart, unsigned char direction)
+{
+  if (rawMapValue == 0)
+  { // street left open
+    // mapStreetLeftRightOpen            size 96x64      location left  (0,0)
+    overwriteBufferWithAnotherBufferExt(destStart, mapStreetLeftRightOpen + (direction * 96 * 64), 96,
+                                        64, BACKGROUNDMAP_MAX_WIDTH);
+    // mapStreetLeftRightOpen y+64       size 96x64      location left  (0,64)
+    overwriteBufferWithAnotherBufferExt(destStart + (64 * BACKGROUNDMAP_MAX_WIDTH), mapStreetLeftRightOpen + (4 * 96 * 64), 96,
+                                        64, BACKGROUNDMAP_MAX_WIDTH);
+  }
+  else
+  { // street closed
+    // mapStreetLeftRightClosed          size 96x128     location left  (0,0)
+    overwriteBufferWithAnotherBufferExtClipped(destStart, mapStreetLeftRightClosed + (direction * 128 * 128), 128,
+                                               128, BACKGROUNDMAP_MAX_WIDTH, 96);
+  }
+}
+
+void drawStreetCenter(unsigned char rawMapValue, unsigned char *destStart, unsigned char direction, unsigned char locationSubtype)
+{
+  if (rawMapValue == 0)
+  { // street center open
     // mapStreetCenterOpen              size 128x92     location center(96,0)
-    overwriteBufferWithAnotherBufferExt(destStart + 96, mapStreetCenterOpen + (direction*128*92), 128,
-                                                92, BACKGROUNDMAP_MAX_WIDTH);
-  } else {
-    //mapStreetCenterClosed             size 128x72     location center(96,0) 
-    overwriteBufferWithAnotherBufferExtClipped(destStart + 96, mapStreetCenterClosed + (direction*128*72*4) + (locationSubtype*128), 512,
-                                                72, BACKGROUNDMAP_MAX_WIDTH,128);    
-    //mapStreetDown                     size 128x9      location center(96,84)      sourceY+9   
-    overwriteBufferWithAnotherBufferExt(destStart + 96 + (84*BACKGROUNDMAP_MAX_WIDTH), mapStreetDown + (1*128*9), 128,
-                                                9, BACKGROUNDMAP_MAX_WIDTH);
+    overwriteBufferWithAnotherBufferExt(destStart + 96, mapStreetCenterOpen + (direction * 128 * 92), 128,
+                                        92, BACKGROUNDMAP_MAX_WIDTH);
+  }
+  else
+  {
+    // mapStreetCenterClosed             size 128x72     location center(96,0)
+    overwriteBufferWithAnotherBufferExtClipped(destStart + 96, mapStreetCenterClosed + (direction * 128 * 72 * 4) + (locationSubtype * 128), 512,
+                                               72, BACKGROUNDMAP_MAX_WIDTH, 128);
+    // mapStreetDown                     size 128x9      location center(96,84)      sourceY+9
+    overwriteBufferWithAnotherBufferExt(destStart + 96 + (84 * BACKGROUNDMAP_MAX_WIDTH), mapStreetDown + (1 * 128 * 9), 128,
+                                        9, BACKGROUNDMAP_MAX_WIDTH);
   }
 }
 
-void drawStreetRightSide(unsigned char rawMapValue, unsigned char *destStart, unsigned char direction) {
-    if (rawMapValue==0) { //street right open
-    //mapStreetLeftRightOpen            size 96x64      location right  (224,0)
-    overwriteBufferWithAnotherBufferExt(destStart + 224, mapStreetLeftRightOpen + (direction*96*64), 96,
-                                         64, BACKGROUNDMAP_MAX_WIDTH);
-    //mapStreetLeftRightOpen y+64       size 96x64      location right  (224,64)
-    overwriteBufferWithAnotherBufferExt(destStart + 224 + (64*BACKGROUNDMAP_MAX_WIDTH), mapStreetLeftRightOpen + (4*96*64), 96,
-                                         64, BACKGROUNDMAP_MAX_WIDTH);
-  } else {  //street closed
-    //mapStreetLeftRightClosed          size 96x128     location right  (224,0)     source X +32
-    overwriteBufferWithAnotherBufferExtClipped(destStart + 224, mapStreetLeftRightClosed + (direction*128*128) + 32, 128,
-                                         128, BACKGROUNDMAP_MAX_WIDTH, 96);
+void drawStreetRightSide(unsigned char rawMapValue, unsigned char *destStart, unsigned char direction)
+{
+  if (rawMapValue == 0)
+  { // street right open
+    // mapStreetLeftRightOpen            size 96x64      location right  (224,0)
+    overwriteBufferWithAnotherBufferExt(destStart + 224, mapStreetLeftRightOpen + (direction * 96 * 64), 96,
+                                        64, BACKGROUNDMAP_MAX_WIDTH);
+    // mapStreetLeftRightOpen y+64       size 96x64      location right  (224,64)
+    overwriteBufferWithAnotherBufferExt(destStart + 224 + (64 * BACKGROUNDMAP_MAX_WIDTH), mapStreetLeftRightOpen + (4 * 96 * 64), 96,
+                                        64, BACKGROUNDMAP_MAX_WIDTH);
+  }
+  else
+  { // street closed
+    // mapStreetLeftRightClosed          size 96x128     location right  (224,0)     source X +32
+    overwriteBufferWithAnotherBufferExtClipped(destStart + 224, mapStreetLeftRightClosed + (direction * 128 * 128) + 32, 128,
+                                               128, BACKGROUNDMAP_MAX_WIDTH, 96);
   }
 }
 
-
-void drawStreetBottomCenter(unsigned char rawMapValue, unsigned char *destStart) {
-  if (rawMapValue==0) { //street bottom open
+void drawStreetBottomCenter(unsigned char rawMapValue, unsigned char *destStart)
+{
+  if (rawMapValue == 0)
+  { // street bottom open
     // mapStreetDown              size 128x9      location center(96,118)
-    overwriteBufferWithAnotherBufferExt(destStart + 96 + (118*BACKGROUNDMAP_MAX_WIDTH), mapStreetDown + (0*128*9), 128,
-                                                9, BACKGROUNDMAP_MAX_WIDTH);
-  } else {
-    //mapStreetDown                size 128x9      location center(96,118)  sourceY+9   
-    overwriteBufferWithAnotherBufferExt(destStart + 96 + (118*BACKGROUNDMAP_MAX_WIDTH), mapStreetDown + (1*128*9), 128,
-                                                9, BACKGROUNDMAP_MAX_WIDTH);
+    overwriteBufferWithAnotherBufferExt(destStart + 96 + (118 * BACKGROUNDMAP_MAX_WIDTH), mapStreetDown + (0 * 128 * 9), 128,
+                                        9, BACKGROUNDMAP_MAX_WIDTH);
+  }
+  else
+  {
+    // mapStreetDown                size 128x9      location center(96,118)  sourceY+9
+    overwriteBufferWithAnotherBufferExt(destStart + 96 + (118 * BACKGROUNDMAP_MAX_WIDTH), mapStreetDown + (1 * 128 * 9), 128,
+                                        9, BACKGROUNDMAP_MAX_WIDTH);
   }
 }
-
-
-
-
 
 void resolveXYNorth(unsigned char masterMapX, unsigned char masterMapY,
-                    unsigned char *destStart) {
+                    unsigned char *destStart, unsigned char streetRoomLimiter)
+{
   // look left, above ,right and below
-  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0x30) >> 4; //0-3
+  unsigned char roomType = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0xC0) >> 6;        // 0-3
+  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0x30) >> 4; // 0-3
   unsigned char rawMapValue;
 
-  // left side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xc0;
-  drawStreetLeftSide(rawMapValue, destStart, LOOKAT_NORTH);
+  if (roomType == 0)
+  { // street
+    // left side
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xc0;
+    drawStreetLeftSide(rawMapValue, destStart, LOOKAT_NORTH);
 
-  // center top
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY-1)] & 0xc0;
-  drawStreetCenter(rawMapValue, destStart, LOOKAT_NORTH,locationSubtype);
+    // center top
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xc0;
+    drawStreetCenter(rawMapValue, destStart, LOOKAT_NORTH, locationSubtype);
 
-  // right side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xc0;
-  drawStreetRightSide(rawMapValue, destStart, LOOKAT_NORTH);
+    // right side
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xc0;
+    drawStreetRightSide(rawMapValue, destStart, LOOKAT_NORTH);
 
-  // bottom center
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xc0;
-  drawStreetBottomCenter(rawMapValue, destStart);
+    // bottom center
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xc0;
+    drawStreetBottomCenter(rawMapValue, destStart);
+  }
+  else
+  {
+    // indoors
+    // left side
+    rawMapValue = ((masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xC0) == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsLeftSide(rawMapValue, destStart, roomType);
 
+    // center top
+    rawMapValue = ((masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xC0) == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsCenter(rawMapValue, destStart, roomType, LOOKAT_NORTH, locationSubtype);
+
+    // right side
+    rawMapValue = ((masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xC0) == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsRightSide(rawMapValue, destStart, roomType);
+    
+  }
 }
 
 void resolveXYSouth(unsigned char masterMapX, unsigned char masterMapY,
-                    unsigned char *destStart) {
-                        
+                    unsigned char *destStart, unsigned char streetRoomLimiter)
+{
+
   // look left, above ,right and below
-  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0x30) >> 4; //0-3
+  unsigned char roomType = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0xC0) >> 6;        // 0-3
+  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0x30) >> 4; // 0-3
   unsigned char rawMapValue;
 
-  // left side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xc0;
-  drawStreetLeftSide(rawMapValue, destStart, LOOKAT_SOUTH);
+  if (roomType == 0)
+  { // street
+    // left side
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xc0;
+    drawStreetLeftSide(rawMapValue, destStart, LOOKAT_SOUTH);
 
-  // center top
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY+1)] & 0xc0;
-  drawStreetCenter(rawMapValue, destStart, LOOKAT_SOUTH, locationSubtype);
+    // center top
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xc0;
+    drawStreetCenter(rawMapValue, destStart, LOOKAT_SOUTH, locationSubtype);
 
-  // right side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xc0;
-  drawStreetRightSide(rawMapValue, destStart, LOOKAT_SOUTH);
+    // right side
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xc0;
+    drawStreetRightSide(rawMapValue, destStart, LOOKAT_SOUTH);
 
-  // bottom center
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xc0;
-  drawStreetBottomCenter(rawMapValue, destStart);
+    // bottom center
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xc0;
+    drawStreetBottomCenter(rawMapValue, destStart);
+  }
+  else
+  {
+    // indoors
+    // left side
+    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsLeftSide(rawMapValue, destStart, LOOKAT_NORTH);
 
+    // center top
+    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsCenter(rawMapValue, destStart, roomType, LOOKAT_NORTH, locationSubtype);
+
+    // right side
+    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsRightSide(rawMapValue, destStart, LOOKAT_NORTH);
+  }
 }
 
 void resolveXYEast(unsigned char masterMapX, unsigned char masterMapY,
-                   unsigned char *destStart) {
+                   unsigned char *destStart, unsigned char streetRoomLimiter)
+{
 
-// look left, above ,right and below
-  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0x30) >> 4; //0-3
+  // look left, above ,right and below
+  unsigned char roomType = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0xC0) >> 6;        // 0-3
+  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0x30) >> 4; // 0-3
   unsigned char rawMapValue;
 
-  // left side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY-1 )] & 0xc0;
-  drawStreetLeftSide(rawMapValue, destStart, LOOKAT_EAST);
+  if (roomType == 0)
+  { // street
+    // left side
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xc0;
+    drawStreetLeftSide(rawMapValue, destStart, LOOKAT_EAST);
 
-  // center top
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1 , masterMapY)] & 0xc0;
-  drawStreetCenter(rawMapValue, destStart, LOOKAT_EAST,locationSubtype);
+    // center top
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xc0;
+    drawStreetCenter(rawMapValue, destStart, LOOKAT_EAST, locationSubtype);
 
-  // right side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xc0;
-  drawStreetRightSide(rawMapValue, destStart, LOOKAT_EAST);
+    // right side
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xc0;
+    drawStreetRightSide(rawMapValue, destStart, LOOKAT_EAST);
 
-  // bottom center
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xc0;
-  drawStreetBottomCenter(rawMapValue, destStart);
+    // bottom center
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xc0;
+    drawStreetBottomCenter(rawMapValue, destStart);
+  }
+  else
+  {
+    // indoors
+    // left side
+    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsLeftSide(rawMapValue, destStart, LOOKAT_NORTH);
 
+    // center top
+    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsCenter(rawMapValue, destStart, roomType, LOOKAT_NORTH, locationSubtype);
+
+    // right side
+    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsRightSide(rawMapValue, destStart, LOOKAT_NORTH);
+  }
 }
 
 void resolveXYWest(unsigned char masterMapX, unsigned char masterMapY,
-                   unsigned char *destStart) {
-                    
-  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0x30) >> 4; //0-3
+                   unsigned char *destStart, unsigned char streetRoomLimiter)
+{
+  unsigned char roomType = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0xC0) >> 6;        // 0-3
+  unsigned char locationSubtype = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY)] & 0x30) >> 4; // 0-3
   unsigned char rawMapValue;
 
-  // left side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1 )] & 0xc0;
-  drawStreetLeftSide(rawMapValue, destStart, LOOKAT_WEST);
+  if (roomType == 0)
+  { // street
+    // left side
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xc0;
+    drawStreetLeftSide(rawMapValue, destStart, LOOKAT_WEST);
 
-  // center top
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1 , masterMapY)] & 0xc0;
-  drawStreetCenter(rawMapValue, destStart, LOOKAT_WEST,locationSubtype);
+    // center top
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xc0;
+    drawStreetCenter(rawMapValue, destStart, LOOKAT_WEST, locationSubtype);
 
-  // right side
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xc0;
-  drawStreetRightSide(rawMapValue, destStart, LOOKAT_WEST);
+    // right side
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xc0;
+    drawStreetRightSide(rawMapValue, destStart, LOOKAT_WEST);
 
-  // bottom center
-  rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xc0;
-  drawStreetBottomCenter(rawMapValue, destStart);
-                                       
+    // bottom center
+    rawMapValue = masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xc0;
+    drawStreetBottomCenter(rawMapValue, destStart);
+  }
+  else
+  {
+    // indoors
+    // left side
+    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsLeftSide(rawMapValue, destStart, LOOKAT_NORTH);
+
+    // center top
+    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsCenter(rawMapValue, destStart, roomType, LOOKAT_NORTH, locationSubtype);
+
+    // right side
+    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsRightSide(rawMapValue, destStart, LOOKAT_NORTH);
+  }
 }
 
-void getReadyStreet() {
+void getReadyStreet()
+{
   unsigned char tmpX;
   unsigned char initX;
   unsigned char endX;
@@ -219,20 +417,24 @@ void getReadyStreet() {
   unsigned char initY;
   unsigned char endY;
   unsigned char *destStart;
-
-
-  if ((masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0xC0)!=0 ) { //no street?
-    return;
-  }
+  unsigned char streetRoomLimiter;
 
   memset(backgroundMap, 2, 9 * 320 * 200);
+
+  streetRoomLimiter = masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0xC0;
+  // if ((masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0xC0)!=0 ) { //no street?
+  //   return;
+  // }
+
   // switch case ??
-  if (lookAtDirection == LOOKAT_NORTH) {
+  if (lookAtDirection == LOOKAT_NORTH)
+  {
     // look for first and last X index
 
     // look for the first (backwards)
     tmpX = masterMapLocationX - 1;
-    while ((masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] & 0xc0) == 0) {
+    while ((masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] & 0xC0) == streetRoomLimiter)
+    {
       tmpX--;
     }
     initX = tmpX + 1;
@@ -240,7 +442,8 @@ void getReadyStreet() {
 
     // look for the last (forward)
     tmpX = masterMapLocationX + 1;
-    while ((masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] & 0xc0) == 0) {
+    while ((masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] & 0xC0) == streetRoomLimiter)
+    {
       tmpX++;
     }
     endX = tmpX - 1;
@@ -249,17 +452,20 @@ void getReadyStreet() {
     destStart = backgroundMap;
     // now from initX to endX resolve paint every single position on
     // backgroundMap
-    for (tmpX = initX; tmpX < endX + 1; tmpX++) {
-      resolveXYNorth(tmpX, masterMapLocationY, destStart);
+    for (tmpX = initX; tmpX < endX + 1; tmpX++)
+    {
+      resolveXYNorth(tmpX, masterMapLocationY, destStart, streetRoomLimiter);
       destStart = destStart + 320; // next subscreen (position on masterMap)
     }
-
-  } else if (lookAtDirection == LOOKAT_SOUTH) {
+  }
+  else if (lookAtDirection == LOOKAT_SOUTH)
+  {
     // look for first and last X index
 
     // look for the first (forward)
     tmpX = masterMapLocationX + 1;
-    while ((masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] & 0xc0) == 0) {
+    while ((masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] & 0xC0) == streetRoomLimiter)
+    {
       tmpX++;
     }
     initX = tmpX - 1;
@@ -267,7 +473,8 @@ void getReadyStreet() {
 
     // look for the last (backwards)
     tmpX = masterMapLocationX - 1;
-    while ((masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] & 0xc0) == 0) {
+    while ((masterMap[getMasterMapXYOffset(tmpX, masterMapLocationY)] & 0xC0) == streetRoomLimiter)
+    {
       tmpX--;
     }
     endX = tmpX + 1;
@@ -276,16 +483,20 @@ void getReadyStreet() {
     destStart = backgroundMap;
     // now from initX to endX resolve paint every single position on
     // backgroundMap
-    for (tmpX = initX; tmpX > endX - 1; tmpX--) {
-      resolveXYSouth(tmpX, masterMapLocationY, destStart);
+    for (tmpX = initX; tmpX > endX - 1; tmpX--)
+    {
+      resolveXYSouth(tmpX, masterMapLocationY, destStart, streetRoomLimiter);
       destStart = destStart + 320; // next subscreen (position on masterMap)
     }
-  } else if (lookAtDirection == LOOKAT_EAST) {
+  }
+  else if (lookAtDirection == LOOKAT_EAST)
+  {
     // look for first and last Y index
 
     // look for the first (backwards)
     tmpY = masterMapLocationY - 1;
-    while ((masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] & 0xc0) == 0) {
+    while ((masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] & 0xC0) == streetRoomLimiter)
+    {
       tmpY--;
     }
     initY = tmpY + 1;
@@ -294,7 +505,8 @@ void getReadyStreet() {
 
     // look for the last (forward)
     tmpY = masterMapLocationY + 1;
-    while ((masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] & 0xc0) == 0) {
+    while ((masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] & 0xC0) == streetRoomLimiter)
+    {
       tmpY++;
     }
     endY = tmpY - 1;
@@ -303,17 +515,20 @@ void getReadyStreet() {
     destStart = backgroundMap;
     // now from initY to endY resolve paint every single position on
     // backgroundMap
-    for (tmpY = initY; tmpY < endY + 1; tmpY++) {
-      resolveXYEast(masterMapLocationX, tmpY, destStart);
+    for (tmpY = initY; tmpY < endY + 1; tmpY++)
+    {
+      resolveXYEast(masterMapLocationX, tmpY, destStart, streetRoomLimiter);
       destStart = destStart + 320; // next subscreen (position on masterMap)
     }
-
-  } else if (lookAtDirection == LOOKAT_WEST) {
+  }
+  else if (lookAtDirection == LOOKAT_WEST)
+  {
     // look for first and last Y index
 
     // look for the first (forward)
     tmpY = masterMapLocationY + 1;
-    while ((masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] & 0xc0) == 0) {
+    while ((masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] & 0xC0) == streetRoomLimiter)
+    {
       tmpY++;
     }
     initY = tmpY - 1;
@@ -321,7 +536,8 @@ void getReadyStreet() {
 
     // look for the last (backwards)
     tmpY = masterMapLocationY - 1;
-    while ((masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] & 0xc0) == 0) {
+    while ((masterMap[getMasterMapXYOffset(masterMapLocationX, tmpY)] & 0xC0) == streetRoomLimiter)
+    {
       tmpY--;
     }
     endY = tmpY + 1;
@@ -330,14 +546,16 @@ void getReadyStreet() {
     destStart = backgroundMap;
     // now from initX to endX resolve paint every single position on
     // backgroundMap
-    for (tmpY = initY; tmpY > endY - 1; tmpY--) {
-      resolveXYWest(masterMapLocationX, tmpY, destStart);
+    for (tmpY = initY; tmpY > endY - 1; tmpY--)
+    {
+      resolveXYWest(masterMapLocationX, tmpY, destStart, streetRoomLimiter);
       destStart = destStart + 320; // next subscreen (position on masterMap)
     }
   }
 }
 
-void initFirstTimeOnMemoryBitmapMiniMap() {
+void initFirstTimeOnMemoryBitmapMiniMap()
+{
   int x, dx;
   int y, dy;
   int u;
@@ -351,33 +569,39 @@ void initFirstTimeOnMemoryBitmapMiniMap() {
   // reading masterMap (MASTER_MAP_WIDTH*MASTER_MAP_HEIGHT) and writing on
   // fullMiniMapBitmapOnRam (MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH *
   // MINI_MAP_ONMEMORY_BITMAP_PIXELS_HEIGHT)
-  for (y = 0; y < MASTER_MAP_HEIGHT; y++) {
-    for (x = 0; x < MASTER_MAP_WIDTH; x++) {
+  for (y = 0; y < MASTER_MAP_HEIGHT; y++)
+  {
+    for (x = 0; x < MASTER_MAP_WIDTH; x++)
+    {
       // Obtener el valor del byte en masterMap
       value =
           masterMap[y * MASTER_MAP_WIDTH + x]; // TODO: optimize? probably not
 
       // Copiar ese valor a un bloque de 4x4 en fullMiniMapBitmapOnRam
-      for (dy = 0; dy < 4; dy++) {
-        for (dx = 0; dx < 4; dx++) {
+      for (dy = 0; dy < 4; dy++)
+      {
+        for (dx = 0; dx < 4; dx++)
+        {
           u = x * 4 + dx +
-              8; // +8 because 2 4x4 blocks right (to center bitmap)
+              8;              // +8 because 2 4x4 blocks right (to center bitmap)
           v = y * 4 + dy + 8; // +8 because 2 4x4 blocks down (to center bitmap)
           fullMiniMapBitmapOnRam[v * MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH +
                                  u] =
               (value & 0xc0) == 0 ? 2 : 1; // TODO: optimize? probably not
-                                  //  2 or 1 are colours
+                                           //  2 or 1 are colours
         }
       }
     }
   }
 }
 
-void updateDetailMiniMapOnScreenByLookAtDirection() {
+void updateDetailMiniMapOnScreenByLookAtDirection()
+{
   // 7 by 7 positions from the map
   // onmemory mini map bitmap is 7*4 x 7*4  28x28 portion
   // based on masterMapLocationX & masterMapLocationY
-  switch (lookAtDirection) {
+  switch (lookAtDirection)
+  {
   case LOOKAT_NORTH:
     // the two +8 offsets are because map has 2 rows/columns extra
     // up,down,left,right
@@ -415,10 +639,14 @@ void updateDetailMiniMapOnScreenByLookAtDirection() {
   }
 }
 
-void updateProtaBlinkOnMiniMap() {
-  if (minimapLayersStatus & 0x01) { // 0
+void updateProtaBlinkOnMiniMap()
+{
+  if (minimapLayersStatus & 0x01)
+  { // 0
     paint4x4SquareAtMiniMapXY(3, 3, 2);
-  } else {
+  }
+  else
+  {
     paint4x4SquareAtMiniMapXY(3, 3, 255);
   }
   // turn status
@@ -426,72 +654,75 @@ void updateProtaBlinkOnMiniMap() {
                         (!(minimapLayersStatus & 0x01)); // oposite b0
 }
 
-
-void copy_rotated_map_portion_plus90(unsigned char *dest, unsigned char *src, int src_x, int src_y, int dest_x, int dest_y, int copy_width, int copy_height){
-  int y,x;
+void copy_rotated_map_portion_plus90(unsigned char *dest, unsigned char *src, int src_x, int src_y, int dest_x, int dest_y, int copy_width, int copy_height)
+{
+  int y, x;
   int dest_pixel_x, dest_pixel_y;
 
   // Copiar píxel por píxel con rotación de 90 grados hacia la derecha
   dest_pixel_y = dest_y;
   dest_pixel_x = dest_x;
-  src_x=src_x+8;
-  src_y=src_y+8;
-  for (x = src_x + copy_width - 1; x >= src_x; x--) {
-    for (y = src_y; y < src_y + copy_height;y++) {
-          dest[dest_pixel_y * (320+64) + dest_pixel_x] = src[y * MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH + x];
-          dest_pixel_x++;
+  src_x = src_x + 8;
+  src_y = src_y + 8;
+  for (x = src_x + copy_width - 1; x >= src_x; x--)
+  {
+    for (y = src_y; y < src_y + copy_height; y++)
+    {
+      dest[dest_pixel_y * (320 + 64) + dest_pixel_x] = src[y * MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH + x];
+      dest_pixel_x++;
     }
     dest_pixel_y++;
     dest_pixel_x = dest_x;
   }
 }
 
-
-void copy_rotated_map_portion_minus90(unsigned char *dest, unsigned char *src, int src_x, int src_y, int dest_x, int dest_y, int copy_width, int copy_height){
-  int y,x;
+void copy_rotated_map_portion_minus90(unsigned char *dest, unsigned char *src, int src_x, int src_y, int dest_x, int dest_y, int copy_width, int copy_height)
+{
+  int y, x;
   int dest_pixel_x, dest_pixel_y;
 
   // Copiar píxel por píxel con rotación de 90 grados hacia la derecha
   dest_pixel_y = dest_y;
   dest_pixel_x = dest_x;
-  src_x=src_x+8;
-  src_y=src_y+8;
-  for (x = src_x; x < src_x + copy_width; x++) {
-    for (y = src_y + copy_height - 1; y >= src_y ;y--) {
-          dest[dest_pixel_y * (320+64) + dest_pixel_x] = src[y * MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH + x];
-          dest_pixel_x++;
+  src_x = src_x + 8;
+  src_y = src_y + 8;
+  for (x = src_x; x < src_x + copy_width; x++)
+  {
+    for (y = src_y + copy_height - 1; y >= src_y; y--)
+    {
+      dest[dest_pixel_y * (320 + 64) + dest_pixel_x] = src[y * MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH + x];
+      dest_pixel_x++;
     }
     dest_pixel_y++;
     dest_pixel_x = dest_x;
   }
 }
-
-
 
 // Función para copiar n bytes desde src (en orden inverso) a dst (en orden ascendente)
-void reverse_memcpy(void *dst, const void *src, unsigned short n) {
-    unsigned short i;
+void reverse_memcpy(void *dst, const void *src, unsigned short n)
+{
+  unsigned short i;
 
-    unsigned char *d = (unsigned char *)dst;           // Puntero al destino
-    const unsigned char *s = (const unsigned char *)src; // Puntero al origen
-    s += n - 1;                                       // Mover src al final
+  unsigned char *d = (unsigned char *)dst;             // Puntero al destino
+  const unsigned char *s = (const unsigned char *)src; // Puntero al origen
+  s += n - 1;                                          // Mover src al final
 
-    for (i = 0; i < n; i++) {
-        d[i] = s[-i]; // Copiar desde el final de src hacia atrás
-    }
+  for (i = 0; i < n; i++)
+  {
+    d[i] = s[-i]; // Copiar desde el final de src hacia atrás
+  }
 }
 
+void paint4x4SquareAtMiniMapXY(unsigned char column, unsigned char row, unsigned char color)
+{
+  int x, y;
 
-void paint4x4SquareAtMiniMapXY(unsigned char column, unsigned char row, unsigned char color){
-  int x,y;
-  
-  unsigned char *ptr = frameBufferOnRam+32+(160 - 14)+(384*150) + row*4*384 + column*4;
+  unsigned char *ptr = frameBufferOnRam + 32 + (160 - 14) + (384 * 150) + row * 4 * 384 + column * 4;
   memset(ptr, color, 4);
-  ptr=ptr+384;
+  ptr = ptr + 384;
   memset(ptr, color, 4);
-  ptr=ptr+384;
+  ptr = ptr + 384;
   memset(ptr, color, 4);
-  ptr=ptr+384;
+  ptr = ptr + 384;
   memset(ptr, color, 4);
 }
-

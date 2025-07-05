@@ -34,7 +34,6 @@ extern unsigned char *mapKitchenLeftRightOpen;
 
 
 void initMapResources();
-void resolveXYNorth(unsigned char masterMapX, unsigned char masterMapY, unsigned char *destStart);
 void getReadyStreet();
 void initFirstTimeOnMemoryBitmapMiniMap();
 void updateDetailMiniMapOnScreenByLookAtDirection();
