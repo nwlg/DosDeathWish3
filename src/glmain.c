@@ -34,6 +34,7 @@ unsigned char currentSelectedWeapon;  // 0-bazooka, 1-gun, 2-machinegun, 3-shotg
 
 unsigned char *openingScreen;
 
+unsigned char potentiallyCatchable;
 
 void initStatusAndSubStatus() {
   gameStatus = 0;

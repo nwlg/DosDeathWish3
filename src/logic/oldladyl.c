@@ -245,10 +245,6 @@ void oldladyLogicUpdate(int i)
     break;
 
   case STATUS_OLDLADY_ATTENDING:
-    actorList[i].Moving = 1;
-    actorList[i].CaughtByDoctor = 1;
-    potentiallyCatchable = 255;
-    // actorList[i].CaughtByDoctor = 1;
     break;
 
   }

@@ -1,18 +1,15 @@
 #include "gslgame.h"
 #include "actors.h"
+#include "collision.h"
 #include "glmain.h"
 #include "main.h"
 #include "map.h"
 #include "video.h"
+#include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
-#include "collision.h"
-#include <stdio.h>
-unsigned char potentiallyCatchable;
 
-void gameSubstatus_Game_Init()
-{
-  potentiallyCatchable = 255;
+void gameSubstatus_Game_Init() {
   lookAtDirection = INITIAL_LOOKAT;
   masterMapLocationX = INITIAL_MASTERMAPLOCATION_X;
   masterMapLocationY = INITIAL_MASTERMAPLOCATION_Y;
@@ -28,7 +25,7 @@ void gameSubstatus_Game_Init()
   dashboard = loadBinaryFile("bin\\dboard.raw", 320 * 65);
   overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 135) + 32,
                                       dashboard, 320, 65, 384);
-  weaponsOnDashboard = loadBinaryFile("bin\\weapons.raw", 32*64);
+  weaponsOnDashboard = loadBinaryFile("bin\\weapons.raw", 32 * 64);
 
   cleanActors();
   currentSelectedWeapon = WEAPON_BAZOOKA;
@@ -40,8 +37,7 @@ void gameSubstatus_Game_Init()
 
 void gameSubstatus_Game_StartStage() { nextSubStatus(); }
 
-void gameSubstatus_Game_StartScreen()
-{
+void gameSubstatus_Game_StartScreen() {
 
   cleanActorsButProta();
 
@@ -59,11 +55,8 @@ void gameSubstatus_Game_StartScreen()
 #     # #     #  #  #    ##    #       #     # #     # #
 #     # #     # ### #     #    ####### ####### ####### #
 */
-void gameSubstatus_Game_MainLoop()
-{
-  int i;
-  //potentiallyCatchable = 255;
-  
+void gameSubstatus_Game_MainLoop() {
+
   initActorsSortByStreetXArray();
   sortAndGetNewActorsSortByStreetX();
 
@@ -85,46 +78,45 @@ void gameSubstatus_Game_EndStage() { nextSubStatus(); }
 
 void gameSubstatus_Game_Exit() { nextStatus(); }
 
-void updateAllActors()
-{
+void updateAllActors() {
   int i;
   void (*updateFunction)(int i);
 
-  for (i = 0; i < MAX_NUMBER_ACTORS; i++)
-  {
-    if (actorList[i].Id != 0)
-    {
+  potentiallyCatchable = 255;
+  for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
+    if (actorList[i].Id != 0) {
       updateFunction = actorList[i].LogicUpdate;
       updateFunction(i);
       updateActorLocationBasedOnSpeed(i);
       discardActorNotInbounds(i);
-      updateSpriteScene(i); //checks if actor is not present
+      updateSpriteScene(i); // checks if actor is not present
     }
-    
-    if (actorList[i].Id != 0 && actorList[i].Life == 0)
-    {
-      if(actorList[i].Status != actorList[i].IAmHitStatus + 1 && actorList[i].Id != ACTOR_PROTA_ID && actorList[i].Id != ACTOR_EXPLOSION_ID && actorList[i].CaughtByDoctor == 0){
-          
-          potentiallyCatchable = i;
 
-          // printf("BUCLE: actor index: %d  , ID  :%d  actorsSortByStreetX: %d Status: %d  CaughtByDoctor: %d ", i,actorList[i].Id, actorsSortByStreetX[i], actorList[i].Status, actorList[i].CaughtByDoctor );
-          // printf("potentiallyCatchable, index: %d",potentiallyCatchable);
-          // getchar();
+    if ((potentiallyCatchable == 255) && (actorList[i].Id != 0) &&
+        (actorList[i].Life == 0)) {
+      if ((actorList[i].Status != actorList[i].IAmHitStatus + 1)
+          //&& (actorList[i].Id != ACTOR_PROTA_ID)
+          && (actorList[i].Id != ACTOR_EXPLOSION_ID) &&
+          (actorList[i].CaughtByDoctor == 0)) {
+
+        potentiallyCatchable = i;
+
+        // printf("BUCLE: actor index: %d  , ID  :%d  actorsSortByStreetX: %d
+        // Status: %d  CaughtByDoctor: %d ", i,actorList[i].Id,
+        // actorsSortByStreetX[i], actorList[i].Status,
+        // actorList[i].CaughtByDoctor ); printf("potentiallyCatchable, index:
+        // %d",potentiallyCatchable); getchar();
       }
-  
     }
   }
 }
 
-void paintSpritesOnScreenMemoryBuffer()
-{
+void paintSpritesOnScreenMemoryBuffer() {
   int i;
   void (*updateFunction)(int i);
 
-  for (i = 0; i < MAX_NUMBER_ACTORS; i++)
-  {
-    if (actorList[i].Id != 0)
-    {
+  for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
+    if (actorList[i].Id != 0) {
       blitSpriteOnBuffer(
           frameBufferOnRam, spriteInfoList[actorList[i].SpriteId].src,
           (actorList[i].X.Xbytes.X +
@@ -138,32 +130,24 @@ void paintSpritesOnScreenMemoryBuffer()
   }
 }
 
-void updateScrollLogic()
-{
+void updateScrollLogic() {
 
-  if (actorList[protaActorIndex].X.Xbytes.X < 160)
-  {
+  if (actorList[protaActorIndex].X.Xbytes.X < 160) {
     currentMapPivot = 0;
-  }
-  else if (actorList[protaActorIndex].X.Xbytes.X > streetEndPixels)
-  {
+  } else if (actorList[protaActorIndex].X.Xbytes.X > streetEndPixels) {
     currentMapPivot = streetEndPixels - 160;
-  }
-  else
-  {
+  } else {
     currentMapPivot = actorList[protaActorIndex].X.Xbytes.X - 160;
   }
 }
 
 // Updates protaWorldX || protaWorldY based on lookAtDirection & prota
 // SpeedXWord
-void updateProtaWorldLocation()
-{
+void updateProtaWorldLocation() {
   // based where Papa Cristobal is facing, alters X or Y
   // Warning! be aware we are adding or substracting SpeedXWord because is the
   // actor movement but it's not based on worlmap, it's based on current street
-  switch (lookAtDirection)
-  {
+  switch (lookAtDirection) {
   case LOOKAT_NORTH:
     // Positive X
     protaWorldX = protaWorldX +
@@ -190,8 +174,7 @@ void updateProtaWorldLocation()
   }
 }
 
-void updateMasterMapLocation()
-{
+void updateMasterMapLocation() {
   unsigned char newX, newY;
   // find out where in the world is Papa Cristobal
   // X Y /320
@@ -199,22 +182,17 @@ void updateMasterMapLocation()
       (unsigned char)((unsigned short)((protaWorldX >> 8) & 0x0000FFFF) / 320);
   newY =
       (unsigned char)((unsigned short)((protaWorldY >> 8) & 0x0000FFFF) / 320);
-  if (newX != masterMapLocationX || newY != masterMapLocationY)
-  {
+  if (newX != masterMapLocationX || newY != masterMapLocationY) {
     masterMapLocationX = newX;
     masterMapLocationY = newY;
     updateRequests = updateRequests | 0x01;
   }
 
   // blinking prota on minimap
-  if ((ticks & 0x0F) == 0)
-  {
-    if ((updateRequests & 0x02) == 0)
-    {
+  if ((ticks & 0x0F) == 0) {
+    if ((updateRequests & 0x02) == 0) {
       updateRequests = updateRequests | 0x02;
-    }
-    else
-    {
+    } else {
       updateRequests = updateRequests & 0xFD;
     }
     // updateRequests = (updateRequests & 0xfd) |
@@ -222,24 +200,19 @@ void updateMasterMapLocation()
   }
 }
 
-void processUpdateRequest()
-{
+void processUpdateRequest() {
 
-  if ((updateRequests & 0x01) != 0)
-  {
+  if ((updateRequests & 0x01) != 0) {
     updateDetailMiniMapOnScreenByLookAtDirection();
   }
-  if ((updateRequests & 0x02) != 0)
-  {
+  if ((updateRequests & 0x02) != 0) {
     updateProtaBlinkOnMiniMap();
   }
-  if ((updateRequests & 0x04) != 0)
-  {
+  if ((updateRequests & 0x04) != 0) {
     lookAtDirection = (lookAtDirection + 1) & 0x03; //+90
     gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
   }
-  if ((updateRequests & 0x08) != 0)
-  {
+  if ((updateRequests & 0x08) != 0) {
     lookAtDirection = (lookAtDirection - 1) & 0x03; //-90
     gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
   }
@@ -248,8 +221,7 @@ void processUpdateRequest()
 }
 
 // lookAtDirection is already set!!!
-void getReadyProtaAtStreetLocationAndSetScreenScroll()
-{
+void getReadyProtaAtStreetLocationAndSetScreenScroll() {
   unsigned long temp;
   unsigned long offset;
 
@@ -262,8 +234,7 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll()
 
   getReadyStreet();
 
-  switch (lookAtDirection)
-  {
+  switch (lookAtDirection) {
   case LOOKAT_NORTH:
     temp = (protaWorldX >> 8) & 0x0000FFFF;
     offset = (unsigned long)streetStart * 320; // streetStart must be X related
@@ -293,34 +264,28 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll()
   }
 }
 
-
-void spawnActors()
-{
+void spawnActors() {
   unsigned char direction;
   int i;
 
-  i=rand()%300;
-  if (i < 2)
-  {
-    direction = ACTOR_LEFT + ((ticks >>1) & 0x01); // 3 or 4 
-    if (direction == ACTOR_LEFT)
-    {
-      if (currentMapPivot < streetEndPixels - 160 - 32 -32)
-      {
-        //addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y, direction);
-        //addActor(ACTOR_OLDLADY_ID + (rand()%2), currentMapPivot + 320, ACTOR_Y, direction);
-        if(actorList[potentiallyCatchable].CaughtByDoctor == 0 && potentiallyCatchable != 255){
+  i = rand() % 200;
+  if (i < 2) {
+    direction = ACTOR_LEFT + ((ticks >> 1) & 0x01); // 3 or 4
+    if (direction == ACTOR_LEFT) {
+      if (currentMapPivot < streetEndPixels - 160 - 32 - 32) {
+        // addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot + 320,
+        // ACTOR_Y, direction); addActor(ACTOR_OLDLADY_ID + (rand()%2),
+        // currentMapPivot + 320, ACTOR_Y, direction);
+        if (actorList[potentiallyCatchable].CaughtByDoctor == 0 &&
+            potentiallyCatchable != 255) {
           addActor(ACTOR_DOCTOR_ID, currentMapPivot + 320, ACTOR_Y, direction);
-          //potentiallyCatchable = 255;
         }
       }
-    }
-    else
-    {
-      if (currentMapPivot > 64)
-      {
-        //addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y, direction);
-        //addActor(ACTOR_OLDLADY_ID + (rand()%2), currentMapPivot - 0, ACTOR_Y, direction);
+    } else {
+      if (currentMapPivot > 64) {
+        // addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y,
+        // direction); addActor(ACTOR_OLDLADY_ID + (rand()%2), currentMapPivot -
+        // 0, ACTOR_Y, direction);
         addActor(ACTOR_OLDLADY_ID, currentMapPivot - 0, ACTOR_Y, direction);
       }
     }

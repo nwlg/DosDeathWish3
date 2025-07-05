@@ -111,7 +111,7 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
   unsigned char Counter0;
   unsigned char Counter1;
   unsigned short Counter2;  //word counter
-  unsigned char  CaughtByDoctor; //The actor has been caught by the doctor when he was injured, 0 - no caught, 1 - caught
+  unsigned char CaughtByDoctor; //The actor has been caught by the doctor when he was injured, 0 - no caught, 1 - caught
   unsigned char IndexAtActorsSortByStreetX; // actorsSortByStreetX sorted , so index indicates where this actor is located on the street
   unsigned char HittableActors[5]; //255 means empty
   unsigned char IAmHitStatus;

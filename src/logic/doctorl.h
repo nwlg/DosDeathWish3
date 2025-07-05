@@ -4,10 +4,9 @@
 
 #define STATUS_DOCTOR_RUNNING                   0 
 #define STATUS_CATCHING_RUNNING_0               1
-#define STATUS_CATCHING_RUNNING_1               2
 
-#define DOCTOR_SPEED 0x0120
-
+#define DOCTOR_SPEED 0x0200
+#define DOCTOR_CATCHING_DISTANCE 30
 
 void doctorLogicInit(int i);
 
