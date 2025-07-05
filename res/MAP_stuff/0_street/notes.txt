@@ -1,6 +1,7 @@
 street_center_open              size 128x92     location center(96,0)
 street_left_right_open          size 96x64      location left  (0,0)       location right  (224,0)
        paviment                 size 96x64      location left  (0,64)      location right  (224,64)      
-street_down                     size 128x9      location center(96,118)                             
+street_down                     size 128x9      location center(96,84)      
+								size 128x9      location center(96,118)
 street_left_right_closed        size 96x128     location left  (0,0)       location right  (224,0)     source X  +0 or +32
-street_center_closed            size 128x64     location center(96,0) 
+street_center_closed            size 128x72     location center(96,0) 
