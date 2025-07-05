@@ -27,7 +27,16 @@ void enemy2LogicUpdate(int i) {
 
   if (checkIfActorIsAboutToLeaveStreet(i) == 1) {
     turnActorDirection(i);
-    enemy2UpdateScenesLogicCore(i);
+    if (actorList[i].Status != STATUS_ENE2_ATTENDING)
+    {
+      enemy2UpdateScenesLogicCore(i);
+    }
+    else
+    {
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
+                                  ? ENEMY2_DYING_RIGHT_2
+                                  : ENEMY2_DYING_LEFT_2;
+    }
   }
 
   actorList[i].Counter0--;
@@ -132,6 +141,8 @@ void enemy2LogicUpdate(int i) {
   case STATUS_ENE2_DEAD:
     actorList[i].Life = 0;
     actorList[i].Moving = 0; // stop moving because of machine gun
+    break;
+  case STATUS_ENE2_ATTENDING:
     break;
   }
 }
