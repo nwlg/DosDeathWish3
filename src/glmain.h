@@ -33,8 +33,8 @@ extern unsigned char potentiallyCatchable;
 #define LOOKAT_SOUTH    2
 #define LOOKAT_WEST     3
 
-#define INITIAL_MASTERMAPLOCATION_X     4//10
-#define INITIAL_MASTERMAPLOCATION_Y     8//5
+#define INITIAL_MASTERMAPLOCATION_X     13//4//10
+#define INITIAL_MASTERMAPLOCATION_Y     14//8//5
 #define INITIAL_LOOKAT                  LOOKAT_NORTH
 
 #define GAMESTATUS_INTRO    0

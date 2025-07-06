@@ -77,8 +77,8 @@ void drawIndoorsLeftSide(unsigned char rawMapValue, unsigned char *destStart, un
     {
     case 1:
       // 96x128
-      overwriteBufferWithAnotherBufferExt(destStart, mapBathroomLeftRightClosed + 0, 128,
-                                          128, BACKGROUNDMAP_MAX_WIDTH);
+      overwriteBufferWithAnotherBufferExtClipped(destStart, mapBathroomLeftRightClosed + 0, 128,
+                                          128, BACKGROUNDMAP_MAX_WIDTH, 96);
       break;
     case 2:
       // 96x128
@@ -309,16 +309,16 @@ void resolveXYSouth(unsigned char masterMapX, unsigned char masterMapY,
   {
     // indoors
     // left side
-    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
-    drawIndoorsLeftSide(rawMapValue, destStart, LOOKAT_NORTH);
+    rawMapValue = ((masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xC0) == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsLeftSide(rawMapValue, destStart, roomType);
 
     // center top
-    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
-    drawIndoorsCenter(rawMapValue, destStart, roomType, LOOKAT_NORTH, locationSubtype);
+    rawMapValue = ((masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xC0) == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsCenter(rawMapValue, destStart, roomType, LOOKAT_SOUTH, locationSubtype);
 
     // right side
-    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
-    drawIndoorsRightSide(rawMapValue, destStart, LOOKAT_NORTH);
+    rawMapValue = ((masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xC0) == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsRightSide(rawMapValue, destStart, roomType);
   }
 }
 
@@ -353,16 +353,16 @@ void resolveXYEast(unsigned char masterMapX, unsigned char masterMapY,
   {
     // indoors
     // left side
-    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
-    drawIndoorsLeftSide(rawMapValue, destStart, LOOKAT_NORTH);
+    rawMapValue = ((masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xC0) == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsLeftSide(rawMapValue, destStart, roomType);
 
     // center top
-    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
-    drawIndoorsCenter(rawMapValue, destStart, roomType, LOOKAT_NORTH, locationSubtype);
+    rawMapValue = ((masterMap[getMasterMapXYOffset(masterMapX + 1, masterMapY)] & 0xC0) == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsCenter(rawMapValue, destStart, roomType, LOOKAT_EAST, locationSubtype);
 
     // right side
-    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
-    drawIndoorsRightSide(rawMapValue, destStart, LOOKAT_NORTH);
+    rawMapValue = ((masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xC0) == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsRightSide(rawMapValue, destStart, roomType);
   }
 }
 
@@ -395,16 +395,17 @@ void resolveXYWest(unsigned char masterMapX, unsigned char masterMapY,
   {
     // indoors
     // left side
-    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
-    drawIndoorsLeftSide(rawMapValue, destStart, LOOKAT_NORTH);
+    rawMapValue = ((masterMap[getMasterMapXYOffset(masterMapX, masterMapY + 1)] & 0xC0) == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsLeftSide(rawMapValue, destStart, roomType);
 
     // center top
-    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
-    drawIndoorsCenter(rawMapValue, destStart, roomType, LOOKAT_NORTH, locationSubtype);
+    rawMapValue = ((masterMap[getMasterMapXYOffset(masterMapX - 1, masterMapY)] & 0xC0) == streetRoomLimiter) ? 0 : 1;
+    drawIndoorsCenter(rawMapValue, destStart, roomType, LOOKAT_WEST, locationSubtype);
 
     // right side
-    rawMapValue = (masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xC0 == streetRoomLimiter) ? 0 : 1;
-    drawIndoorsRightSide(rawMapValue, destStart, LOOKAT_NORTH);
+    rawMapValue = ((masterMap[getMasterMapXYOffset(masterMapX, masterMapY - 1)] & 0xC0) == streetRoomLimiter) ? 0 : 1;
+
+    drawIndoorsRightSide(rawMapValue, destStart, roomType);
   }
 }
 
