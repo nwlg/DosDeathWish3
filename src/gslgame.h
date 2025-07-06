@@ -29,4 +29,5 @@ void updateMasterMapLocation();
 void getReadyProtaAtStreetLocationAndSetScreenScroll();
 
 void spawnActors();
+
 #endif

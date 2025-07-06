@@ -10,7 +10,7 @@
 #define STATUS_ENE2_HURT_0          7
 #define STATUS_ENE2_HURT_1          8
 #define STATUS_ENE2_DEAD            9
-
+#define STATUS_ENE2_ATTENDING       10
 
 #define ENE2_MAX_STEPS 149
 #define ENE2_SPEED 0x0100

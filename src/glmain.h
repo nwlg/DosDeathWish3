@@ -24,6 +24,7 @@ extern unsigned char previousControllerStatus;
 extern unsigned char protaActorIndex;
 
 extern unsigned char currentSelectedWeapon;
+extern unsigned char potentiallyCatchable;
 
 #define ACTOR_Y     57
 
