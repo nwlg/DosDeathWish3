@@ -3,6 +3,9 @@ set -e
 
 python3 ../../tools/getBitmap.py map_colors.bmp
 cp map_colors24x18.raw ../../src/bin/MAP/mmap.raw
+python3 ../../tools/getBitmap.py doors.bmp
+cp doors24x160.raw ../../src/bin/MAP/doors.raw
+
 
 pushd . >/dev/null
 echo "******************************************** rebuilding 0_street"
