@@ -203,7 +203,6 @@ void updateMasterMapLocation() {
 }
 
 void processUpdateRequest() {
-  printf("lookAtDirection: %d masterMapLocationX: %d masterMapLocationY: %d\n", lookAtDirection, masterMapLocationX, masterMapLocationY);
 
   if ((updateRequests & 0x01) != 0) {
     updateDetailMiniMapOnScreenByLookAtDirection();
