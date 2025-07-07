@@ -203,6 +203,7 @@ void updateMasterMapLocation() {
 }
 
 void processUpdateRequest() {
+  printf("lookAtDirection: %d masterMapLocationX: %d masterMapLocationY: %d\n", lookAtDirection, masterMapLocationX, masterMapLocationY);
 
   if ((updateRequests & 0x01) != 0) {
     updateDetailMiniMapOnScreenByLookAtDirection();
@@ -217,6 +218,29 @@ void processUpdateRequest() {
   if ((updateRequests & 0x08) != 0) {
     lookAtDirection = (lookAtDirection - 1) & 0x03; //-90
     gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
+  }
+  if ((updateRequests & 0x10) != 0) { // enter door
+    lookAtDirection = (lookAtDirection + 2) & 0x03; //turns 180degrees
+    gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
+    switch (lookAtDirection) {
+    case LOOKAT_NORTH:
+    // it was looking a door at South,
+      protaWorldY = protaWorldX + (320 << 8); // bits 0-7 fraction, bits 8-25 int
+      break;
+    case LOOKAT_SOUTH:
+    // it was looking a door at North
+      protaWorldY = protaWorldX - (320 << 8); // bits 0-7 fraction, bits 8-25 int
+      break;
+    case LOOKAT_EAST:
+    // it was looking a door at West
+      protaWorldX = protaWorldX - (320 << 8); // bits 0-7 fraction, bits 8-25 int
+      break;
+    case LOOKAT_WEST:
+      // it was looking a door at East
+      protaWorldX = protaWorldX + (320 << 8); // bits 0-7 fraction, bits 8-25 int
+      break;
+    }
+
   }
 
   updateRequests = 0; // All requests processed

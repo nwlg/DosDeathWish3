@@ -51,6 +51,7 @@ extern unsigned char potentiallyCatchable;
 #define SCAN_SPACE 0x39
 #define SCAN_N     0x31
 #define SCAN_M     0x32
+#define SCAN_ENTER 0x1C
 
 // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
 #define WEAPON_BAZOOKA      0

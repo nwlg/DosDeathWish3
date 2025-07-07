@@ -24,7 +24,7 @@ unsigned short streetEndPixels;
 unsigned char minimapLayersStatus;  //bit 0->prota
 
 unsigned char updateRequests;   // bit0->1 request update minimap, bit1->1 update prota minimapLayerStatus
-                                // bit2->1 turn +90, bit3->1 turn -90
+                                // bit2->1 turn +90, bit3->1 turn -90 bit4->1 enter door
 
 unsigned char controllerStatus;
 unsigned char previousControllerStatus;

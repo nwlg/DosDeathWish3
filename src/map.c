@@ -818,9 +818,12 @@ void updateDetailMiniMapOnScreenByLookAtDirection()
 
 void updateProtaBlinkOnMiniMap()
 {
+  unsigned char onColor;
+  onColor = (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0xc0) == 0 ? 2 : 1; //2 street, 1 indoors color
+
   if (minimapLayersStatus & 0x01)
   { // 0
-    paint4x4SquareAtMiniMapXY(3, 3, 2);
+    paint4x4SquareAtMiniMapXY(3, 3, onColor);
   }
   else
   {
