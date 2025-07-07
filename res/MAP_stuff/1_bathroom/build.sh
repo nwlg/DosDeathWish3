@@ -1,5 +1,6 @@
 #!/bin/bash
 set -e 
+rm *.raw 2>/dev/null
 
 python3 ../../../tools/getBitmap.py bathroom_center_closed.bmp
 python3 ../../../tools/getBitmap.py bathroom_left_right_closed.bmp

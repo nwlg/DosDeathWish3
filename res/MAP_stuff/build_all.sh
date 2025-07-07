@@ -1,11 +1,15 @@
 #!/bin/bash
 set -e  
 
-python3 ../../tools/getBitmap.py map_colors.bmp
-cp map_colors24x18.raw ../../src/bin/MAP/mmap.raw
+echo "******************************************** generating map & doors"
+python3 ../../tools/mapeditor/processMapCsvs.py map_MainMap.csv map_Doors.csv map.raw
+cp map.raw ../../src/bin/MAP/mmap.raw
+
+echo "******************************************** doors pics"
 python3 ../../tools/getBitmap.py doors.bmp
 cp doors24x160.raw ../../src/bin/MAP/doors.raw
 
+tiled --export-map csv ../../tools/mapeditor/map.tmx map
 
 pushd . >/dev/null
 echo "******************************************** rebuilding 0_street"
