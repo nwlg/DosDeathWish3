@@ -338,6 +338,33 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define DOCTOR_CATCHING_DEAD_RIGHT_4     180
 #define DOCTOR_CATCHING_DEAD_RIGHT_5     181
 
+#define POLI_RUNNING_LEFT_0 182
+#define POLI_RUNNING_LEFT_1 183
+#define POLI_RUNNING_LEFT_2 184
+#define POLI_RUNNING_LEFT_3 185
+#define POLI_RUNNING_LEFT_4 186
+#define POLI_RUNNING_LEFT_5 187
+#define POLI_RUNNING_RIGHT_0 188
+#define POLI_RUNNING_RIGHT_1 189
+#define POLI_RUNNING_RIGHT_2 190
+#define POLI_RUNNING_RIGHT_3 191
+#define POLI_RUNNING_RIGHT_4 192
+#define POLI_RUNNING_RIGHT_5 193
+
+#define POLI_SHOTTING_LEFT_0 194
+#define POLI_SHOTTING_LEFT_1 195
+#define POLI_SHOTTING_LEFT_2 196
+#define POLI_SHOTTING_RIGHT_0 197
+#define POLI_SHOTTING_RIGHT_1 198
+#define POLI_SHOTTING_RIGHT_2 199
+
+#define POLI_DYING_LEFT_0 200
+#define POLI_DYING_LEFT_1 201
+#define POLI_DYING_LEFT_2 202
+#define POLI_DYING_RIGHT_0 203
+#define POLI_DYING_RIGHT_1 204
+#define POLI_DYING_RIGHT_2 205
+
 // Directions 0=Left, 1=Right
 #define ACTOR_LEFT 0
 #define ACTOR_RIGHT 1
@@ -350,18 +377,19 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_OLDLADY_ID    6
 #define ACTOR_ENEMY2_ID     7
 #define ACTOR_DOCTOR_ID     8
+#define ACTOR_POLI_ID       9
 
 #define NO_STATUS 0
 #define GENERIC_BAU_STATUS 0
 
 
-#define NUMBER_OF_SPRITE_SCENES   182
+#define NUMBER_OF_SPRITE_SCENES   206
 #define ACTOR_LOWER_STREET_MIN    32+8
 #define ACTOR_UPPER_STREET_MAX    64+32+16
 
 extern Actor actorList[MAX_NUMBER_ACTORS];
 extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
 // SpriteId, Life, CollisionCfg, LogicUpdate, KillLogic, UpdateScenes
-extern ActorInitDefault actorDefaultByType[9];
+extern ActorInitDefault actorDefaultByType[10];
 
 #endif

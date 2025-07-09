@@ -20,6 +20,8 @@ python3 ../tools/getBitmap.py loading_screen_logo.bmp
 python3 ../tools/getBitmap.py enemy2_running_attacking.bmp
 python3 ../tools/getBitmap.py enemy2_dying.bmp
 python3 ../tools/getBitmap.py doctor_running_catching.bmp
+python3 ../tools/getBitmap.py poli_running_shooting.bmp
+python3 ../tools/getBitmap.py poli_dying.bmp
 
 
 
