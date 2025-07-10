@@ -54,7 +54,7 @@ void poliLogicUpdate(int i)
       {
         actorList[i].Counter0 = 2; 
       }    
-      if (rand() % 300 < 2 && actorList[i].Counter0 == 2)
+      if ((rand() % 300 < 2 && actorList[i].Counter0 == 2) && (actorList[i].IndexAtActorsSortByStreetX != 0))
       {
         actorList[i].Status = STATUS_POLI_SHOOTING_0;
         actorList[i].Counter0 = POLI_SHOOTING_FRAMES * 4;
