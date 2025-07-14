@@ -22,6 +22,9 @@ python3 ../tools/getBitmap.py enemy2_dying.bmp
 python3 ../tools/getBitmap.py doctor_running_catching.bmp
 python3 ../tools/getBitmap.py poli_running_shooting.bmp
 python3 ../tools/getBitmap.py poli_dying.bmp
+python3 ../tools/getBitmap.py tele_new_broken.bmp
+python3 ../tools/getBitmap.py chair_new_broken.bmp
+
 
 
 
