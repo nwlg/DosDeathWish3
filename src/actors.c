@@ -335,14 +335,14 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Poli_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
     {40, 40, Poli_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
 
-    {27, 31, Tele_New_Broken_Scenes + (27 * 31 * 0), -20, -20, &commonShape},
-    {27, 31, Tele_New_Broken_Scenes + (27 * 31 * 1), -20, -20, &commonShape},
+    {27, 31, Tele_New_Broken_Scenes + (27 * 31 * 0), -20, -5, &commonShape},
+    {27, 31, Tele_New_Broken_Scenes + (27 * 31 * 1), -20, -5, &commonShape},
 
-    {24, 23, Chair_New_Broken_Scenes + (24 * 23 * 0), -20, -10, &commonShape},
-    {24, 23, Chair_New_Broken_Scenes + (24 * 23 * 1), -20, -10, &commonShape},
+    {24, 23, Chair_New_Broken_Scenes + (24 * 23 * 0), -20, 0, &commonShape},
+    {24, 23, Chair_New_Broken_Scenes + (24 * 23 * 1), -20, 0, &commonShape},
 
-    {38, 33, Table_New_Broken_Scenes + (38 * 33 * 0), -20, -20, &commonShape},
-    {38, 33, Table_New_Broken_Scenes + (38 * 33 * 1), -20, -20, &commonShape}
+    {38, 33, Table_New_Broken_Scenes + (38 * 33 * 0), -20, -10, &commonShape},
+    {38, 33, Table_New_Broken_Scenes + (38 * 33 * 1), -20, -10, &commonShape}
   };
 
 void loadFile(char *filename, unsigned char *dest)

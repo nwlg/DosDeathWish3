@@ -310,12 +310,12 @@ void spawnActors() {
       if (currentMapPivot > 64) {
         // addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y,
         // direction);
-        addActor(ACTOR_OLDLADY_ID + (rand()%2), currentMapPivot - 0, ACTOR_Y, direction);
+        //addActor(ACTOR_OLDLADY_ID + (rand()%2), currentMapPivot - 0, ACTOR_Y, direction);
         if (actorList[potentiallyCatchable].CaughtByDoctor == 0 &&
             potentiallyCatchable != 255) {
           addActor(ACTOR_DOCTOR_ID, currentMapPivot - 0, ACTOR_Y, direction);
         }
-        //addActor((rand()%3) + ACTOR_TABLE_ID, currentMapPivot - 0, ACTOR_Y, direction);
+        addActor((rand()%3) + ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y, direction);
       }
     }
   }
