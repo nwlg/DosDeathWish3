@@ -305,7 +305,7 @@ void spawnActors() {
             potentiallyCatchable != 255) {
           addActor(ACTOR_DOCTOR_ID, currentMapPivot + 320, ACTOR_Y, direction);
         }
-        addActor((rand()%2) + ACTOR_OLDLADY_ID, currentMapPivot + 320, ACTOR_Y, direction);
+        addActor(ACTOR_POLI_ID, currentMapPivot + 320, ACTOR_Y, direction);
       }
     } else {
       if (currentMapPivot > 64) {

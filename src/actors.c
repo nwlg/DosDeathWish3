@@ -10,7 +10,7 @@
 #include "logic/exploding.h"
 #include "logic/oldladyl.h"
 #include "logic/doctorl.h"
-
+#include "logic/polil.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -34,17 +34,19 @@ unsigned char OldLady_Dying_Scenes[39 * 96];
 unsigned char OldLady_Walking_Hitting_Scenes[28 * 630];
 
 unsigned char Enemy2_Dying_Scenes[40 * 240];
-unsigned char Enemy2_running_attacking_Scenes[28 * 640];
+unsigned char Enemy2_Running_Attacking_Scenes[28 * 640];
 
-unsigned char Doctor_running_catching_Scenes[29 * 960];
+unsigned char Doctor_Running_Catching_Scenes[29 * 960];
 
+unsigned char Poli_Dying_Scenes[40 * 240];
+unsigned char Poli_Running_Shooting_Scenes[28 * 666];
 
 
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
-ActorInitDefault actorDefaultByType[9] = {
+ActorInitDefault actorDefaultByType[10] = {
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START,&protaLogicInit, &protaLogicUpdate,
@@ -62,20 +64,23 @@ ActorInitDefault actorDefaultByType[9] = {
     {ENEMY1_WALKING_RIGHT_0, 10, 0x01, STATUS_ENE2_HURT_START, &enemy2LogicInit, &enemy2LogicUpdate,
      &enemy2KillLogic, &enemy2UpdateScenesLogic}, // ACTOR_ENEMY2_ID
     {DOCTOR_RUNNING_RIGHT_0, 10, 0x01, NO_STATUS, &doctorLogicInit, &doctorLogicUpdate,
-     &doctorKillLogic, &doctorUpdateScenesLogic} // ACTOR_DOCTOR_ID
+     &doctorKillLogic, &doctorUpdateScenesLogic}, // ACTOR_DOCTOR_ID
+    {POLI_RUNNING_RIGHT_0, 10, 0x01, STATUS_POLI_HURT_0, &poliLogicInit, &poliLogicUpdate,
+     &poliKillLogic, &poliUpdateScenesLogic} // ACTOR_POLI_ID
 };
 
 // HittableActors
 //  Prota is first entry and so on
-unsigned char hittableActorsByActor[8 * 5] = {
-    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, ACTOR_OLDLADY_ID, 255,     // ACTOR_PROTA_ID
-    ACTOR_PROTA_ID, 255, 255, 255, 255,                               // ACTOR_ENEMY0_ID
-    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, 255, 255,      // ACTOR_ENEMY1_ID
-    255, 255, 255, 255, 255,                                          // ACTOR_MILADY_ID
-    255, 255, 255, 255, 255,                                          // ACTOR_EXPLOSION_ID
-    ACTOR_ENEMY1_ID,255, 255, 255, 255,                               // ACTOR_OLDLADY_ID
-    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, 255, 255,      // ACTOR_ENEMY2_ID
-    255, 255, 255, 255, 255                                           // ACTOR_DOCTOR_ID
+unsigned char hittableActorsByActor[9 * 5] = {
+    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID,     // ACTOR_PROTA_ID
+    ACTOR_PROTA_ID, ACTOR_POLI_ID, 255, 255, 255,                                           // ACTOR_ENEMY0_ID
+    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID, 255,                  // ACTOR_ENEMY1_ID
+    255, 255, 255, 255, 255,                                                                // ACTOR_MILADY_ID
+    255, 255, 255, 255, 255,                                                                // ACTOR_EXPLOSION_ID
+    ACTOR_ENEMY1_ID,255, 255, 255, 255,                                                     // ACTOR_OLDLADY_ID
+    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID, 255,                  // ACTOR_ENEMY2_ID
+    255, 255, 255, 255, 255,                                                                // ACTOR_DOCTOR_ID
+    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, 255,255                              // ACTOR_POLI_ID
 };
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
@@ -231,23 +236,23 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 2), -15, -5, &commonShape},
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 3), -15, -5, &commonShape},
 
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 0), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 1), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 2), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 3), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 4), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 5), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 6), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 7), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 8), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 9), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 10), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 0), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 1), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 2), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 3), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 4), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 5), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 6), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 7), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 8), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 9), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 10), -15, -20, &commonShape},
 
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 11), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 12), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 13), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 14), -15, -20, &commonShape},
-    {28, 40, Enemy2_running_attacking_Scenes + (28 * 40 * 15), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 11), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 12), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 13), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 14), -15, -20, &commonShape},
+    {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 15), -15, -20, &commonShape},
 
     {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 0), -20, -20, &commonShape},
     {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 1), -20, -20, &commonShape},
@@ -256,31 +261,58 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
     {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
     
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 0), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 1), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 2), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 3), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 4), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 5), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 6), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 7), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 8), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 9), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 10), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 11), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 0), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 1), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 2), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 3), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 4), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 5), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 6), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 7), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 8), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 9), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 10), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 11), -15, -20, &commonShape},
 
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 12), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 13), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 14), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 15), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 16), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 17), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 18), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 19), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 20), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 21), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 22), -15, -20, &commonShape},
-    {29, 40, Doctor_running_catching_Scenes + (29 * 40 * 23), -15, -20, &commonShape}
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 12), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 13), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 14), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 15), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 16), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 17), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 18), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 19), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 20), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 21), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 22), -15, -20, &commonShape},
+    {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 23), -15, -20, &commonShape},
+
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 0), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 1), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 2), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 3), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 4), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 5), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 6), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 7), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 8), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 9), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 10), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 11), -15, -17, &commonShape},
+
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 12), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 13), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 14), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 15), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 16), -15, -17, &commonShape},
+    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 17), -15, -17, &commonShape},
+
+    {40, 40, Poli_Dying_Scenes + (40 * 40 * 0), -20, -20, &commonShape},
+    {40, 40, Poli_Dying_Scenes + (40 * 40 * 1), -20, -20, &commonShape},
+    {40, 40, Poli_Dying_Scenes + (40 * 40 * 2), -20, -20, &commonShape},
+    {40, 40, Poli_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
+    {40, 40, Poli_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
+    {40, 40, Poli_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape}
   };
 
 void loadFile(char *filename, unsigned char *dest)
@@ -324,9 +356,12 @@ void loadSprites()
   loadFile("bin\\oldLdy_1.raw", OldLady_Walking_Hitting_Scenes);
 
   loadFile("bin\\ene2_0.raw", Enemy2_Dying_Scenes);
-  loadFile("bin\\ene2_1.raw", Enemy2_running_attacking_Scenes);
+  loadFile("bin\\ene2_1.raw", Enemy2_Running_Attacking_Scenes);
 
-  loadFile("bin\\doctor_0.raw", Doctor_running_catching_Scenes);
+  loadFile("bin\\doctor_0.raw", Doctor_Running_Catching_Scenes);
+
+  loadFile("bin\\poli_0.raw", Poli_Dying_Scenes);
+  loadFile("bin\\poli_1.raw", Poli_Running_Shooting_Scenes);
 }
 
 void cleanActors()
