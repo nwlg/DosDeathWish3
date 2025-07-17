@@ -20,6 +20,12 @@ void chairLogicUpdate(int i)
         case STATUS_CHAIR_BROKEN:
 
             actorList[i].SpriteId = CHAIR_BROKEN_0;
+            actorList[i].Life = 0;
+            actorList[i].CaughtByDoctor = 1;
+            break;
+
+        case STATUS_CHAIR_BROKEN_BAZOOKA:
+            actorList[i].Status = STATUS_CHAIR_BROKEN; 
             break;
     }
 }

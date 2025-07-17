@@ -20,6 +20,12 @@ void tableLogicUpdate(int i)
         case STATUS_TABLE_BROKEN:
 
             actorList[i].SpriteId = TABLE_BROKEN_0;
+            actorList[i].Life = 0;
+            actorList[i].CaughtByDoctor = 1;        //We prevent it from being collected by the doctor when destroyed
+            break;
+
+        case STATUS_TABLE_BROKEN_BAZOOKA:
+            actorList[i].Status = STATUS_TABLE_BROKEN; 
             break;
     }
 }
