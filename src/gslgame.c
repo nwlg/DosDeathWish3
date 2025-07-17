@@ -97,17 +97,11 @@ void updateAllActors() {
     if ((potentiallyCatchable == 255) && (actorList[i].Id != 0) &&
         (actorList[i].Life == 0)) {
       if ((actorList[i].Status != actorList[i].IAmHitStatus + 1)
-          //&& (actorList[i].Id != ACTOR_PROTA_ID)
           && (actorList[i].Id != ACTOR_EXPLOSION_ID) &&
           (actorList[i].CaughtByDoctor == 0)) {
 
         potentiallyCatchable = i;
 
-        // printf("BUCLE: actor index: %d  , ID  :%d  actorsSortByStreetX: %d
-        // Status: %d  CaughtByDoctor: %d ", i,actorList[i].Id,
-        // actorsSortByStreetX[i], actorList[i].Status,
-        // actorList[i].CaughtByDoctor ); printf("potentiallyCatchable, index:
-        // %d",potentiallyCatchable); getchar();
       }
     }
   }
@@ -224,11 +218,11 @@ void processUpdateRequest() {
     switch (lookAtDirection) {
     case LOOKAT_NORTH:
     // it was looking a door at South,
-      protaWorldY = protaWorldX + (320 << 8); // bits 0-7 fraction, bits 8-25 int
+      protaWorldY = protaWorldY + (320 << 8); // bits 0-7 fraction, bits 8-25 int
       break;
     case LOOKAT_SOUTH:
     // it was looking a door at North
-      protaWorldY = protaWorldX - (320 << 8); // bits 0-7 fraction, bits 8-25 int
+      protaWorldY = protaWorldY - (320 << 8); // bits 0-7 fraction, bits 8-25 int
       break;
     case LOOKAT_EAST:
     // it was looking a door at West
