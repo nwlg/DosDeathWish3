@@ -21,6 +21,7 @@ void gameSubstatus_Game_Exit();
 
 
 void updateAllActors();
+void potentiallyCatchableActorLogic(int i);
 void paintSpritesOnScreenMemoryBuffer();
 void updateScrollLogic();
 void processUpdateRequest();

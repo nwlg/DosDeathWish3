@@ -94,6 +94,13 @@ void updateAllActors() {
       updateSpriteScene(i); // checks if actor is not present
     }
 
+    potentiallyCatchableActorLogic(i); // This is for doctors!
+
+  }
+}
+
+
+void potentiallyCatchableActorLogic(int i) {
     if ((potentiallyCatchable == 255) && (actorList[i].Id != 0) &&
         (actorList[i].Life == 0)) {
       if ((actorList[i].Status != actorList[i].IAmHitStatus + 1)
@@ -104,8 +111,8 @@ void updateAllActors() {
 
       }
     }
-  }
 }
+
 
 void paintSpritesOnScreenMemoryBuffer() {
   int i;
