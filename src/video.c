@@ -12,6 +12,7 @@ unsigned char *backgroundMap;// current whole street bitmap is stored in here
 unsigned char *dashboard;
 unsigned char *weaponsOnDashboard;
 unsigned char *fullMiniMapBitmapOnRam;
+unsigned char *fullMiniMapBitmapOnRamMulticolor;
 unsigned short currentMapPivot;
 unsigned char scrollDirection;
 

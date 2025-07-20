@@ -11,11 +11,19 @@
 #define DASHBOARD_WEAPON_X 187
 #define DASHBOARD_WEAPON_Y 174
 
+
+#define BLACK_COLOUR    1
+#define WHITE_COLOUR    2
+#define RED_COLOUR      3
+#define GREEN_COLOUR    4
+#define BLUE_COLOUR     5
+
 extern unsigned char frameBufferOnRam[64000+(32*200+32*200)]; // (32*200+32*200) are extra side buffer
 extern unsigned char *backgroundMap;
 extern unsigned char *dashboard;
 extern unsigned char *weaponsOnDashboard;
 extern unsigned char *fullMiniMapBitmapOnRam;
+extern unsigned char *fullMiniMapBitmapOnRamMulticolor;
 
 extern unsigned short currentMapPivot;
 extern unsigned char scrollDirection;       // 0 right , 1 left

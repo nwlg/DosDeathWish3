@@ -96,6 +96,7 @@ void gameLogicIntro() {
   previousControllerStatus=0;
 
   fullMiniMapBitmapOnRam = (unsigned char *)malloc(MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH*MINI_MAP_ONMEMORY_BITMAP_PIXELS_HEIGHT);
+  fullMiniMapBitmapOnRamMulticolor = (unsigned char *)malloc(MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH*MINI_MAP_ONMEMORY_BITMAP_PIXELS_HEIGHT);
   initFirstTimeOnMemoryBitmapMiniMap();
 
   initSound();
