@@ -11,6 +11,9 @@
 #include "logic/oldladyl.h"
 #include "logic/doctorl.h"
 #include "logic/polil.h"
+#include "logic/telel.h"
+#include "logic/chairl.h"
+#include "logic/tablel.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -41,12 +44,21 @@ unsigned char Doctor_Running_Catching_Scenes[29 * 960];
 unsigned char Poli_Dying_Scenes[40 * 240];
 unsigned char Poli_Running_Shooting_Scenes[28 * 666];
 
+unsigned char Tele_New_Broken_Scenes[27 * 62];
+
+unsigned char Chair_New_Broken_Scenes[24 * 46];
+
+unsigned char Table_New_Broken_Scenes[38 * 66];
+
+
+
+
 
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
-ActorInitDefault actorDefaultByType[10] = {
+ActorInitDefault actorDefaultByType[13] = {
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START,&protaLogicInit, &protaLogicUpdate,
@@ -66,22 +78,31 @@ ActorInitDefault actorDefaultByType[10] = {
     {DOCTOR_RUNNING_RIGHT_0, 10, 0x01, NO_STATUS, &doctorLogicInit, &doctorLogicUpdate,
      &doctorKillLogic, &doctorUpdateScenesLogic}, // ACTOR_DOCTOR_ID
     {POLI_RUNNING_RIGHT_0, 10, 0x01, STATUS_POLI_HURT_0, &poliLogicInit, &poliLogicUpdate,
-     &poliKillLogic, &poliUpdateScenesLogic} // ACTOR_POLI_ID
+     &poliKillLogic, &poliUpdateScenesLogic}, // ACTOR_POLI_ID,
+    {TELE_NEW_0, 10, 0x01, STATUS_TELE_BROKEN, &teleLogicInit, &teleLogicUpdate,
+     &teleKillLogic, &teleUpdateScenesLogic}, // ACTOR_TELE_ID
+    {CHAIR_NEW_0, 10, 0x01, STATUS_CHAIR_BROKEN, &chairLogicInit, &chairLogicUpdate,
+     &chairKillLogic, &chairUpdateScenesLogic}, // ACTOR_CHAIR_ID
+    {TABLE_NEW_0, 10, 0x01, STATUS_TABLE_BROKEN, &tableLogicInit, &tableLogicUpdate,
+     &tableKillLogic, &tableUpdateScenesLogic} // ACTOR_TABLE_ID
 };
 
 // HittableActors
 //  Prota is first entry and so on
-unsigned char hittableActorsByActor[9 * 5] = {
-    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID,     // ACTOR_PROTA_ID
-    ACTOR_PROTA_ID, ACTOR_POLI_ID, 255, 255, 255,                                           // ACTOR_ENEMY0_ID
-    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID, 255,                  // ACTOR_ENEMY1_ID
-    255, 255, 255, 255, 255,                                                                // ACTOR_MILADY_ID
-    255, 255, 255, 255, 255,                                                                // ACTOR_EXPLOSION_ID
-    ACTOR_ENEMY1_ID,255, 255, 255, 255,                                                     // ACTOR_OLDLADY_ID
-    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID, 255,                  // ACTOR_ENEMY2_ID
-    255, 255, 255, 255, 255,                                                                // ACTOR_DOCTOR_ID
-    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, 255,255                              // ACTOR_POLI_ID
-};
+unsigned char hittableActorsByActor[12 * 8] = {
+    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID,ACTOR_TELE_ID,ACTOR_CHAIR_ID,ACTOR_TABLE_ID,      // ACTOR_PROTA_ID
+    ACTOR_PROTA_ID, ACTOR_POLI_ID, 255, 255, 255, 255, 255, 255,                                                        // ACTOR_ENEMY0_ID
+    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID, 255, 255, 255, 255,                                // ACTOR_ENEMY1_ID
+    255, 255, 255,255,255,255,255,255,                                                                              // ACTOR_MILADY_ID
+    255,255,255,255,255,255,255,255,                                                                              // ACTOR_EXPLOSION_ID
+    ACTOR_ENEMY1_ID,255,255,255,255,255,255,255,                                                                   // ACTOR_OLDLADY_ID
+    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID,255,255,255,255,                                // ACTOR_ENEMY2_ID
+    255,255,255,255, 255,255,255,255,                                                                              // ACTOR_DOCTOR_ID
+    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID,255,255,255,255,255,                                            // ACTOR_POLI_ID
+    255, 255, 255, 255, 255,255,255,255,                                                                              // ACTOR_TELE_ID
+    255, 255, 255, 255, 255,255,255,255,                                                                              // ACTOR_CHAIR_ID
+    255, 255, 255, 255, 255,255,255,255                                                                              // ACTOR_TABLE_ID
+  }; 
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 0), -15, -20, &commonShape},
@@ -312,7 +333,16 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Poli_Dying_Scenes + (40 * 40 * 2), -20, -20, &commonShape},
     {40, 40, Poli_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
     {40, 40, Poli_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
-    {40, 40, Poli_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape}
+    {40, 40, Poli_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
+
+    {27, 31, Tele_New_Broken_Scenes + (27 * 31 * 0), -20, -5, &commonShape},
+    {27, 31, Tele_New_Broken_Scenes + (27 * 31 * 1), -20, -5, &commonShape},
+
+    {24, 23, Chair_New_Broken_Scenes + (24 * 23 * 0), -20, 0, &commonShape},
+    {24, 23, Chair_New_Broken_Scenes + (24 * 23 * 1), -20, 0, &commonShape},
+
+    {38, 33, Table_New_Broken_Scenes + (38 * 33 * 0), -20, -10, &commonShape},
+    {38, 33, Table_New_Broken_Scenes + (38 * 33 * 1), -20, -10, &commonShape}
   };
 
 void loadFile(char *filename, unsigned char *dest)
@@ -362,6 +392,13 @@ void loadSprites()
 
   loadFile("bin\\poli_0.raw", Poli_Dying_Scenes);
   loadFile("bin\\poli_1.raw", Poli_Running_Shooting_Scenes);
+
+  loadFile("bin\\tele_0.raw", Tele_New_Broken_Scenes);
+
+  loadFile("bin\\chair_0.raw", Chair_New_Broken_Scenes);
+
+  loadFile("bin\\table_0.raw", Table_New_Broken_Scenes);
+
 }
 
 void cleanActors()
@@ -428,7 +465,7 @@ unsigned char addActor(unsigned char actorType, unsigned short X,
   actorList[i].LogicInit = actorDefaultByType[actorType].LogicInit;
   actorList[i].IAmHitStatus = actorDefaultByType[actorType].IAmHitStatus; //+1 is exploding
 
-  memcpy(actorList[i].HittableActors, hittableActorsByActor + (5 * (actorType - 1)), 5);
+  memcpy(actorList[i].HittableActors, hittableActorsByActor + (8 * (actorType - 1)), 8);
 
   // Run init function
   initFunction = actorList[i].LogicInit;
@@ -649,7 +686,7 @@ unsigned char checkHittableActorsAtActorsSortByStreetX(int indexAtActorsSortBySt
   unsigned char targetActorId = actorList[actorsSortByStreetX[indexAtActorsSortByStreetX]].Id;
   int i;
 
-  for (i = 0; i < 5; i++)
+  for (i = 0; i < 8; i++)
   {
     if (hittableActors[i] == 255)
     {
