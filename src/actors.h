@@ -19,7 +19,7 @@ void updateActorLocationBasedOnSpeed(int actorIndex);
 
 void updateSpriteScene(int actorIndex);
 
-void discardActorNotInbounds(int actorIndex);
+void discardActorNotInboundsAndUpdateIsVisibleFlag(int actorIndex);
 
 unsigned char checkIfActorIsAboutToLeaveStreet(int actorIndex);
 
@@ -106,6 +106,9 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
   unsigned char Life;         // 0=Kill the actor
   unsigned char ControlCfg;   //if set 
                               //bit 0->Actor destroyed out of screen limits 
+  unsigned char StatusFlags;  //MUST BE READONLY. If set
+                              //bit 0 -> Actor is visible on screen
+
   unsigned char Direction;    // 1=Up, 2=Down, 3=Left, 4=Right
   unsigned char Parameter0;   // Passed on creation
   unsigned char Counter0;

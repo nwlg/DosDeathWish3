@@ -418,6 +418,7 @@ unsigned char addActor(unsigned char actorType, unsigned short X,
   actorList[i].Parameter0 = Parameter0;
   actorList[i].CaughtByDoctor = 0;
   actorList[i].ControlCfg = actorDefaultByType[actorType].ControlCfg;
+  actorList[i].StatusFlags = 0;                                       // invisible by default until engine updates this
   actorList[i].KillLogic = actorDefaultByType[actorType].KillLogic;
   actorList[i].SpriteId = actorDefaultByType[actorType].SpriteId;
   actorList[i].Life = actorDefaultByType[actorType].Life;
@@ -490,15 +491,18 @@ void updateSpriteScene(int actorIndex)
   }
 }
 
-void discardActorNotInbounds(int actorIndex)
+void discardActorNotInboundsAndUpdateIsVisibleFlag(int actorIndex)
 {
-  if ((actorList[actorIndex].ControlCfg & 0x01) != 0)
-  {                                                                  // shall we check screen bounds?
-    if (actorList[actorIndex].X.Xbytes.X < (currentMapPivot - 10) || // check screen bounds
-        actorList[actorIndex].X.Xbytes.X > (currentMapPivot + 320 + 10))
-    { // remove from engine
+  if (actorList[actorIndex].X.Xbytes.X < (currentMapPivot - 10) || // check screen bounds
+      actorList[actorIndex].X.Xbytes.X > (currentMapPivot + 320 + 10))
+  { // No Visible?
+    actorList[actorIndex].StatusFlags &= 0xfe; //force 0
+    if ((actorList[actorIndex].ControlCfg & 0x01) != 0) //remove from engine if this flag is set
+    {
       actorList[actorIndex].Id = 0;
     }
+  } else { //Visible
+    actorList[actorIndex].StatusFlags |= 0x01; //force 1
   }
 }
 
