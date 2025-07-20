@@ -89,7 +89,7 @@ void updateAllActors() {
     if (actorList[i].Id != 0) {
       updateFunction = actorList[i].LogicUpdate;
       updateFunction(i);
-      updateActorLocationBasedOnSpeed(i);
+      updateActorLocationBasedOnSpeed(i);   //Engine automatically updates X and Y actor location based on SpeedX and SpeedY
       discardActorNotInbounds(i);
       updateSpriteScene(i); // checks if actor is not present
     }
