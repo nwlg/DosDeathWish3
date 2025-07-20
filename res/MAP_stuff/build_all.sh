@@ -1,15 +1,27 @@
 #!/bin/bash
 set -e  
 
-echo "******************************************** generating map & doors"
+echo "******************************************** generating map, doors. items & semibosses"
+# get csvs from map
+tiled --export-map csv ../../tools/mapeditor/map.tmx map
+
 python3 ../../tools/mapeditor/processMapCsvs.py map_MainMap.csv map_Doors.csv map.raw
 cp map.raw ../../src/bin/MAP/mmap.raw
+
+# items and semibosses map
+truncate -s 0 ./itemmap.raw
+while IFS=, read -ra values; do
+    for value in "${values[@]}"; do
+        # Convertir el valor a binario (1 byte) y escribir al archivo
+        printf "\\x$(printf %02x $value)" >> "./itemmap.raw"
+    done
+done < "./map_ItemsAndBosses.csv"
+cp itemmap.raw ../../src/bin/MAP/itemmap.raw
+
 
 echo "******************************************** doors pics"
 python3 ../../tools/getBitmap.py doors.bmp
 cp doors24x160.raw ../../src/bin/MAP/doors.raw
-
-tiled --export-map csv ../../tools/mapeditor/map.tmx map
 
 pushd . >/dev/null
 echo "******************************************** rebuilding 0_street"
