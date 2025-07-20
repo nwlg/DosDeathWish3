@@ -19,6 +19,7 @@ int compare(const void* a, const void* b) {
         return -1;
     }
     // END TODO:
+    // Discard no active actor
     if (actorList[left].Id == 0 && actorList[right].Id == 0) {
         return 0;
     }
@@ -28,6 +29,17 @@ int compare(const void* a, const void* b) {
     if (actorList[right].Id == 0) {
         return -1;
     }
+    // Discard no visible actor?
+    if (((actorList[left].StatusFlags & 0x01) == 0) && ((actorList[right].StatusFlags & 0x01) == 0)) {
+        return 0;
+    }
+    if ((actorList[left].StatusFlags & 0x01) == 0) {
+        return 1;
+    }
+    if ((actorList[right].StatusFlags & 0x01) == 0) {
+        return -1;
+    }
+
     // Ambos habilitados, comparar X
     if (actorList[left].X.Xbytes.X < actorList[right].X.Xbytes.X) {
         return -1;
