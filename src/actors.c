@@ -83,7 +83,7 @@ ActorInitDefault actorDefaultByType[13] = {
      &teleKillLogic, &teleUpdateScenesLogic}, // ACTOR_TELE_ID
     {CHAIR_NEW_0, 10, 0x01, STATUS_CHAIR_BROKEN, &chairLogicInit, &chairLogicUpdate,
      &chairKillLogic, &chairUpdateScenesLogic}, // ACTOR_CHAIR_ID
-    {TABLE_NEW_0, 10, 0x01, STATUS_TABLE_BROKEN, &tableLogicInit, &tableLogicUpdate,
+    {TABLE_NEW_0, 10, 0x00, STATUS_TABLE_BROKEN, &tableLogicInit, &tableLogicUpdate,
      &tableKillLogic, &tableUpdateScenesLogic} // ACTOR_TABLE_ID
 };
 

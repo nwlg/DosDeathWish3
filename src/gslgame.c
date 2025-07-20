@@ -259,6 +259,9 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll() {
 
   getReadyStreet();
 
+  /// TODO: remove this .... temporary .... for testing !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
+  addActor(ACTOR_TABLE_ID, 160, ACTOR_Y, ACTOR_RIGHT);
+
   switch (lookAtDirection) {
   case LOOKAT_NORTH:
     temp = (protaWorldX >> 8) & 0x0000FFFF;
@@ -315,7 +318,7 @@ void spawnActors() {
             potentiallyCatchable != 255) {
           addActor(ACTOR_DOCTOR_ID, currentMapPivot - 0, ACTOR_Y, direction);
         }
-        addActor((rand()%3) + ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y, direction);
+        //addActor((rand()%3) + ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y, direction);
         //addActor(ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y, direction);
       }
     }
