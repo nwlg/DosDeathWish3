@@ -25,6 +25,8 @@ python3 ../tools/getBitmap.py poli_dying.bmp
 python3 ../tools/getBitmap.py tele_new_broken.bmp
 python3 ../tools/getBitmap.py chair_new_broken.bmp
 python3 ../tools/getBitmap.py table_new_broken.bmp
+python3 ../tools/getBitmap.py boss_sitting_dying.bmp
+
 
 
 
