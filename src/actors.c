@@ -11,6 +11,7 @@
 #include "logic/oldladyl.h"
 #include "logic/doctorl.h"
 #include "logic/polil.h"
+#include "logic/boss0l.h"
 #include "logic/telel.h"
 #include "logic/chairl.h"
 #include "logic/tablel.h"
@@ -50,15 +51,13 @@ unsigned char Chair_New_Broken_Scenes[24 * 46];
 
 unsigned char Table_New_Broken_Scenes[38 * 66];
 
-
-
-
+unsigned char Boss_Sitting_Dying_Scenes[38 * 80];
 
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
-ActorInitDefault actorDefaultByType[13] = {
+ActorInitDefault actorDefaultByType[14] = {
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START,&protaLogicInit, &protaLogicUpdate,
@@ -83,25 +82,28 @@ ActorInitDefault actorDefaultByType[13] = {
      &teleKillLogic, &teleUpdateScenesLogic}, // ACTOR_TELE_ID
     {CHAIR_NEW_0, 10, 0x01, STATUS_CHAIR_BROKEN, &chairLogicInit, &chairLogicUpdate,
      &chairKillLogic, &chairUpdateScenesLogic}, // ACTOR_CHAIR_ID
-    {TABLE_NEW_0, 10, 0x00, STATUS_TABLE_BROKEN, &tableLogicInit, &tableLogicUpdate,
-     &tableKillLogic, &tableUpdateScenesLogic} // ACTOR_TABLE_ID
+    {TABLE_NEW_0, 10, 0x01, STATUS_TABLE_BROKEN, &tableLogicInit, &tableLogicUpdate,
+     &tableKillLogic, &tableUpdateScenesLogic}, // ACTOR_TABLE_ID
+    {BOSS_SITTING_0, 10, 0x01, STATUS_BOSS_HAS_BEEN_SHOT, &bossLogicInit, &bossLogicUpdate,
+     &bossKillLogic, &bossUpdateScenesLogic} // ACTOR_BOSS0_ID
 };
 
 // HittableActors
 //  Prota is first entry and so on
-unsigned char hittableActorsByActor[12 * 8] = {
-    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID,ACTOR_TELE_ID,ACTOR_CHAIR_ID,ACTOR_TABLE_ID,      // ACTOR_PROTA_ID
-    ACTOR_PROTA_ID, ACTOR_POLI_ID, 255, 255, 255, 255, 255, 255,                                                        // ACTOR_ENEMY0_ID
-    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID, 255, 255, 255, 255,                                // ACTOR_ENEMY1_ID
-    255, 255, 255,255,255,255,255,255,                                                                              // ACTOR_MILADY_ID
-    255,255,255,255,255,255,255,255,                                                                              // ACTOR_EXPLOSION_ID
-    ACTOR_ENEMY1_ID,255,255,255,255,255,255,255,                                                                   // ACTOR_OLDLADY_ID
-    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID,255,255,255,255,                                // ACTOR_ENEMY2_ID
-    255,255,255,255, 255,255,255,255,                                                                              // ACTOR_DOCTOR_ID
-    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID,255,255,255,255,255,                                            // ACTOR_POLI_ID
-    255, 255, 255, 255, 255,255,255,255,                                                                              // ACTOR_TELE_ID
-    255, 255, 255, 255, 255,255,255,255,                                                                              // ACTOR_CHAIR_ID
-    255, 255, 255, 255, 255,255,255,255                                                                              // ACTOR_TABLE_ID
+unsigned char hittableActorsByActor[13 * 9] = {
+    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID,ACTOR_TELE_ID,ACTOR_CHAIR_ID,ACTOR_TABLE_ID,ACTOR_BOSS0_ID,     // ACTOR_PROTA_ID
+    ACTOR_PROTA_ID, ACTOR_POLI_ID, 255, 255, 255, 255, 255, 255,255,                                                        // ACTOR_ENEMY0_ID
+    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID, 255, 255, 255, 255,255,                              // ACTOR_ENEMY1_ID
+    255, 255, 255,255,255,255,255,255,255,                                                                              // ACTOR_MILADY_ID
+    255,255,255,255,255,255,255,255,255,                                                                              // ACTOR_EXPLOSION_ID
+    ACTOR_ENEMY1_ID,255,255,255,255,255,255,255,255,                                                                   // ACTOR_OLDLADY_ID
+    ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID,255,255,255,255,255,                                // ACTOR_ENEMY2_ID
+    255,255,255,255, 255,255,255,255,255,                                                                              // ACTOR_DOCTOR_ID
+    ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID,255,255,255,255,255,255,                                            // ACTOR_POLI_ID
+    255, 255, 255, 255, 255,255,255,255,255,                                                                              // ACTOR_TELE_ID
+    255, 255, 255, 255, 255,255,255,255,255,                                                                              // ACTOR_CHAIR_ID
+    255, 255, 255, 255, 255,255,255,255,255,                                                                             // ACTOR_TABLE_ID
+    255, 255, 255, 255, 255,255,255,255,255,                                                                            //ACTOR_BOSS0_ID
   }; 
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
@@ -342,7 +344,10 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {24, 23, Chair_New_Broken_Scenes + (24 * 23 * 1), -20, 0, &commonShape},
 
     {38, 33, Table_New_Broken_Scenes + (38 * 33 * 0), -20, -10, &commonShape},
-    {38, 33, Table_New_Broken_Scenes + (38 * 33 * 1), -20, -10, &commonShape}
+    {38, 33, Table_New_Broken_Scenes + (38 * 33 * 1), -20, -10, &commonShape},
+  
+    {38, 40, Boss_Sitting_Dying_Scenes + (38 * 40 * 0), -20, -20, &commonShape},
+    {38, 40, Boss_Sitting_Dying_Scenes + (38 * 40 * 1), -20, -20, &commonShape}
   };
 
 void loadFile(char *filename, unsigned char *dest)
@@ -399,6 +404,7 @@ void loadSprites()
 
   loadFile("bin\\table_0.raw", Table_New_Broken_Scenes);
 
+  loadFile("bin\\boss_0.raw", Boss_Sitting_Dying_Scenes);
 }
 
 void cleanActors()
@@ -465,7 +471,7 @@ unsigned char addActor(unsigned char actorType, unsigned short X,
   actorList[i].LogicInit = actorDefaultByType[actorType].LogicInit;
   actorList[i].IAmHitStatus = actorDefaultByType[actorType].IAmHitStatus; //+1 is exploding
 
-  memcpy(actorList[i].HittableActors, hittableActorsByActor + (8 * (actorType - 1)), 8);
+  memcpy(actorList[i].HittableActors, hittableActorsByActor + (9 * (actorType - 1)), 9);
 
   // Run init function
   initFunction = actorList[i].LogicInit;
@@ -686,7 +692,7 @@ unsigned char checkHittableActorsAtActorsSortByStreetX(int indexAtActorsSortBySt
   unsigned char targetActorId = actorList[actorsSortByStreetX[indexAtActorsSortByStreetX]].Id;
   int i;
 
-  for (i = 0; i < 8; i++)
+  for (i = 0; i < 9; i++)
   {
     if (hittableActors[i] == 255)
     {
