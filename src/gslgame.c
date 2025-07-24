@@ -316,8 +316,8 @@ void spawnActors() {
             potentiallyCatchable != 255) {
           addActor(ACTOR_DOCTOR_ID, currentMapPivot - 0, ACTOR_Y, direction);
         }
-        addActor((rand()%3) + ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y, direction);
-        //addActor(ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y, direction);
+        //addActor((rand()%3) + ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y, direction);
+        addActor(ACTOR_BOSS0_ID, currentMapPivot - 0, ACTOR_Y, direction);
       }
     }
   }

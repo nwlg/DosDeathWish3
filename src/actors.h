@@ -113,7 +113,7 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
   unsigned short Counter2;  //word counter
   unsigned char CaughtByDoctor; //The actor has been caught by the doctor when he was injured, 0 - no caught, 1 - caught
   unsigned char IndexAtActorsSortByStreetX; // actorsSortByStreetX sorted , so index indicates where this actor is located on the street
-  unsigned char HittableActors[8]; //255 means empty
+  unsigned char HittableActors[9]; //255 means empty
   unsigned char IAmHitStatus;
   void (*LogicInit)(int i);
   void (*LogicUpdate)(int i);
@@ -374,6 +374,10 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define TABLE_NEW_0         210
 #define TABLE_BROKEN_0      211
 
+#define BOSS_SITTING_0      212
+#define BOSS_IS_BEEN_SHOT_0    213
+
+
 // Directions 0=Left, 1=Right
 #define ACTOR_LEFT 0
 #define ACTOR_RIGHT 1
@@ -390,18 +394,19 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_TELE_ID       10
 #define ACTOR_CHAIR_ID       11
 #define ACTOR_TABLE_ID       12
+#define ACTOR_BOSS0_ID       13
 
 #define NO_STATUS 0
 #define GENERIC_BAU_STATUS 0
 
 
-#define NUMBER_OF_SPRITE_SCENES   212
+#define NUMBER_OF_SPRITE_SCENES   214
 #define ACTOR_LOWER_STREET_MIN    32+8
 #define ACTOR_UPPER_STREET_MAX    64+32+16
 
 extern Actor actorList[MAX_NUMBER_ACTORS];
 extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
 // SpriteId, Life, CollisionCfg, LogicUpdate, KillLogic, UpdateScenes
-extern ActorInitDefault actorDefaultByType[13];
+extern ActorInitDefault actorDefaultByType[14];
 
 #endif
