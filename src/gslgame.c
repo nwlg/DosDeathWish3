@@ -260,7 +260,7 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll() {
   getReadyStreet();
 
   /// TODO: remove this .... temporary .... for testing !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
-  addActor(ACTOR_TABLE_ID, 160, ACTOR_Y, ACTOR_RIGHT);
+  addActor(ACTOR_ITEM_ID, 160, ACTOR_Y+18, rand()%8);
 
   switch (lookAtDirection) {
   case LOOKAT_NORTH:

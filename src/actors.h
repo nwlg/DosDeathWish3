@@ -380,6 +380,14 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define BOSS_SITTING_0      212
 #define BOSS_IS_BEEN_SHOT_0    213
 
+#define ITEM_BAZOOKA_0 214
+#define ITEM_GUN_0 215
+#define ITEM_MACHINEGUN_0 216
+#define ITEM_SHOTGUN_0 217
+#define ITEM_ARMOR_0 218
+#define ITEM_AIDKIT_0 219
+#define ITEM_PLUNGER_0 220
+
 
 // Directions 0=Left, 1=Right
 #define ACTOR_LEFT 0
@@ -398,18 +406,19 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_CHAIR_ID       11
 #define ACTOR_TABLE_ID       12
 #define ACTOR_BOSS0_ID       13
+#define ACTOR_ITEM_ID        14
 
 #define NO_STATUS 0
 #define GENERIC_BAU_STATUS 0
 
 
-#define NUMBER_OF_SPRITE_SCENES   214
+#define NUMBER_OF_SPRITE_SCENES   221
 #define ACTOR_LOWER_STREET_MIN    32+8
 #define ACTOR_UPPER_STREET_MAX    64+32+16
 
 extern Actor actorList[MAX_NUMBER_ACTORS];
 extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
 // SpriteId, Life, CollisionCfg, LogicUpdate, KillLogic, UpdateScenes
-extern ActorInitDefault actorDefaultByType[14];
+extern ActorInitDefault actorDefaultByType[15];
 
 #endif

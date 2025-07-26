@@ -15,6 +15,7 @@
 #include "logic/telel.h"
 #include "logic/chairl.h"
 #include "logic/tablel.h"
+#include "logic/iteml.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -59,7 +60,7 @@ unsigned char CollectableItems[32 * 112];
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
-ActorInitDefault actorDefaultByType[14] = {
+ActorInitDefault actorDefaultByType[15] = {
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START,&protaLogicInit, &protaLogicUpdate,
@@ -87,12 +88,14 @@ ActorInitDefault actorDefaultByType[14] = {
     {TABLE_NEW_0, 10, 0x01, STATUS_TABLE_BROKEN, &tableLogicInit, &tableLogicUpdate,
      &tableKillLogic, &tableUpdateScenesLogic}, // ACTOR_TABLE_ID
     {BOSS_SITTING_0, 10, 0x01, STATUS_BOSS_HAS_BEEN_SHOT, &bossLogicInit, &bossLogicUpdate,
-     &bossKillLogic, &bossUpdateScenesLogic} // ACTOR_BOSS0_ID
+     &bossKillLogic, &bossUpdateScenesLogic}, // ACTOR_BOSS0_ID
+    {ITEM_BAZOOKA_0, 10, 0x00, 0, &itemLogicInit, &itemLogicUpdate,
+     &itemKillLogic, &itemUpdateScenesLogic}, // ACTOR_BOSS0_ID
 };
 
 // HittableActors
 //  Prota is first entry and so on
-unsigned char hittableActorsByActor[13 * 9] = {
+unsigned char hittableActorsByActor[14 * 9] = {
     ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID,ACTOR_TELE_ID,ACTOR_CHAIR_ID,ACTOR_TABLE_ID,ACTOR_BOSS0_ID,     // ACTOR_PROTA_ID
     ACTOR_PROTA_ID, ACTOR_POLI_ID, 255, 255, 255, 255, 255, 255,255,                                                        // ACTOR_ENEMY0_ID
     ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID, 255, 255, 255, 255,255,                              // ACTOR_ENEMY1_ID
@@ -105,7 +108,8 @@ unsigned char hittableActorsByActor[13 * 9] = {
     255, 255, 255, 255, 255,255,255,255,255,                                                                              // ACTOR_TELE_ID
     255, 255, 255, 255, 255,255,255,255,255,                                                                              // ACTOR_CHAIR_ID
     255, 255, 255, 255, 255,255,255,255,255,                                                                             // ACTOR_TABLE_ID
-    255, 255, 255, 255, 255,255,255,255,255,                                                                            //ACTOR_BOSS0_ID
+    255, 255, 255, 255, 255,255,255,255,255,
+    255, 255, 255, 255, 255,255,255,255,255                                                                            //ACTOR_BOSS0_ID
   }; 
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
@@ -349,7 +353,15 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {38, 33, Table_New_Broken_Scenes + (38 * 33 * 1), -20, -10, &commonShape},
   
     {38, 40, Boss_Sitting_Dying_Scenes + (38 * 40 * 0), -20, -20, &commonShape},
-    {38, 40, Boss_Sitting_Dying_Scenes + (38 * 40 * 1), -20, -20, &commonShape}
+    {38, 40, Boss_Sitting_Dying_Scenes + (38 * 40 * 1), -20, -20, &commonShape},
+
+    {32, 16, CollectableItems + (32 * 16 * 0), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 1), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 2), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 3), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 4), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 5), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 6), -16, -8, &commonShape}        
   };
 
 void loadFile(char *filename, unsigned char *dest)
