@@ -54,7 +54,7 @@ unsigned char Table_New_Broken_Scenes[38 * 66];
 
 unsigned char Boss_Sitting_Dying_Scenes[38 * 80];
 
-unsigned char CollectableItems[32 * 112];
+unsigned char CollectableItems[32 * 128];
 
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
@@ -90,7 +90,7 @@ ActorInitDefault actorDefaultByType[15] = {
     {BOSS_SITTING_0, 10, 0x01, STATUS_BOSS_HAS_BEEN_SHOT, &bossLogicInit, &bossLogicUpdate,
      &bossKillLogic, &bossUpdateScenesLogic}, // ACTOR_BOSS0_ID
     {ITEM_BAZOOKA_0, 10, 0x00, 0, &itemLogicInit, &itemLogicUpdate,
-     &itemKillLogic, &itemUpdateScenesLogic}, // ACTOR_BOSS0_ID
+     &itemKillLogic, &itemUpdateScenesLogic}, // ACTOR_ITEM_ID
 };
 
 // HittableActors
@@ -361,7 +361,8 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {32, 16, CollectableItems + (32 * 16 * 3), -16, -8, &commonShape},
     {32, 16, CollectableItems + (32 * 16 * 4), -16, -8, &commonShape},
     {32, 16, CollectableItems + (32 * 16 * 5), -16, -8, &commonShape},
-    {32, 16, CollectableItems + (32 * 16 * 6), -16, -8, &commonShape}        
+    {32, 16, CollectableItems + (32 * 16 * 6), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 7), -16, -8, &commonShape}        
   };
 
 void loadFile(char *filename, unsigned char *dest)

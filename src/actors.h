@@ -412,7 +412,7 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define GENERIC_BAU_STATUS 0
 
 
-#define NUMBER_OF_SPRITE_SCENES   221
+#define NUMBER_OF_SPRITE_SCENES   222
 #define ACTOR_LOWER_STREET_MIN    32+8
 #define ACTOR_UPPER_STREET_MAX    64+32+16
 

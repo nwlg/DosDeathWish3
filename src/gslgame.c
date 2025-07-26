@@ -259,9 +259,6 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll() {
 
   getReadyStreet();
 
-  /// TODO: remove this .... temporary .... for testing !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!1
-  addActor(ACTOR_ITEM_ID, 160, ACTOR_Y+18, rand()%8);
-
   switch (lookAtDirection) {
   case LOOKAT_NORTH:
     temp = (protaWorldX >> 8) & 0x0000FFFF;
