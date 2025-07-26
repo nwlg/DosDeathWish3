@@ -53,6 +53,8 @@ unsigned char Table_New_Broken_Scenes[38 * 66];
 
 unsigned char Boss_Sitting_Dying_Scenes[38 * 80];
 
+unsigned char CollectableItems[32 * 112];
+
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
@@ -405,6 +407,9 @@ void loadSprites()
   loadFile("bin\\table_0.raw", Table_New_Broken_Scenes);
 
   loadFile("bin\\boss_0.raw", Boss_Sitting_Dying_Scenes);
+  
+  loadFile("bin\\items.raw", CollectableItems);
+
 }
 
 void cleanActors()
