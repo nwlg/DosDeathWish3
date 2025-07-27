@@ -292,7 +292,7 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll() {
 void spawnActors() {
   unsigned char direction;
   int i;
-
+  return;
   i = rand() % 300;
   if (i < 2) {
     direction = ACTOR_LEFT + ((ticks >> 1) & 0x01); // 3 or 4

@@ -81,13 +81,13 @@ ActorInitDefault actorDefaultByType[15] = {
      &doctorKillLogic, &doctorUpdateScenesLogic}, // ACTOR_DOCTOR_ID
     {POLI_RUNNING_RIGHT_0, 10, 0x01, STATUS_POLI_HURT_0, &poliLogicInit, &poliLogicUpdate,
      &poliKillLogic, &poliUpdateScenesLogic}, // ACTOR_POLI_ID,
-    {TELE_NEW_0, 10, 0x01, STATUS_TELE_BROKEN, &teleLogicInit, &teleLogicUpdate,
+    {TELE_NEW_0, 10, 0x00, STATUS_TELE_BROKEN, &teleLogicInit, &teleLogicUpdate,
      &teleKillLogic, &teleUpdateScenesLogic}, // ACTOR_TELE_ID
-    {CHAIR_NEW_0, 10, 0x01, STATUS_CHAIR_BROKEN, &chairLogicInit, &chairLogicUpdate,
+    {CHAIR_NEW_0, 10, 0x00, STATUS_CHAIR_BROKEN, &chairLogicInit, &chairLogicUpdate,
      &chairKillLogic, &chairUpdateScenesLogic}, // ACTOR_CHAIR_ID
-    {TABLE_NEW_0, 10, 0x01, STATUS_TABLE_BROKEN, &tableLogicInit, &tableLogicUpdate,
+    {TABLE_NEW_0, 10, 0x00, STATUS_TABLE_BROKEN, &tableLogicInit, &tableLogicUpdate,
      &tableKillLogic, &tableUpdateScenesLogic}, // ACTOR_TABLE_ID
-    {BOSS_SITTING_0, 10, 0x01, STATUS_BOSS_HAS_BEEN_SHOT, &bossLogicInit, &bossLogicUpdate,
+    {BOSS_SITTING_0, 10, 0x00, STATUS_BOSS_HAS_BEEN_SHOT, &bossLogicInit, &bossLogicUpdate,
      &bossKillLogic, &bossUpdateScenesLogic}, // ACTOR_BOSS0_ID
     {ITEM_BAZOOKA_0, 10, 0x00, 0, &itemLogicInit, &itemLogicUpdate,
      &itemKillLogic, &itemUpdateScenesLogic}, // ACTOR_ITEM_ID
