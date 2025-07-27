@@ -5,6 +5,7 @@
 #include "main.h"
 #include "video.h"
 #include <string.h>
+#include <stdio.h>
 
 unsigned char *masterMap;
 unsigned char
