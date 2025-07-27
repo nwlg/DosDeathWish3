@@ -67,10 +67,6 @@ void processPersistentActors(unsigned char masterMapX, unsigned char masterMapY,
   if (persistentActor == 0) {
     return;
   }
-  printf("persistentActorX=%u persistentActor=%u\n", persistentActorX,
-         persistentActor);
-  printf("masterMapX=%u masterMapY=%u\n", masterMapX, masterMapY);
-  // getchar();
 
   persistentActor--;
   switch (persistentActor) {
@@ -82,17 +78,17 @@ void processPersistentActors(unsigned char masterMapX, unsigned char masterMapY,
   case ITEMTYPE_PURSE:
   case ITEMTYPE_ARMOR:
   case ITEMTYPE_PLUNGER:
-    addActor(ACTOR_ITEM_ID, persistentActorX, ACTOR_Y + 18,
-             persistentActor);
+    actorId = addActor(ACTOR_ITEM_ID, persistentActorX, ACTOR_Y + 18,
+             persistentActor);    
     break;
   case 8: // neat chair
-    addActor(ACTOR_CHAIR_ID, persistentActorX, ACTOR_Y, 0);
+    actorId = addActor(ACTOR_CHAIR_ID, persistentActorX, ACTOR_Y, 0);
     break;
   case 9: // neat tv
-    addActor(ACTOR_TELE_ID, persistentActorX, ACTOR_Y, 0);
+    actorId = addActor(ACTOR_TELE_ID, persistentActorX, ACTOR_Y, 0);
     break;
   case 10: // neat table
-    addActor(ACTOR_TABLE_ID, persistentActorX, ACTOR_Y, 0);
+    actorId = addActor(ACTOR_TABLE_ID, persistentActorX, ACTOR_Y, 0);
     break;
   case 11: // broken chair
     actorId = addActor(ACTOR_CHAIR_ID, persistentActorX, ACTOR_Y, 0);
@@ -107,15 +103,18 @@ void processPersistentActors(unsigned char masterMapX, unsigned char masterMapY,
     actorList[actorId].Status = 1; // broken chair
     break;
   case 15: // 15+1 neat semiboss
-    addActor(ACTOR_BOSS0_ID, persistentActorX, ACTOR_Y, 0);    
+    actorId = addActor(ACTOR_BOSS0_ID, persistentActorX, ACTOR_Y, 0);    
     break;
 
+    // TODO: remove on production. This is just for debugging
     default:
     printf("default\n");
-  printf("persistentActorX=%u persistentActor=%u\n", persistentActorX,
+    printf("persistentActorX=%u persistentActor=%u\n", persistentActorX,
          persistentActor);    
     getchar();
   }
+  actorList[actorId].actorMapX = masterMapX;
+  actorList[actorId].actorMapY = masterMapY;
 }
 
 void drawDoor(unsigned char *destStart, unsigned char locationSubtype) {
