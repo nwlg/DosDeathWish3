@@ -75,6 +75,7 @@ void enemy0LogicUpdate(int i)
         if (actorList[index].Life != 0)
         {
           actorList[index].Status = actorList[index].IAmHitStatus;
+          actorList[index].Counter1 = ACTOR_ENEMY0_ID;
           playSample(SFX_VESTHIT);
         }
       }

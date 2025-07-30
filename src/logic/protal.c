@@ -17,6 +17,7 @@ void protaLogicInit(int i) {
   actorList[i].Moving = 1;
   actorList[i].Status = STATUS_PROTA_PLAYER_CONTROL;
   actorList[i].Direction = actorList[i].Parameter0;
+  actorList[i].Counter1 = 0;  //used to control who has been shot
   actorSetSpeedX(i, 0);
 }
 
@@ -31,6 +32,10 @@ void protaLogicUpdate(int i) {
     break;
 
   case STATUS_PROTA_HURT_START:
+    if(actorList[i].Counter1 == ACTOR_ENEMY0_ID){
+      drawBulletImpact();
+    }
+    actorList[i].Counter1 = 0;
     actorList[i].Moving = 0;
     actorList[i].Status = STATUS_PROTA_HURT_0;
     actorList[i].Counter0 = PROTA_HURT_FRAMES;

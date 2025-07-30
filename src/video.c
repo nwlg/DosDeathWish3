@@ -10,6 +10,7 @@
 unsigned char frameBufferOnRam[64000+(32*200+32*200)]; // (32*200+32*200) are extra side buffer
 unsigned char *backgroundMap;// current whole street bitmap is stored in here
 unsigned char *dashboard;
+unsigned char *bulletproofVest;
 unsigned char *weaponsOnDashboard;
 unsigned char *fullMiniMapBitmapOnRam;
 unsigned char *fullMiniMapBitmapOnRamMulticolor;
@@ -230,4 +231,24 @@ int loadPaletteMCGA(const char *palettePath) {
   }
 
   return 0; // Éxito
+}
+
+void drawBulletImpact() {
+
+  int x, y;
+  //8 To avoid the first 8 columns and the last 8 columns,
+  //5 to avoid the first 5 rows and the last 5 rows and so the balls only intercept in the bullet proof vest
+  x = 8 + rand()%(31-8);
+  y = 5 + rand()%(35-5);
+
+  //first line 2 pixels of the bullets
+  bulletproofVest[getBulletproofVestOffset(x,y)]=3;
+  bulletproofVest[getBulletproofVestOffset(x+1,y)]=3;
+
+  //second line
+  bulletproofVest[getBulletproofVestOffset(x,y+1)]=3;
+  bulletproofVest[getBulletproofVestOffset(x+1,y+1)]=3;
+
+  overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 149) + 32 + 269,
+                                      bulletproofVest, 40, 40, GAME_SCREEN_WIDTH + 64);
 }

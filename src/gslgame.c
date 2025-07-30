@@ -23,8 +23,13 @@ void gameSubstatus_Game_Init() {
   backgroundMap = (unsigned char *)malloc(320 * 9 * 128); // 9 screens max
   loadPaletteMCGA("bin\\palette.bin");
   dashboard = loadBinaryFile("bin\\dboard.raw", 320 * 65);
+  bulletproofVest = loadBinaryFile("bin\\bulletPV.raw", 40*40);
+
   overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 135) + 32,
                                       dashboard, 320, 65, 384);
+
+  //overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 149) + 32 + 269,bulletproofVest, 40, 40, GAME_SCREEN_WIDTH + 64);
+
   weaponsOnDashboard = loadBinaryFile("bin\\weapons.raw", 32 * 64);
 
   cleanActors();
