@@ -19,7 +19,7 @@ void updateActorLocationBasedOnSpeed(int actorIndex);
 
 void updateSpriteScene(int actorIndex);
 
-void discardActorNotInbounds(int actorIndex);
+void discardActorNotInboundsAndUpdateIsVisibleFlag(int actorIndex);
 
 unsigned char checkIfActorIsAboutToLeaveStreet(int actorIndex);
 
@@ -106,11 +106,16 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
   unsigned char Life;         // 0=Kill the actor
   unsigned char ControlCfg;   //if set 
                               //bit 0->Actor destroyed out of screen limits 
+  unsigned char StatusFlags;  //MUST BE READONLY. If set
+                              //bit 0 -> Actor is visible on screen
+
   unsigned char Direction;    // 1=Up, 2=Down, 3=Left, 4=Right
   unsigned char Parameter0;   // Passed on creation
   unsigned char Counter0;
   unsigned char Counter1;
   unsigned short Counter2;  //word counter
+  unsigned char actorMapX; // to store map coords, just for persistent actors
+  unsigned char actorMapY;  // to store map coords, just for persistent actors
   unsigned char CaughtByDoctor; //The actor has been caught by the doctor when he was injured, 0 - no caught, 1 - caught
   unsigned char IndexAtActorsSortByStreetX; // actorsSortByStreetX sorted , so index indicates where this actor is located on the street
   unsigned char HittableActors[9]; //255 means empty
@@ -377,6 +382,14 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define BOSS_SITTING_0      212
 #define BOSS_IS_BEEN_SHOT_0    213
 
+#define ITEM_BAZOOKA_0 214
+#define ITEM_GUN_0 215
+#define ITEM_MACHINEGUN_0 216
+#define ITEM_SHOTGUN_0 217
+#define ITEM_ARMOR_0 218
+#define ITEM_AIDKIT_0 219
+#define ITEM_PLUNGER_0 220
+
 
 // Directions 0=Left, 1=Right
 #define ACTOR_LEFT 0
@@ -395,18 +408,19 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define ACTOR_CHAIR_ID       11
 #define ACTOR_TABLE_ID       12
 #define ACTOR_BOSS0_ID       13
+#define ACTOR_ITEM_ID        14
 
 #define NO_STATUS 0
 #define GENERIC_BAU_STATUS 0
 
 
-#define NUMBER_OF_SPRITE_SCENES   214
+#define NUMBER_OF_SPRITE_SCENES   222
 #define ACTOR_LOWER_STREET_MIN    32+8
 #define ACTOR_UPPER_STREET_MAX    64+32+16
 
 extern Actor actorList[MAX_NUMBER_ACTORS];
 extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
 // SpriteId, Life, CollisionCfg, LogicUpdate, KillLogic, UpdateScenes
-extern ActorInitDefault actorDefaultByType[14];
+extern ActorInitDefault actorDefaultByType[15];
 
 #endif

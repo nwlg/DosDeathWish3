@@ -1,10 +1,15 @@
 #include "map.h"
+#include "actors.h"
 #include "glmain.h"
+#include "logic/iteml.h"
 #include "main.h"
 #include "video.h"
 #include <string.h>
+#include <stdio.h>
 
 unsigned char *masterMap;
+unsigned char
+    *mapItems; // actually permanent actors like items, semibosses, etc
 
 unsigned char *mapStreetLeftRightOpen;
 unsigned char *mapStreetLeftRightClosed;
@@ -24,7 +29,7 @@ unsigned char *mapKitchenCenterClosed;
 unsigned char *mapKitchenLeftRightClosed;
 unsigned char *mapKitchenLeftRightOpen;
 
-unsigned char *mapDoors;
+unsigned char *doorsGraphics; // 24x40
 
 // populates all in memory background graphics
 void initMapResources() {
@@ -46,15 +51,79 @@ void initMapResources() {
   mapKitchenLeftRightClosed = loadBinaryFile("bin\\map\\kilrcl.raw", 0);
   mapKitchenLeftRightOpen = loadBinaryFile("bin\\map\\kilrop.raw", 0);
 
-  mapDoors = loadBinaryFile("bin\\map\\doors.raw", 0);
+  doorsGraphics = loadBinaryFile("bin\\map\\doors.raw", 0);
+  mapItems = loadBinaryFile("bin\\map\\itemmap.raw", 0);
 }
 
 ////////////
+
+void processPersistentActors(unsigned char masterMapX, unsigned char masterMapY,
+                             unsigned char *destStart) {
+  unsigned char persistentActor;
+  unsigned short persistentActorX;
+  unsigned char actorId;
+
+  persistentActorX = (destStart - backgroundMap) + (160 - 12);
+  persistentActor = mapItems[getMasterMapXYOffset(masterMapX, masterMapY)];
+  if (persistentActor == 0) {
+    return;
+  }
+
+  persistentActor--;
+  switch (persistentActor) {
+  case ITEMTYPE_BAZOOKA:
+  case ITEMTYPE_GUN:
+  case ITEMTYPE_MACHINEGUN:
+  case ITEMTYPE_SHOTGUN:
+  case ITEMTYPE_AIDKIT:
+  case ITEMTYPE_PURSE:
+  case ITEMTYPE_ARMOR:
+  case ITEMTYPE_PLUNGER:
+    actorId = addActor(ACTOR_ITEM_ID, persistentActorX, ACTOR_Y + 18,
+             persistentActor);    
+    break;
+  case 8: // neat chair
+    actorId = addActor(ACTOR_CHAIR_ID, persistentActorX, ACTOR_Y, 0);
+    break;
+  case 9: // neat tv
+    actorId = addActor(ACTOR_TELE_ID, persistentActorX, ACTOR_Y, 0);
+    break;
+  case 10: // neat table
+    actorId = addActor(ACTOR_TABLE_ID, persistentActorX, ACTOR_Y, 0);
+    break;
+  case 11: // broken chair
+    actorId = addActor(ACTOR_CHAIR_ID, persistentActorX, ACTOR_Y, 0);
+    actorList[actorId].Status = 1; // broken chair
+    break;
+  case 12: // broken tv
+    actorId = addActor(ACTOR_TELE_ID, persistentActorX, ACTOR_Y, 0);
+    actorList[actorId].Status = 1; // broken chair
+    break;
+  case 13: // broken table
+    actorId = addActor(ACTOR_TABLE_ID, persistentActorX, ACTOR_Y, 0);
+    actorList[actorId].Status = 1; // broken chair
+    break;
+  case 15: // 15+1 neat semiboss
+    actorId = addActor(ACTOR_BOSS0_ID, persistentActorX, ACTOR_Y, 0);    
+    break;
+
+    // TODO: remove on production. This is just for debugging
+    default:
+    printf("default\n");
+    printf("persistentActorX=%u persistentActor=%u\n", persistentActorX,
+         persistentActor);    
+    getchar();
+  }
+  actorList[actorId].actorMapX = masterMapX;
+  actorList[actorId].actorMapY = masterMapY;
+}
+
 void drawDoor(unsigned char *destStart, unsigned char locationSubtype) {
   // 24x40
   overwriteBufferWithAnotherBufferExt(
       destStart + (160 - 12) + (24 * BACKGROUNDMAP_MAX_WIDTH),
-      mapDoors + (24 * 40 * locationSubtype), 24, 40, BACKGROUNDMAP_MAX_WIDTH);
+      doorsGraphics + (24 * 40 * locationSubtype), 24, 40,
+      BACKGROUNDMAP_MAX_WIDTH);
 }
 
 void drawIndoorsLeftSide(unsigned char rawMapValue, unsigned char *destStart,
@@ -337,6 +406,9 @@ void resolveXYNorth(unsigned char masterMapX, unsigned char masterMapY,
             : 1;
     drawIndoorsRightSide(rawMapValue, destStart, roomType);
   }
+
+  // draw persistent actors based mapItems
+  processPersistentActors(masterMapX, masterMapY, destStart);
 }
 
 void resolveXYSouth(unsigned char masterMapX, unsigned char masterMapY,
@@ -401,6 +473,8 @@ void resolveXYSouth(unsigned char masterMapX, unsigned char masterMapY,
             : 1;
     drawIndoorsRightSide(rawMapValue, destStart, roomType);
   }
+  // draw persistent actors based mapItems
+  processPersistentActors(masterMapX, masterMapY, destStart);
 }
 
 void resolveXYEast(unsigned char masterMapX, unsigned char masterMapY,
@@ -465,6 +539,8 @@ void resolveXYEast(unsigned char masterMapX, unsigned char masterMapY,
             : 1;
     drawIndoorsRightSide(rawMapValue, destStart, roomType);
   }
+  // draw persistent actors based mapItems
+  processPersistentActors(masterMapX, masterMapY, destStart);
 }
 
 void resolveXYWest(unsigned char masterMapX, unsigned char masterMapY,
@@ -528,8 +604,19 @@ void resolveXYWest(unsigned char masterMapX, unsigned char masterMapY,
 
     drawIndoorsRightSide(rawMapValue, destStart, roomType);
   }
+  // draw persistent actors based mapItems
+  processPersistentActors(masterMapX, masterMapY, destStart);
 }
 
+/*
+                    ######                              #####                                   
+ ####  ###### ##### #     # ######   ##   #####  #   # #     # ##### #####  ###### ###### ##### 
+#    # #        #   #     # #       #  #  #    #  # #  #         #   #    # #      #        #   
+#      #####    #   ######  #####  #    # #    #   #    #####    #   #    # #####  #####    #   
+#  ### #        #   #   #   #      ###### #    #   #         #   #   #####  #      #        #   
+#    # #        #   #    #  #      #    # #    #   #   #     #   #   #   #  #      #        #   
+ ####  ######   #   #     # ###### #    # #####    #    #####    #   #    # ###### ######   # 
+*/
 void getReadyStreet() {
   unsigned char tmpX;
   unsigned char initX;
@@ -545,10 +632,6 @@ void getReadyStreet() {
   streetRoomLimiter =
       masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] &
       0xC0;
-  // if ((masterMap[getMasterMapXYOffset(masterMapLocationX,
-  // masterMapLocationY)] & 0xC0)!=0 ) { //no street?
-  //   return;
-  // }
 
   // switch case ??
   if (lookAtDirection == LOOKAT_NORTH) {

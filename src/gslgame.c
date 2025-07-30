@@ -95,7 +95,7 @@ void updateAllActors() {
       updateFunction = actorList[i].LogicUpdate;
       updateFunction(i);
       updateActorLocationBasedOnSpeed(i);   //Engine automatically updates X and Y actor location based on SpeedX and SpeedY
-      discardActorNotInbounds(i);
+      discardActorNotInboundsAndUpdateIsVisibleFlag(i);
       updateSpriteScene(i); // checks if actor is not present
     }
 
@@ -103,7 +103,6 @@ void updateAllActors() {
 
   }
 }
-
 
 void potentiallyCatchableActorLogic(int i) {
     if ((potentiallyCatchable == 255) && (actorList[i].Id != 0) &&
@@ -124,7 +123,7 @@ void paintSpritesOnScreenMemoryBuffer() {
   void (*updateFunction)(int i);
 
   for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
-    if (actorList[i].Id != 0) {
+    if ((actorList[i].Id != 0) && ((actorList[i].StatusFlags & 0x01)!=0)) { // it's active and it's visible
       blitSpriteOnBuffer(
           frameBufferOnRam, spriteInfoList[actorList[i].SpriteId].src,
           (actorList[i].X.Xbytes.X +
@@ -298,7 +297,7 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll() {
 void spawnActors() {
   unsigned char direction;
   int i;
-
+  return;
   i = rand() % 300;
   if (i < 2) {
     direction = ACTOR_LEFT + ((ticks >> 1) & 0x01); // 3 or 4

@@ -15,6 +15,7 @@
 #include "logic/telel.h"
 #include "logic/chairl.h"
 #include "logic/tablel.h"
+#include "logic/iteml.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -53,11 +54,13 @@ unsigned char Table_New_Broken_Scenes[38 * 66];
 
 unsigned char Boss_Sitting_Dying_Scenes[38 * 80];
 
+unsigned char CollectableItems[32 * 128];
+
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
-ActorInitDefault actorDefaultByType[14] = {
+ActorInitDefault actorDefaultByType[15] = {
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START,&protaLogicInit, &protaLogicUpdate,
@@ -78,19 +81,21 @@ ActorInitDefault actorDefaultByType[14] = {
      &doctorKillLogic, &doctorUpdateScenesLogic}, // ACTOR_DOCTOR_ID
     {POLI_RUNNING_RIGHT_0, 10, 0x01, STATUS_POLI_HURT_0, &poliLogicInit, &poliLogicUpdate,
      &poliKillLogic, &poliUpdateScenesLogic}, // ACTOR_POLI_ID,
-    {TELE_NEW_0, 10, 0x01, STATUS_TELE_BROKEN, &teleLogicInit, &teleLogicUpdate,
+    {TELE_NEW_0, 10, 0x00, STATUS_TELE_BROKEN, &teleLogicInit, &teleLogicUpdate,
      &teleKillLogic, &teleUpdateScenesLogic}, // ACTOR_TELE_ID
-    {CHAIR_NEW_0, 10, 0x01, STATUS_CHAIR_BROKEN, &chairLogicInit, &chairLogicUpdate,
+    {CHAIR_NEW_0, 10, 0x00, STATUS_CHAIR_BROKEN, &chairLogicInit, &chairLogicUpdate,
      &chairKillLogic, &chairUpdateScenesLogic}, // ACTOR_CHAIR_ID
-    {TABLE_NEW_0, 10, 0x01, STATUS_TABLE_BROKEN, &tableLogicInit, &tableLogicUpdate,
+    {TABLE_NEW_0, 10, 0x00, STATUS_TABLE_BROKEN, &tableLogicInit, &tableLogicUpdate,
      &tableKillLogic, &tableUpdateScenesLogic}, // ACTOR_TABLE_ID
-    {BOSS_SITTING_0, 10, 0x01, STATUS_BOSS_HAS_BEEN_SHOT, &bossLogicInit, &bossLogicUpdate,
-     &bossKillLogic, &bossUpdateScenesLogic} // ACTOR_BOSS0_ID
+    {BOSS_SITTING_0, 10, 0x00, STATUS_BOSS_HAS_BEEN_SHOT, &bossLogicInit, &bossLogicUpdate,
+     &bossKillLogic, &bossUpdateScenesLogic}, // ACTOR_BOSS0_ID
+    {ITEM_BAZOOKA_0, 10, 0x00, 0, &itemLogicInit, &itemLogicUpdate,
+     &itemKillLogic, &itemUpdateScenesLogic}, // ACTOR_ITEM_ID
 };
 
 // HittableActors
 //  Prota is first entry and so on
-unsigned char hittableActorsByActor[13 * 9] = {
+unsigned char hittableActorsByActor[14 * 9] = {
     ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID,ACTOR_TELE_ID,ACTOR_CHAIR_ID,ACTOR_TABLE_ID,ACTOR_BOSS0_ID,     // ACTOR_PROTA_ID
     ACTOR_PROTA_ID, ACTOR_POLI_ID, 255, 255, 255, 255, 255, 255,255,                                                        // ACTOR_ENEMY0_ID
     ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID, 255, 255, 255, 255,255,                              // ACTOR_ENEMY1_ID
@@ -103,7 +108,8 @@ unsigned char hittableActorsByActor[13 * 9] = {
     255, 255, 255, 255, 255,255,255,255,255,                                                                              // ACTOR_TELE_ID
     255, 255, 255, 255, 255,255,255,255,255,                                                                              // ACTOR_CHAIR_ID
     255, 255, 255, 255, 255,255,255,255,255,                                                                             // ACTOR_TABLE_ID
-    255, 255, 255, 255, 255,255,255,255,255,                                                                            //ACTOR_BOSS0_ID
+    255, 255, 255, 255, 255,255,255,255,255,
+    255, 255, 255, 255, 255,255,255,255,255                                                                            //ACTOR_BOSS0_ID
   }; 
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
@@ -347,7 +353,16 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {38, 33, Table_New_Broken_Scenes + (38 * 33 * 1), -20, -10, &commonShape},
   
     {38, 40, Boss_Sitting_Dying_Scenes + (38 * 40 * 0), -20, -20, &commonShape},
-    {38, 40, Boss_Sitting_Dying_Scenes + (38 * 40 * 1), -20, -20, &commonShape}
+    {38, 40, Boss_Sitting_Dying_Scenes + (38 * 40 * 1), -20, -20, &commonShape},
+
+    {32, 16, CollectableItems + (32 * 16 * 0), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 1), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 2), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 3), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 4), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 5), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 6), -16, -8, &commonShape},
+    {32, 16, CollectableItems + (32 * 16 * 7), -16, -8, &commonShape}        
   };
 
 void loadFile(char *filename, unsigned char *dest)
@@ -405,6 +420,9 @@ void loadSprites()
   loadFile("bin\\table_0.raw", Table_New_Broken_Scenes);
 
   loadFile("bin\\boss_0.raw", Boss_Sitting_Dying_Scenes);
+  
+  loadFile("bin\\items.raw", CollectableItems);
+
 }
 
 void cleanActors()
@@ -461,6 +479,7 @@ unsigned char addActor(unsigned char actorType, unsigned short X,
   actorList[i].Parameter0 = Parameter0;
   actorList[i].CaughtByDoctor = 0;
   actorList[i].ControlCfg = actorDefaultByType[actorType].ControlCfg;
+  actorList[i].StatusFlags = 0;                                       // invisible by default until engine updates this
   actorList[i].KillLogic = actorDefaultByType[actorType].KillLogic;
   actorList[i].SpriteId = actorDefaultByType[actorType].SpriteId;
   actorList[i].Life = actorDefaultByType[actorType].Life;
@@ -533,15 +552,18 @@ void updateSpriteScene(int actorIndex)
   }
 }
 
-void discardActorNotInbounds(int actorIndex)
+void discardActorNotInboundsAndUpdateIsVisibleFlag(int actorIndex)
 {
-  if ((actorList[actorIndex].ControlCfg & 0x01) != 0)
-  {                                                                  // shall we check screen bounds?
-    if (actorList[actorIndex].X.Xbytes.X < (currentMapPivot - 10) || // check screen bounds
-        actorList[actorIndex].X.Xbytes.X > (currentMapPivot + 320 + 10))
-    { // remove from engine
+  if (actorList[actorIndex].X.Xbytes.X < (currentMapPivot - 10) || // check screen bounds
+      actorList[actorIndex].X.Xbytes.X > (currentMapPivot + 320 + 10))
+  { // No Visible?
+    actorList[actorIndex].StatusFlags &= 0xfe; //force 0
+    if ((actorList[actorIndex].ControlCfg & 0x01) != 0) //remove from engine if this flag is set
+    {
       actorList[actorIndex].Id = 0;
     }
+  } else { //Visible
+    actorList[actorIndex].StatusFlags |= 0x01; //force 1
   }
 }
 

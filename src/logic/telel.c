@@ -1,42 +1,42 @@
 #include "telel.h"
 #include "../actors.h"
+#include "../map.h"
 
-void teleLogicInit(int i)
-{
+void teleLogicInit(int i) {
 
-    actorList[i].Status = STATUS_TELE_NEW;
-    actorList[i].SpriteId = TELE_NEW_0;
+  actorList[i].Status = STATUS_TELE_NEW;
+  actorList[i].SpriteId = TELE_NEW_0;
 }
 
-void teleLogicUpdate(int i)
-{
+void teleLogicUpdate(int i) {
 
-    switch (actorList[i].Status)
-    {
-        case STATUS_TELE_NEW:
+  switch (actorList[i].Status) {
+  case STATUS_TELE_NEW:
 
-            break;
+    break;
 
-        case STATUS_TELE_BROKEN:
+  case STATUS_TELE_BROKEN:
 
-            actorList[i].SpriteId = TELE_BROKEN_0;
-            actorList[i].Life = 0;
-            actorList[i].CaughtByDoctor = 1;      //We prevent it from being collected by the doctor when destroyed
-            break;
+    actorList[i].SpriteId = TELE_BROKEN_0;
+    actorList[i].Life = 0;
+    actorList[i].CaughtByDoctor =
+        1; // We prevent it from being collected by the doctor when destroyed
+    mapItems[getMasterMapXYOffset(
+        actorList[i].actorMapX, // TODO: create constants for these IDs
+        actorList[i].actorMapY)] =
+        13; // this id is found at map.c processPersistentActors() +1
+    break;
 
-        case STATUS_TELE_BROKEN_BAZOOKA:
-            actorList[i].Status = STATUS_TELE_BROKEN; 
-            break;
-    }
-
+  case STATUS_TELE_BROKEN_BAZOOKA:
+    actorList[i].Status = STATUS_TELE_BROKEN;
+    mapItems[getMasterMapXYOffset(
+        actorList[i].actorMapX, // TODO: create constants for these IDs
+        actorList[i].actorMapY)] =
+        13; // this id is found at map.c processPersistentActors() +1
+    break;
+  }
 }
 
-void teleKillLogic(int i)
-{
-}
+void teleKillLogic(int i) {}
 
-void teleUpdateScenesLogic(int i)
-{
-}
-
-
+void teleUpdateScenesLogic(int i) {}

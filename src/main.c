@@ -18,6 +18,8 @@ unsigned char musicReplayerEnabled;
 long bytes_read;
 unsigned char keyPressed;
 
+//figlet -w 160 -f banner text
+
 /*
 Game Screen:
   Background: Tiles 16x16

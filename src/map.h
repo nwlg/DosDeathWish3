@@ -13,6 +13,7 @@
 
 
 extern unsigned char *masterMap;
+extern unsigned char *mapItems;
 
 extern unsigned char *mapStreetLeftRightOpen;
 extern unsigned char *mapStreetLeftRightClosed;
