@@ -1,3 +1,3 @@
-# DosDeathWisht3
+# DosDeathWish3
 - [Design document](doc/DESIGN.md)
 TODO
