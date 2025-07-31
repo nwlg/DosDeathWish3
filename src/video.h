@@ -21,6 +21,7 @@
 extern unsigned char frameBufferOnRam[64000+(32*200+32*200)]; // (32*200+32*200) are extra side buffer
 extern unsigned char *backgroundMap;
 extern unsigned char *dashboard;
+extern unsigned char *bulletproofVest;
 extern unsigned char *weaponsOnDashboard;
 extern unsigned char *fullMiniMapBitmapOnRam;
 extern unsigned char *fullMiniMapBitmapOnRamMulticolor;
@@ -41,5 +42,9 @@ void blitSpriteOnBuffer(unsigned char *dst, const unsigned char *sprite, int x,
 void setRGB(unsigned char index, unsigned char r, unsigned char g,
             unsigned char b);
 int loadPaletteMCGA(const char *palettePath);
+
+void drawBulletImpact(void);
+
+#define getBulletproofVestOffset(x, y) (((y) << 5) + ((y) << 3) + (x)) // y*40 + x
 
 #endif
