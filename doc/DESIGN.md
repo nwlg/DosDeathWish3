@@ -4,10 +4,16 @@
   - [Foreword](#foreword)
   - [General description](#general-description)
   - [Map \& location explanation](#map--location-explanation)
+    - [MainMap \& Doors layers](#mainmap--doors-layers)
+      - [Street rendering](#street-rendering)
+      - [Doors](#doors)
+    - [ItemsAndBosses layer](#itemsandbosses-layer)
   - [Characters(Actors)](#charactersactors)
   - [Game objectives. Ways to finish.](#game-objectives-ways-to-finish)
   - [Action and collisions](#action-and-collisions)
   - [Street structure](#street-structure)
+    - [Outdoors](#outdoors)
+    - [Indoors](#indoors)
   - [Street pasive actors](#street-pasive-actors)
   - [Key concepts](#key-concepts)
   - [Actor statuses](#actor-statuses)
@@ -15,7 +21,7 @@
 
 
 ## Foreword
-This design document is about the MSDOS remake for the 1987  Gremling Graphics "Death Wish 3".
+This design document is about the MSDOS remake for the 1987's Gremling Graphics "Death Wish 3".
 The aim of the project is to gain some experience on developing on obsolete MSDOS operating system, writing code on C/ASM with Open Watcom V2.
 
 ![Deatch Wish 3](PICS/loadscr.png)
@@ -30,10 +36,53 @@ Windows. TBD
 Dashboard. TBD
 
 ## Map & location explanation
+Game map is created with [Tiled](https://www.mapeditor.org/) and should look like this
+
+![Map all layers](PICS/map_tiled_all_layers.png)
+
+Map is located at tools/mapeditor/map.tmx and it's made of 3 layers
+- MainMap
+- Doors
+- ItemsAndBosses
+
+### MainMap & Doors layers
+MainMap and Doors layers are combined to generate the output binary file src/bin/MAP/mmap.raw with tools/mapeditor/processMapCsvs.py script.
+MainMap has 16 tiles, color indicates if the area is street (outdoors) or 3 other indoors areas (red, green & blue). Each color has 4 tiles, so there are 4 different street portions for each street color.
+
+![Map mmap layer](PICS/map_tiled_mainmap_layer.png)
+
+Doors layer also contains 16 door connections, intended for connecting streets (indoors and oudoors) areas one another. 
+
+![Map doors layer](PICS/map_tiled_doors_layer.png)
+
+Since we've got two 4 bits numbers we combine them on a single byte. Most significative nibble contains the 4 upper bits for street portion color and number, lower nibble contains doors set N/E/S/W.
+
+![mmap byte explanation](PICS/mmap_explanation.png)
+
+#### Street rendering
+TODO: Explain this
+
+#### Doors
+TODO: Explain this
+
+### ItemsAndBosses layer
+Data generation for this layer is stored at src/bin/MAP/itemmap.raw . All these actors are persistent actors, so when they are not visible they are still taken into account by the game engine. Be aware their life cycle starts begins when a new street is generated (map.c getReadyStreet() function). 
+
+We've got 3 different types of persistent actors:
+- Collectable items. They dissapear from game once they are collected: 
+  - bazooka, gun, machinegun, shotgun: increases ammuniton
+  - aidkit: restores health
+  - purse: increases score
+  - bullet-proof vest: restores armor
+  - plunger: inmunity??? TODO
+- Furniture (chair, tv and table). They are breakable when prota shoots at them. They are keeping their status during all the game (if prota breaks them, they keep broken forever)
+- Semibosses: There are 5 and they keep their state. Once one of those is killed, a broken table will always come up instead of a semiboss. If all semibosses are killed, the final boss will be available on the map.
+
+![Map explanation](PICS/map_tiled_itemsandbosses_layer.png)
+
+
 
 ![Map explanation](PICS/mapexpl.jpg)
-
-
 
 ## Characters(Actors)
  There are several actor types:
@@ -52,7 +101,7 @@ Dashboard. TBD
 - Furniture. Table, TV, etc. can be shot.
 - Weapon or bullet proof vest. Item to be collected to increase Prota arsenal or protection.
   
-  ![All sprites](PICS/allspr.png)
+![All sprites](PICS/allspr.png)
 
 
 ## Game objectives. Ways to finish.
@@ -82,20 +131,28 @@ Each actor must have the index on this CurrentSortedActorLocationX where to find
     
 Collision per character will be simple to calculate just checking actors around itself whether it's short distance or long distance.
 
-We may use library quickshort code at << stdlib.h >>
+Engine uses quickshort library code at << stdlib.h >>
 
 
 ## Street structure
+### Outdoors
 Every street is max 320x9 wide, 128 height. Each 320x128 is a street section.
 Every street section is composed by 4 blocks (4 steet areas)
-Street areas:
+Street outdoors areas:
 - Left 96x128 , open or close
 - Center 104x128, open or close
 - Right 96x128 , open or close
 - Down  24x128 , open or close
   
-  This will be upgraded to contain different styles. TODO
+![Outdoors street sections](PICS/street_outdoors_sections.png)
+    
+### Indoors
+These areas are simplier and there are 3 styles (see map explanation). Each aread is build of 3 sections, left center and right.
+- Left
+- Center
+- Right
 
+This will be upgraded to contain different styles. TODO
 
 ## Street pasive actors
 There will be extra furniture, just decoration on streets such as fire hydrants, drunk people, garbage bins, etc . They may be animated.
