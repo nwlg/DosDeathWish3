@@ -25,7 +25,7 @@
 This design document outlines the MSDOS remake of the 1987 Gremlin Graphics game "Death Wish 3".
 The project aims to provide experience in developing for the obsolete MSDOS operating system, using C and Assembly (ASM) with Open Watcom V2.
 
-![Deatch Wish 3](PICS/loadscr.png)
+<img src="PICS/loadscr.png" alt="Death Wish 3" width="300">
 
 ## General description
 There is no need to follow every detail of the original game, but it's good to keep the original idea. A proper run-and-gun with great adult-oriented elements such as killing people, prostitution, exploding people and so on.
@@ -39,7 +39,7 @@ Dashboard. TBD
 ## Map & location explanation
 Game map is created with [Tiled](https://www.mapeditor.org/) and should look like this
 
-![Map all layers](PICS/map_tiled_all_layers.png)
+<img src="PICS/map_tiled_all_layers.png" alt="Map all layers" width="500">
 
 Map is located at tools/mapeditor/map.tmx and it's made of 3 layers
 - MainMap
@@ -50,15 +50,15 @@ Map is located at tools/mapeditor/map.tmx and it's made of 3 layers
 MainMap and Doors layers are combined to generate the output binary file src/bin/MAP/mmap.raw with tools/mapeditor/processMapCsvs.py script.
 MainMap has 16 tiles, color indicates if the area is street (outdoors) or 3 other indoors areas (red, green & blue). Each color has 4 tiles, so there are 4 different street portions for each street color.
 
-![Map mmap layer](PICS/map_tiled_mainmap_layer.png)
+<img src="PICS/map_tiled_mainmap_layer.png" alt="Map mmap layer" width="500">
 
 Doors layer also contains 16 door connections, intended for connecting streets (indoors and oudoors) areas one another. 
 
-![Map doors layer](PICS/map_tiled_doors_layer.png)
+<img src="PICS/map_tiled_doors_layer.png" alt="Map doors layer" width="500">
 
 Since we've got two 4 bits numbers we combine them on a single byte. Most significative nibble contains the 4 upper bits for street portion color and number, lower nibble contains doors set N/E/S/W.
 
-![mmap byte explanation](PICS/mmap_explanation.png)
+<img src="PICS/mmap_explanation.png" alt="mmap byte explanation" width="300">
 
 #### Street rendering
 Street rendering code is at map.c file. getReadyStreet() function must be called everytime engine needs to rebuild a street. Based on lookAtDirection value renders N,E,W or S, discovering how many street sections and rendering one by one, and drawing the right area for every single section. 
@@ -80,7 +80,7 @@ We've got 3 different types of persistent actors:
 - Furniture (chair, tv and table). They are breakable when prota shoots at them. They are keeping their status during all the game (if prota breaks them, they keep broken forever)
 - Semibosses: There are 5 and they keep their state. Once one of those is killed, a broken table will always come up instead of a semiboss. If all semibosses are killed, the final boss will be available on the map.
 
-![Map explanation](PICS/map_tiled_itemsandbosses_layer.png)
+<img src="PICS/map_tiled_itemsandbosses_layer.png" alt="Map explanation" width="500">
 
 
 Old map explanation
@@ -151,7 +151,8 @@ Street outdoors areas:
 - Right 96x128 , open or close
 - Down  24x128 , open or close
   
-![Outdoors street sections](PICS/street_outdoors_sections.png)
+
+<img src="PICS/street_outdoors_sections.png" alt="Outdoors street sections" width="500">
     
 ### Indoors
 These areas are simplier and there are 3 styles (see map explanation). Each area is built of 3 sections, left center and right. There is now Down section because it's always visually closed (but it could be open and accessible a indoors section below according the main map)
