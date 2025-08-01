@@ -9,6 +9,7 @@
       - [Doors](#doors)
     - [ItemsAndBosses layer](#itemsandbosses-layer)
   - [Characters(Actors)](#charactersactors)
+    - [Doctors pick up logic](#doctors-pick-up-logic)
   - [Game objectives. Ways to finish.](#game-objectives-ways-to-finish)
   - [Action and collisions](#action-and-collisions)
   - [Street structure](#street-structure)
@@ -21,13 +22,13 @@
 
 
 ## Foreword
-This design document is about the MSDOS remake for the 1987's Gremling Graphics "Death Wish 3".
-The aim of the project is to gain some experience on developing on obsolete MSDOS operating system, writing code on C/ASM with Open Watcom V2.
+This design document outlines the MSDOS remake of the 1987 Gremlin Graphics game "Death Wish 3".
+The project aims to provide experience in developing for the obsolete MSDOS operating system, using C and Assembly (ASM) with Open Watcom V2.
 
 ![Deatch Wish 3](PICS/loadscr.png)
 
 ## General description
-There is no need to follow every detail of the original game, but it's good to keep the original idea. A proper run-and-gun with great adult-oriented elements such as killing people, prostitution, exploding people and so.
+There is no need to follow every detail of the original game, but it's good to keep the original idea. A proper run-and-gun with great adult-oriented elements such as killing people, prostitution, exploding people and so on.
 The game follows the same pseudo 3d map effect, where the main character, the player, is facing N, W, S or E. So every single place on the map has 4 different views.
 There are doors to enter the buildings.
 Weapons & bosses are always inside buildings.
@@ -60,16 +61,17 @@ Since we've got two 4 bits numbers we combine them on a single byte. Most signif
 ![mmap byte explanation](PICS/mmap_explanation.png)
 
 #### Street rendering
-TODO: Explain this
+Street rendering code is at map.c file. getReadyStreet() function must be called everytime engine needs to rebuild a street. Based on lookAtDirection value renders N,E,W or S, discovering how many street sections and rendering one by one, and drawing the right area for every single section. 
+Doors and spawing permanent actors are taken into account.
 
 #### Doors
-TODO: Explain this
+Doors are taken from the map dependending on the LookingAt prota status (N/E/S/W). Are always painted on the center of the street section (indoors/outdoors). When Prota goes thru a door, it advances 320 pixels R, L, U or D depending on the point of view and turns 180 degrees its LookingAt value.
 
 ### ItemsAndBosses layer
 Data generation for this layer is stored at src/bin/MAP/itemmap.raw . All these actors are persistent actors, so when they are not visible they are still taken into account by the game engine. Be aware their life cycle starts begins when a new street is generated (map.c getReadyStreet() function). 
 
 We've got 3 different types of persistent actors:
-- Collectable items. They dissapear from game once they are collected: 
+- Collectable items. They disappear from game once they are collected: 
   - bazooka, gun, machinegun, shotgun: increases ammuniton
   - aidkit: restores health
   - purse: increases score
@@ -81,6 +83,7 @@ We've got 3 different types of persistent actors:
 ![Map explanation](PICS/map_tiled_itemsandbosses_layer.png)
 
 
+Old map explanation
 
 ![Map explanation](PICS/mapexpl.jpg)
 
@@ -102,6 +105,10 @@ We've got 3 different types of persistent actors:
 - Weapon or bullet proof vest. Item to be collected to increase Prota arsenal or protection.
   
 ![All sprites](PICS/allspr.png)
+
+### Doctors pick up logic
+Every engine loop randomly calculates which of the current dead bodies could be taken for a potential doctor to be picked up (potentiallyCatchable). If this variable is 255 means no actor was selected yet. Pickup logic is at potentiallyCatchableActorLogic() function.
+Be aware every actor has a CaughtByDoctor field which indicates if it's selected or taken by a doctor, so it cannot be taken again.
 
 
 ## Game objectives. Ways to finish.
@@ -137,7 +144,7 @@ Engine uses quickshort library code at << stdlib.h >>
 ## Street structure
 ### Outdoors
 Every street is max 320x9 wide, 128 height. Each 320x128 is a street section.
-Every street section is composed by 4 blocks (4 steet areas)
+Every street section is composed by 4 blocks (4 street areas)
 Street outdoors areas:
 - Left 96x128 , open or close
 - Center 104x128, open or close
@@ -147,23 +154,23 @@ Street outdoors areas:
 ![Outdoors street sections](PICS/street_outdoors_sections.png)
     
 ### Indoors
-These areas are simplier and there are 3 styles (see map explanation). Each aread is build of 3 sections, left center and right.
+These areas are simplier and there are 3 styles (see map explanation). Each area is built of 3 sections, left center and right. There is now Down section because it's always visually closed (but it could be open and accessible a indoors section below according the main map)
 - Left
-- Center
+- Center. It's always visually closed, even if an above area is accessible according main map.
 - Right
 
-This will be upgraded to contain different styles. TODO
+
 
 ## Street pasive actors
-There will be extra furniture, just decoration on streets such as fire hydrants, drunk people, garbage bins, etc . They may be animated.
+There are extra furniture, just decoration on streets such as fire hydrants, drunk people, garbage bins, etc . They may be animated.
 Locations could be included on a list and rendered when a whole street is rendered.
-
+We've got at the moment chairs, desks and TVs.
 
 ## Key concepts
 - World: The map, viewed from above, stored as a 2D array of bytes.
 - Street: Contains several **street sections** .Max street size is 9 street sections.
 - Street section: It's a screen area: 320x128. Every section it's a World byte.
-- Street area: Every single street sections contains 4 areas L, R, C & D. TBE
+- Street area: Every single street sections contains 4 areas L, R, C & D oudoors and L, R, C indoor.
 
 
 ## Actor statuses
