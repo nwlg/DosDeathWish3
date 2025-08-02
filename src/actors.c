@@ -28,7 +28,7 @@ unsigned char Prota_Running_Shooting_Gun_Bazooka_Scenes[30 * 1040];
 unsigned char Enemy0_Dying_Scenes[40 * 240];
 unsigned char Enemy0_Running_Shooting_Scenes[31 * 400];
 
-unsigned char Enemy1_Dying_Scenes[40 * 240];
+unsigned char Enemy1_Dying_Scenes[40 * 400];
 unsigned char Enemy1_Walking_Hitting_Scenes[31 * 640];
 
 unsigned char Milady_Walking_RaisingSkirt_Scenes[20 * 456];
@@ -185,6 +185,10 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
+    {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 6), -20, -20, &commonShape},
+    {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 7), -20, -20, &commonShape},
+    {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 8), -20, -20, &commonShape},
+    {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 9), -20, -20, &commonShape},
 
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 0), -20, -20, &commonShape},
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 1), -20, -20, &commonShape},
