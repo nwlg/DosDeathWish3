@@ -1,5 +1,5 @@
 # Makefile para Open Watcom
-OBJ=obj/main.o obj/video.o obj/actors.o obj/glmain.o obj/gslgame.o obj/logic/protal.o obj/logic/ene0l.o obj/logic/ene1l.o obj/logic/ene2l.o obj/logic/miladyl.o obj/logic/exploding.o obj/logic/oldladyl.o obj/logic/doctorl.o obj/logic/polil.o obj/logic/telel.o obj/logic/chairl.o obj/logic/tablel.o obj/logic/boss0l.o obj/logic/iteml.o obj/map.o obj/sound.o obj/collision.o
+OBJ=obj/main.o obj/video.o obj/actors.o obj/glmain.o obj/gslgame.o obj/logic/protal.o obj/logic/ene0l.o obj/logic/ene1l.o obj/logic/ene2l.o obj/logic/miladyl.o obj/logic/exploding.o obj/logic/oldladyl.o obj/logic/doctorl.o obj/logic/polil.o obj/logic/telel.o obj/logic/chairl.o obj/logic/tablel.o obj/logic/boss0l.o obj/logic/iteml.o obj/map.o obj/sound.o obj/text.o obj/collision.o
 CC=wcc386
 CFLAGS=-od 
 LINK=wcl386
@@ -76,6 +76,9 @@ obj/sound.o: sound.c
     $(CC) $(CFLAGS) $< -fo=$@
 
 obj/collision.o: collision.c
+    $(CC) $(CFLAGS) $< -fo=$@
+
+obj/text.o: text.c
     $(CC) $(CFLAGS) $< -fo=$@
 
 clean: .SYMBOLIC

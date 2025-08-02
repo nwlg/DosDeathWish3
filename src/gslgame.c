@@ -5,6 +5,7 @@
 #include "main.h"
 #include "map.h"
 #include "video.h"
+#include "text.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <time.h>
@@ -36,6 +37,10 @@ void gameSubstatus_Game_Init() {
   currentSelectedWeapon = WEAPON_BAZOOKA;
   // Add prota
   protaActorIndex = addActor(ACTOR_PROTA_ID, 160, ACTOR_Y, ACTOR_RIGHT);
+  // paintCharacter6x6AtAddrTransparent(
+  //     frameBufferOnRam + (384 * 160) + 64, 'P', GAME_SCREEN_WIDTH + 64);
+
+  printString6x6(frameBufferOnRam + (384 * 160) + 44, "PAPA CRISTOBAL");
 
   nextSubStatus();
 }

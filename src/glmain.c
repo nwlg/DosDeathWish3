@@ -7,6 +7,7 @@
 #include "actors.h"
 #include "map.h"
 #include "sound.h"
+#include "text.h"
 
 unsigned char gameStatus;
 unsigned char gameSubStatus;
@@ -89,6 +90,7 @@ void gameLogicIntro() {
   }
   
   loadSprites();
+  loadFont();
   //load mastermap
   masterMap = loadBinaryFile("bin\\map\\mmap.raw",MASTER_MAP_WIDTH*MASTER_MAP_HEIGHT);
   //load mapresources
