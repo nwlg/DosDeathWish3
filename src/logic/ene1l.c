@@ -8,12 +8,14 @@
 #include "../collision.h"
 #include "../glmain.h"
 #include "../sound.h"
+#include <stdio.h>
+
 
 void enemy1LogicInit(int i)
 {
   actorList[i].Moving = 1;
   actorList[i].Direction = actorList[i].Parameter0;
-  // actorList[i].Counter0 = ENE1_MAX_STEPS;
+  actorList[i].Counter2 = COUNTER_DESINTEGRATION_BODY;
   actorList[i].Status = STATUS_ENE1_WALKING;
   if (actorList[i].Direction == ACTOR_RIGHT)
   {
@@ -135,9 +137,32 @@ void enemy1LogicUpdate(int i)
     }
     break;
 
+  case STATUS_ENE1_DESINTEGRATION_BODY_1:
+    actorList[i].Counter2 --;
+    if(actorList[i].Counter2 == 0){
+       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY1_DYING_RIGHT_4 : ENEMY1_DYING_LEFT_4;
+       actorList[i].Status = STSTUS_ENE1_DESINTEGRATION_BODY_2;
+       actorList[i].Counter2 = 50;
+      }
+    break;
+
+    case STSTUS_ENE1_DESINTEGRATION_BODY_2:
+    actorList[i].Counter2 --;
+    if(actorList[i].Counter2 == 0){
+        actorList[i].Id = 0;
+    }
+    break;
+    
   case STATUS_ENE1_DEAD:
     actorList[i].Life = 0;
     actorList[i].Moving = 0; // stop moving because of machine gun
+    actorList[i].Counter2 --;
+    if(actorList[i].Counter2 == 0){
+      actorList[i].Status = STATUS_ENE1_DESINTEGRATION_BODY_1;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY1_DYING_RIGHT_3 : ENEMY1_DYING_LEFT_3;
+      actorList[i].CaughtByDoctor = 1;
+      actorList[i].Counter2 = 50;
+    }
     break;
 
   case STATUS_ENE1_ATTENDING:

@@ -56,6 +56,8 @@ unsigned char Boss_Sitting_Dying_Scenes[38 * 80];
 
 unsigned char CollectableItems[32 * 128];
 
+const unsigned char COUNTER_DESINTEGRATION_BODY = 180;
+
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 

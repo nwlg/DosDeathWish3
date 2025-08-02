@@ -34,6 +34,10 @@ unsigned char checkHittableActorsAtActorsSortByStreetX(int indexAtActorsSortBySt
 
 #define MAX_NUMBER_ACTORS 20
 
+extern const unsigned char COUNTER_DESINTEGRATION_BODY;
+
+
+
 typedef struct {
   signed char centerOffsetX;  // offset from actorCenter
   signed char centerOffsetY;  // offset from actorCenter
