@@ -17,6 +17,11 @@ unsigned char *fullMiniMapBitmapOnRamMulticolor;
 unsigned short currentMapPivot;
 unsigned char scrollDirection;
 
+unsigned char *printerAreaBuffer; //114x38
+unsigned char currentPrinterAreaYStep;
+unsigned char messageToPrintOutOnPrinter[255];
+unsigned char currentPrinterCharacterX;
+unsigned char *currentPrinterTextCharacterToPrintPtr;
 
 void set_video_mode(short mode) {
   _asm {

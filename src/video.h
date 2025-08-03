@@ -18,6 +18,9 @@
 #define GREEN_COLOUR    4
 #define BLUE_COLOUR     5
 
+#define PRINTER_PAPER_COLOR 11
+
+
 extern unsigned char frameBufferOnRam[64000+(32*200+32*200)]; // (32*200+32*200) are extra side buffer
 extern unsigned char *backgroundMap;
 extern unsigned char *dashboard;
@@ -28,6 +31,12 @@ extern unsigned char *fullMiniMapBitmapOnRamMulticolor;
 
 extern unsigned short currentMapPivot;
 extern unsigned char scrollDirection;       // 0 right , 1 left
+
+extern unsigned char *printerAreaBuffer; //114x38
+extern unsigned char currentPrinterAreaYStep;
+extern unsigned char messageToPrintOutOnPrinter[255];
+extern unsigned char currentPrinterCharacterX;
+extern unsigned char *currentPrinterTextCharacterToPrintPtr;
 
 void set_video_mode(short mode);
 void waitVBlank();
