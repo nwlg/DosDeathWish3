@@ -16,11 +16,12 @@
 #define STATUS_OLDLADY_FAITH_3                   11
 #define STATUS_OLDLADY_FAITH_4                   12
 #define STATUS_OLDLADY_ATTACKED                  13
-#define STATUS_OLDLADY_DEATH                     14
-#define STATUS_OLDLADY_ATTENDING                 15
-#define STATUS_OLDLADY_SWINGING_LOOP_0           16
-#define STATUS_OLDLADY_SWINGING_LOOP_1           17
-
+#define STATUS_OLDLADY_DESINTEGRATION_BODY_1     14
+#define STATUS_OLDLADY_DESINTEGRATION_BODY_2     15
+#define STATUS_OLDLADY_DEATH                     16
+#define STATUS_OLDLADY_ATTENDING                 17
+#define STATUS_OLDLADY_SWINGING_LOOP_0           18
+#define STATUS_OLDLADY_SWINGING_LOOP_1           19
 
 #define OLDLADY_SPEED 0x0070
 

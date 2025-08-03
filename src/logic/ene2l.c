@@ -12,6 +12,7 @@
 void enemy2LogicInit(int i) {
   actorList[i].Moving = 1;
   actorList[i].Direction = actorList[i].Parameter0;
+  actorList[i].Counter2 = COUNTER_DESINTEGRATION_BODY;
   actorList[i].Status = STATUS_ENE2_WALKING;
   if (actorList[i].Direction == ACTOR_RIGHT) {
     actorList[i].SpriteId = ENEMY2_RUN_RIGHT_0;
@@ -138,9 +139,33 @@ void enemy2LogicUpdate(int i) {
     }
     break;
 
+
+  case STATUS_ENE2_DESINTEGRATION_BODY_1:
+    actorList[i].Counter2 --;
+    if(actorList[i].Counter2 == 0){
+       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY2_DYING_RIGHT_4 : ENEMY2_DYING_LEFT_4;
+       actorList[i].Status = STATUS_ENE2_DESINTEGRATION_BODY_2;
+       actorList[i].Counter2 = COUNTER_INIT_DESINTEGRATION_BODY;
+      }
+    break;
+
+    case STATUS_ENE2_DESINTEGRATION_BODY_2:
+    actorList[i].Counter2 --;
+    if(actorList[i].Counter2 == 0){
+        actorList[i].Id = 0;
+    }
+    break;
+
   case STATUS_ENE2_DEAD:
     actorList[i].Life = 0;
     actorList[i].Moving = 0; // stop moving because of machine gun
+    actorList[i].Counter2 --;
+    if(actorList[i].Counter2 == 0){
+      actorList[i].Status = STATUS_ENE2_DESINTEGRATION_BODY_1;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY2_DYING_RIGHT_3 : ENEMY2_DYING_LEFT_3;
+      actorList[i].CaughtByDoctor = 1;
+      actorList[i].Counter2 = COUNTER_INIT_DESINTEGRATION_BODY;
+    }
     break;
   case STATUS_ENE2_ATTENDING:
     break;

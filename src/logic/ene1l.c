@@ -141,12 +141,12 @@ void enemy1LogicUpdate(int i)
     actorList[i].Counter2 --;
     if(actorList[i].Counter2 == 0){
        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY1_DYING_RIGHT_4 : ENEMY1_DYING_LEFT_4;
-       actorList[i].Status = STSTUS_ENE1_DESINTEGRATION_BODY_2;
-       actorList[i].Counter2 = 50;
+       actorList[i].Status = STATUS_ENE1_DESINTEGRATION_BODY_2;
+       actorList[i].Counter2 = COUNTER_INIT_DESINTEGRATION_BODY;
       }
     break;
 
-    case STSTUS_ENE1_DESINTEGRATION_BODY_2:
+    case STATUS_ENE1_DESINTEGRATION_BODY_2:
     actorList[i].Counter2 --;
     if(actorList[i].Counter2 == 0){
         actorList[i].Id = 0;
@@ -161,7 +161,7 @@ void enemy1LogicUpdate(int i)
       actorList[i].Status = STATUS_ENE1_DESINTEGRATION_BODY_1;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY1_DYING_RIGHT_3 : ENEMY1_DYING_LEFT_3;
       actorList[i].CaughtByDoctor = 1;
-      actorList[i].Counter2 = 50;
+      actorList[i].Counter2 = COUNTER_INIT_DESINTEGRATION_BODY;
     }
     break;
 

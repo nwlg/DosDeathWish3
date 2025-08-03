@@ -10,7 +10,7 @@
 #define STATUS_ENE1_HURT_0                   6
 #define STATUS_ENE1_HURT_1                   7
 #define STATUS_ENE1_DESINTEGRATION_BODY_1    8
-#define STSTUS_ENE1_DESINTEGRATION_BODY_2    9
+#define STATUS_ENE1_DESINTEGRATION_BODY_2    9
 #define STATUS_ENE1_DEAD                     10
 #define STATUS_ENE1_ATTENDING                11
 
