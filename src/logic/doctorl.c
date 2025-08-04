@@ -38,6 +38,7 @@ void doctorLogicUpdate(int i) {
     // First keep checking if actor to be rescued is still active!!
     if (actorList[actorList[i].Counter1].Id != 0) // what happens if the actor to be rescued is still available?
     {
+      actorList[actorList[i].Counter1].Counter2 = COUNTER_DESINTEGRATION_BODY; //Extra time so that the body doesn't disintigrate during the course of piking it up
       // let's check if the actor to be rescued is close enough to be rescued
       if (getActorsDistanceAbs(i, actorList[i].Counter1) <
           DOCTOR_CATCHING_DISTANCE) {

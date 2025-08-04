@@ -11,6 +11,7 @@ void poliLogicInit(int i)
 {
   actorList[i].Moving = 1;
   actorList[i].Direction = actorList[i].Parameter0;
+  actorList[i].Counter2 = COUNTER_DESINTEGRATION_BODY;
   actorList[i].Status = STATUS_POLI_RUNNING;
   actorList[i].Counter0 = 2;
 
@@ -140,9 +141,34 @@ void poliLogicUpdate(int i)
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? POLI_DYING_RIGHT_2 : POLI_DYING_LEFT_2;
     }
     break;
+
+
+  case STATUS_POLI_DESINTEGRATION_BODY_1:
+    actorList[i].Counter2 --;
+    if(actorList[i].Counter2 == 0){
+       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? POLI_DYING_RIGHT_4 : POLI_DYING_LEFT_4;
+       actorList[i].Status = STATUS_POLI_DESINTEGRATION_BODY_2;
+       actorList[i].Counter2 = COUNTER_INIT_DESINTEGRATION_BODY;
+      }
+    break;
+
+    case STATUS_POLI_DESINTEGRATION_BODY_2:
+    actorList[i].Counter2 --;
+    if(actorList[i].Counter2 == 0){
+        actorList[i].Id = 0;
+    }
+    break;
+  
   case STATUS_POLI_DEAD:
     actorList[i].Life = 0;
     actorList[i].Moving = 0; 
+    actorList[i].Counter2 --;
+    if(actorList[i].Counter2 == 0){
+      actorList[i].Status = STATUS_POLI_DESINTEGRATION_BODY_1;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? POLI_DYING_RIGHT_3 : POLI_DYING_LEFT_3;
+      actorList[i].CaughtByDoctor = 1;
+      actorList[i].Counter2 = COUNTER_INIT_DESINTEGRATION_BODY;
+    }
     break;
 
   case STATUS_POLI_ATTENDING:
