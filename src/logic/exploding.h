@@ -2,13 +2,17 @@
 #define EXPLODING_H
 
 
-#define STATUS_EXPLODING_0         0
-#define STATUS_EXPLODING_1         1
-#define STATUS_EXPLODING_2         2
-#define STATUS_EXPLODING_3         3
-#define STATUS_EXPLODING_4         4
+#define STATUS_EXPLODING_0              0
+#define STATUS_EXPLODING_1              1
+#define STATUS_EXPLODING_2              2
+#define STATUS_EXPLODING_3              3
+#define STATUS_EXPLODING_4              4
+#define STATUS_ASHES_EXPLOSION_0        5
+#define STATUS_ASHES_EXPLOSION_1        6
+#define STATUS_ASHES_EXPLOSION_2        7
 
-#define EXPLODING_FRAMES 5
+#define EXPLODING_FRAMES       5
+#define EXPLODING_FRAMES_ASHES 3
 
 
 void explodingLogicInit(int i);
