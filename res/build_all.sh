@@ -28,7 +28,7 @@ python3 ../tools/getBitmap.py table_new_broken.bmp
 python3 ../tools/getBitmap.py boss_sitting_dying.bmp
 python3 ../tools/getBitmap.py collectable_items.bmp
 python3 ../tools/getBitmap.py bulletproofVest.bmp
-
+python3 ../tools/getBitmap.py font.bmp
 
 
 

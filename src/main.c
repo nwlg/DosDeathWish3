@@ -33,21 +33,21 @@ void waitNFrames(int frames) {
   }
 }
 
-void printSortedActors() {
-  int i;
-  printf("Actores ordenados por posición X:\n");
-  for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
-      unsigned char idx = actorsSortByStreetX[i];
-      printf("Índice: %d, Id: %d, X: %d Location: %d\n", idx, actorList[idx].Id, actorList[idx].X.Xbytes.X, actorList[idx].IndexAtActorsSortByStreetX);
-  }
-}
+// void printSortedActors() {
+//   int i;
+//   printf("Actores ordenados por posición X:\n");
+//   for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
+//       unsigned char idx = actorsSortByStreetX[i];
+//       printf("Índice: %d, Id: %d, X: %d Location: %d\n", idx, actorList[idx].Id, actorList[idx].X.Xbytes.X, actorList[idx].IndexAtActorsSortByStreetX);
+//   }
+// }
 
-unsigned long get_bios_ticks() {
-  union REGS regs;
-  regs.w.ax = 0x0000; // Función 0x00 de int 0x1A: obtener ticks
-  int386(0x1A, &regs, &regs);
-  return ((unsigned long)regs.w.cx << 16) | regs.w.dx;
-}
+// unsigned long get_bios_ticks() {
+//   union REGS regs;
+//   regs.w.ax = 0x0000; // Función 0x00 de int 0x1A: obtener ticks
+//   int386(0x1A, &regs, &regs);
+//   return ((unsigned long)regs.w.cx << 16) | regs.w.dx;
+// }
 
 
 void __interrupt __far my_keyboard_handler(void) {  
@@ -175,4 +175,16 @@ unsigned char *loadBinaryFile(const char *binaryFilePath, int size) {
 
   fclose(file);
   return tmpbuffer;
+}
+
+void waitForKeyPress(){
+    debugKeyPressed = getControllerStatus();
+  while (debugKeyPressed==getControllerStatus()){
+  }
+}
+
+void delayALot(){
+  int i;
+  for (i=0;i<10000000;i++){}
+  for (i=0;i<10000000;i++){}
 }

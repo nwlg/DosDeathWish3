@@ -31,4 +31,10 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll();
 
 void spawnActors();
 
+
+void getReadyPrinterForNextOutput();
+void initPrinterArea();
+void writeOnPrinterArea(unsigned char *str);
+void updatePrinterAreaIfStillWritting();
+
 #endif
