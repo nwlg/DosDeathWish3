@@ -17,6 +17,7 @@ void oldladyLogicInit(int i)
   actorList[i].Status = STATUS_OLDLADY_WALKING;
   actorList[i].Counter0 = OLDLADY_HURT_FRAMES;
   actorList[i].Counter2 = rand() % 5;
+  actorList[i].Counter3 = COUNTER_DESINTEGRATION_BODY;
 
   if (actorList[i].Direction == ACTOR_RIGHT)
   {
@@ -228,7 +229,7 @@ void oldladyLogicUpdate(int i)
 
   case STATUS_OLDLADY_FAITH_4:
     actorList[i].Counter0--;
-    if (actorList[i].Counter0 == 0)
+    if (actorList[i].Counter0 == 0)                  
     {
       actorIndex = actorList[i].Parameter0; // this is the actual agressor index at actorList
       if (actorList[actorIndex].Id == ACTOR_ENEMY2_ID && (rand() % 2) == 0)
@@ -252,9 +253,33 @@ void oldladyLogicUpdate(int i)
       }
     }
     break;
+
+  case STATUS_OLDLADY_DESINTEGRATION_BODY_1:
+    actorList[i].Counter3 --;
+    if(actorList[i].Counter3 == 0){
+       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? OLDLADY_DYING_RIGHT_3 : OLDLADY_DYING_LEFT_3;
+       actorList[i].Status = STATUS_OLDLADY_DESINTEGRATION_BODY_2;
+       actorList[i].Counter3 = COUNTER_INIT_DESINTEGRATION_BODY;
+      }
+    break;
+
+    case STATUS_OLDLADY_DESINTEGRATION_BODY_2:
+    actorList[i].Counter3 --;
+    if(actorList[i].Counter3 == 0){
+        actorList[i].Id = 0;
+    }       
+    break;
+
   case STATUS_OLDLADY_DEATH:
     actorList[i].Moving = 0;
     actorList[i].Life = 0;
+    actorList[i].Counter3 --;
+    if(actorList[i].Counter3 == 0){
+      actorList[i].Status = STATUS_OLDLADY_DESINTEGRATION_BODY_1;
+      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? OLDLADY_DYING_RIGHT_2 : OLDLADY_DYING_LEFT_2;
+      actorList[i].CaughtByDoctor = 1;
+      actorList[i].Counter3 = COUNTER_INIT_DESINTEGRATION_BODY;
+    }
     break;
 
   case STATUS_OLDLADY_ATTENDING:

@@ -6,6 +6,7 @@
 #include "../map.h"
 #include "../sound.h"
 #include "../video.h"
+#include "../gslgame.h"
 #include <stdlib.h>
 #include <time.h>
 
@@ -302,6 +303,9 @@ void protaPlayerControl(int i) {
     // first we need to check if there is still ammunition
     // if so, let's shoot
     actorList[i].Status = STATUS_PROTA_SHOOTING_0;
+
+    writeOnPrinterArea("MULILINE DEMO   WHERE PAUL KERSEY WRITES STUFF 0123456789");
+
   } else if (controllerStatus == SCAN_M && previousControllerStatus != SCAN_M) {
     currentSelectedWeapon = (currentSelectedWeapon + 1) & 0x03; // between 0-3
     // repaint weapon (TODO: and remaining bullets for this weapon)

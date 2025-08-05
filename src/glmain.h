@@ -26,6 +26,8 @@ extern unsigned char protaActorIndex;
 extern unsigned char currentSelectedWeapon;
 extern unsigned char potentiallyCatchable;
 
+extern unsigned char debugKeyPressed;//TODO: remove
+
 #define ACTOR_Y     57
 
 #define LOOKAT_NORTH    0

@@ -7,6 +7,7 @@
 #include "actors.h"
 #include "map.h"
 #include "sound.h"
+#include "text.h"
 
 unsigned char gameStatus;
 unsigned char gameSubStatus;
@@ -23,8 +24,12 @@ unsigned short streetEndPixels;
 
 unsigned char minimapLayersStatus;  //bit 0->prota
 
-unsigned char updateRequests;   // bit0->1 request update minimap, bit1->1 update prota minimapLayerStatus
-                                // bit2->1 turn +90, bit3->1 turn -90 bit4->1 enter door
+unsigned char updateRequests;   // bit0->1 request update minimap
+                                // bit1->1 update prota minimapLayerStatus
+                                // bit2->1 turn +90 
+                                // bit3->1 turn -90 
+                                // bit4->1 enter door
+                                // bit5->1 printer busy writting something out
 
 unsigned char controllerStatus;
 unsigned char previousControllerStatus;
@@ -35,6 +40,7 @@ unsigned char currentSelectedWeapon;  // 0-bazooka, 1-gun, 2-machinegun, 3-shotg
 unsigned char *openingScreen;
 
 unsigned char potentiallyCatchable;
+unsigned char debugKeyPressed;//TODO: remove
 
 void initStatusAndSubStatus() {
   gameStatus = 0;
@@ -89,6 +95,7 @@ void gameLogicIntro() {
   }
   
   loadSprites();
+  loadFont();
   //load mastermap
   masterMap = loadBinaryFile("bin\\map\\mmap.raw",MASTER_MAP_WIDTH*MASTER_MAP_HEIGHT);
   //load mapresources

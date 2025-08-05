@@ -25,25 +25,25 @@ unsigned char Prota_Dying_Scenes[40 * 320];
 unsigned char Prota_Running_Shooting_Scenes[31 * 800];
 unsigned char Prota_Running_Shooting_Gun_Bazooka_Scenes[30 * 1040];
 
-unsigned char Enemy0_Dying_Scenes[40 * 240];
+unsigned char Enemy0_Dying_Scenes[40 * 400];
 unsigned char Enemy0_Running_Shooting_Scenes[31 * 400];
 
-unsigned char Enemy1_Dying_Scenes[40 * 240];
+unsigned char Enemy1_Dying_Scenes[40 * 400];
 unsigned char Enemy1_Walking_Hitting_Scenes[31 * 640];
 
 unsigned char Milady_Walking_RaisingSkirt_Scenes[20 * 456];
 
 unsigned char Actor_Explosion_Dying_Scenes[40 * 560];
 
-unsigned char OldLady_Dying_Scenes[39 * 96];
+unsigned char OldLady_Dying_Scenes[39 * 192];
 unsigned char OldLady_Walking_Hitting_Scenes[28 * 630];
 
-unsigned char Enemy2_Dying_Scenes[40 * 240];
+unsigned char Enemy2_Dying_Scenes[40 * 400];
 unsigned char Enemy2_Running_Attacking_Scenes[28 * 640];
 
 unsigned char Doctor_Running_Catching_Scenes[29 * 960];
 
-unsigned char Poli_Dying_Scenes[40 * 240];
+unsigned char Poli_Dying_Scenes[40 * 400];
 unsigned char Poli_Running_Shooting_Scenes[28 * 666];
 
 unsigned char Tele_New_Broken_Scenes[27 * 62];
@@ -55,6 +55,10 @@ unsigned char Table_New_Broken_Scenes[38 * 66];
 unsigned char Boss_Sitting_Dying_Scenes[38 * 80];
 
 unsigned char CollectableItems[32 * 128];
+
+const unsigned char COUNTER_DESINTEGRATION_BODY = 180;
+const unsigned char COUNTER_INIT_DESINTEGRATION_BODY = 20;
+
 
 
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
@@ -160,6 +164,10 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Enemy0_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
     {40, 40, Enemy0_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
     {40, 40, Enemy0_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
+    {40, 40, Enemy0_Dying_Scenes + (40 * 40 * 6), -20, -20, &commonShape},
+    {40, 40, Enemy0_Dying_Scenes + (40 * 40 * 7), -20, -20, &commonShape},
+    {40, 40, Enemy0_Dying_Scenes + (40 * 40 * 8), -20, -20, &commonShape},
+    {40, 40, Enemy0_Dying_Scenes + (40 * 40 * 9), -20, -20, &commonShape},
 
     {31, 40, Enemy1_Walking_Hitting_Scenes + (31 * 40 * 0), -15, -20, &commonShape},
     {31, 40, Enemy1_Walking_Hitting_Scenes + (31 * 40 * 1), -15, -20, &commonShape},
@@ -185,6 +193,10 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
     {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
+    {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 6), -20, -20, &commonShape},
+    {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 7), -20, -20, &commonShape},
+    {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 8), -20, -20, &commonShape},
+    {40, 40, Enemy1_Dying_Scenes + (40 * 40 * 9), -20, -20, &commonShape},
 
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 0), -20, -20, &commonShape},
     {20, 38, Milady_Walking_RaisingSkirt_Scenes + (20 * 38 * 1), -20, -20, &commonShape},
@@ -265,10 +277,15 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 15), -5, -15, &commonShape},
     {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 16), -5, -15, &commonShape},
     {28, 35, OldLady_Walking_Hitting_Scenes + (28 * 35 * 17), -5, -15, &commonShape},
+
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 0), -15, -5, &commonShape},
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 1), -15, -5, &commonShape},
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 2), -15, -5, &commonShape},
     {39, 24, OldLady_Dying_Scenes + (39 * 24 * 3), -15, -5, &commonShape},
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 4), -15, -5, &commonShape},
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 5), -15, -5, &commonShape},
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 6), -15, -5, &commonShape},
+    {39, 24, OldLady_Dying_Scenes + (39 * 24 * 7), -15, -5, &commonShape},
 
     {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 0), -15, -20, &commonShape},
     {28, 40, Enemy2_Running_Attacking_Scenes + (28 * 40 * 1), -15, -20, &commonShape},
@@ -294,6 +311,10 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
     {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
     {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
+    {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 6), -20, -20, &commonShape},
+    {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 7), -20, -20, &commonShape},
+    {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 8), -20, -20, &commonShape},
+    {40, 40, Enemy2_Dying_Scenes + (40 * 40 * 9), -20, -20, &commonShape},
     
     {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 0), -15, -20, &commonShape},
     {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 1), -15, -20, &commonShape},
@@ -347,6 +368,11 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Poli_Dying_Scenes + (40 * 40 * 3), -20, -20, &commonShape},
     {40, 40, Poli_Dying_Scenes + (40 * 40 * 4), -20, -20, &commonShape},
     {40, 40, Poli_Dying_Scenes + (40 * 40 * 5), -20, -20, &commonShape},
+    {40, 40, Poli_Dying_Scenes + (40 * 40 * 6), -20, -20, &commonShape},
+    {40, 40, Poli_Dying_Scenes + (40 * 40 * 7), -20, -20, &commonShape},
+    {40, 40, Poli_Dying_Scenes + (40 * 40 * 8), -20, -20, &commonShape},
+    {40, 40, Poli_Dying_Scenes + (40 * 40 * 9), -20, -20, &commonShape},
+
 
     {27, 31, Tele_New_Broken_Scenes + (27 * 31 * 0), -20, -5, &commonShape},
     {27, 31, Tele_New_Broken_Scenes + (27 * 31 * 1), -20, -5, &commonShape},

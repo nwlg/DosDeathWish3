@@ -627,7 +627,8 @@ void getReadyStreet() {
   unsigned char *destStart;
   unsigned char streetRoomLimiter;
 
-  memset(backgroundMap, 2, 9 * 320 * 200);
+  memset(backgroundMap, 2, 320 * 9 * 128); //pedazo de error por aqui!
+  //memset(backgroundMap, 2, 9 * 320 * 200); // ERROR HORROR!!
 
   streetRoomLimiter =
       masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] &

@@ -4,9 +4,11 @@
 #include "glmain.h"
 #include "main.h"
 #include "map.h"
+#include "text.h"
 #include "video.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <time.h>
 
 void gameSubstatus_Game_Init() {
@@ -23,12 +25,13 @@ void gameSubstatus_Game_Init() {
   backgroundMap = (unsigned char *)malloc(320 * 9 * 128); // 9 screens max
   loadPaletteMCGA("bin\\palette.bin");
   dashboard = loadBinaryFile("bin\\dboard.raw", 320 * 65);
-  bulletproofVest = loadBinaryFile("bin\\bulletPV.raw", 40*40);
+  bulletproofVest = loadBinaryFile("bin\\bulletPV.raw", 40 * 40);
 
   overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 135) + 32,
                                       dashboard, 320, 65, 384);
 
-  //overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 149) + 32 + 269,bulletproofVest, 40, 40, GAME_SCREEN_WIDTH + 64);
+  // overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 149) + 32 +
+  // 269,bulletproofVest, 40, 40, GAME_SCREEN_WIDTH + 64);
 
   weaponsOnDashboard = loadBinaryFile("bin\\weapons.raw", 32 * 64);
 
@@ -36,6 +39,13 @@ void gameSubstatus_Game_Init() {
   currentSelectedWeapon = WEAPON_BAZOOKA;
   // Add prota
   protaActorIndex = addActor(ACTOR_PROTA_ID, 160, ACTOR_Y, ACTOR_RIGHT);
+  // paintCharacter6x6AtAddrTransparent(
+  //     frameBufferOnRam + (384 * 160) + 64, 'P', GAME_SCREEN_WIDTH + 64);
+
+  // printString6x6(frameBufferOnRam + (384 * 160) + 44, "PAPA CRISTOBAL");
+  // printString6x6(frameBufferOnRam + (384 * (160 + 7)) + 44, "Y PAUL KERSEY");
+  // printString6x6(frameBufferOnRam + (384 * (160 + 14)) + 44, "0123456789");
+  initPrinterArea();
 
   nextSubStatus();
 }
@@ -43,10 +53,17 @@ void gameSubstatus_Game_Init() {
 void gameSubstatus_Game_StartStage() { nextSubStatus(); }
 
 void gameSubstatus_Game_StartScreen() {
+  // printf("gameSubstatus_Game_StartStage1111: %u\n", printerAreaBuffer[114]);
+  // waitForKeyPress();
+  // delayALot();
 
   cleanActorsButProta();
 
   getReadyProtaAtStreetLocationAndSetScreenScroll();
+
+  // printf("gameSubstatus_Game_StartStage22222: %u\n", printerAreaBuffer[114]);
+  // waitForKeyPress();
+  // delayALot();
 
   nextSubStatus();
 }
@@ -61,7 +78,6 @@ void gameSubstatus_Game_StartScreen() {
 #     # #     # ### #     #    ####### ####### ####### #
 */
 void gameSubstatus_Game_MainLoop() {
-
   initActorsSortByStreetXArray();
   sortAndGetNewActorsSortByStreetX();
 
@@ -75,8 +91,7 @@ void gameSubstatus_Game_MainLoop() {
   processUpdateRequest();
 
   spawnActors();
-
-
+  updatePrinterAreaIfStillWritting();
 }
 
 void gameSubstatus_Game_EndScreen() { nextSubStatus(); }
@@ -94,36 +109,36 @@ void updateAllActors() {
     if (actorList[i].Id != 0) {
       updateFunction = actorList[i].LogicUpdate;
       updateFunction(i);
-      updateActorLocationBasedOnSpeed(i);   //Engine automatically updates X and Y actor location based on SpeedX and SpeedY
+      updateActorLocationBasedOnSpeed(
+          i); // Engine automatically updates X and Y actor location based on
+              // SpeedX and SpeedY
       discardActorNotInboundsAndUpdateIsVisibleFlag(i);
       updateSpriteScene(i); // checks if actor is not present
     }
 
     potentiallyCatchableActorLogic(i); // This is for doctors!
-
   }
 }
 
 void potentiallyCatchableActorLogic(int i) {
-    if ((potentiallyCatchable == 255) && (actorList[i].Id != 0) &&
-        (actorList[i].Life == 0)) {
-      if ((actorList[i].Status != actorList[i].IAmHitStatus + 1)
-          && (actorList[i].Id != ACTOR_EXPLOSION_ID) &&
-          (actorList[i].CaughtByDoctor == 0)) {
+  if ((potentiallyCatchable == 255) && (actorList[i].Id != 0) &&
+      (actorList[i].Life == 0)) {
+    if ((actorList[i].Status != actorList[i].IAmHitStatus + 1) &&
+        (actorList[i].Id != ACTOR_EXPLOSION_ID) &&
+        (actorList[i].CaughtByDoctor == 0)) {
 
-        potentiallyCatchable = i;
-
-      }
+      potentiallyCatchable = i;
     }
+  }
 }
-
 
 void paintSpritesOnScreenMemoryBuffer() {
   int i;
   void (*updateFunction)(int i);
 
   for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
-    if ((actorList[i].Id != 0) && ((actorList[i].StatusFlags & 0x01)!=0)) { // it's active and it's visible
+    if ((actorList[i].Id != 0) && ((actorList[i].StatusFlags & 0x01) !=
+                                   0)) { // it's active and it's visible
       blitSpriteOnBuffer(
           frameBufferOnRam, spriteInfoList[actorList[i].SpriteId].src,
           (actorList[i].X.Xbytes.X +
@@ -211,43 +226,51 @@ void processUpdateRequest() {
 
   if ((updateRequests & 0x01) != 0) {
     updateDetailMiniMapOnScreenByLookAtDirection();
+    updateRequests = updateRequests & 0xFE; // clear bit0
   }
   if ((updateRequests & 0x02) != 0) {
     updateProtaBlinkOnMiniMap();
+    updateRequests = updateRequests & 0xFD; // clear bit1
   }
   if ((updateRequests & 0x04) != 0) {
     lookAtDirection = (lookAtDirection + 1) & 0x03; //+90
     gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
+    updateRequests = updateRequests & 0xFB; // clear bit2
   }
   if ((updateRequests & 0x08) != 0) {
     lookAtDirection = (lookAtDirection - 1) & 0x03; //-90
     gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
+    updateRequests = updateRequests & 0xF7; // clear bit3
   }
-  if ((updateRequests & 0x10) != 0) { // enter door
-    lookAtDirection = (lookAtDirection + 2) & 0x03; //turns 180degrees
+  if ((updateRequests & 0x10) != 0) {               // enter door
+    lookAtDirection = (lookAtDirection + 2) & 0x03; // turns 180degrees
     gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
     switch (lookAtDirection) {
     case LOOKAT_NORTH:
-    // it was looking a door at South,
-      protaWorldY = protaWorldY + (320 << 8); // bits 0-7 fraction, bits 8-25 int
+      // it was looking a door at South,
+      protaWorldY =
+          protaWorldY + (320 << 8); // bits 0-7 fraction, bits 8-25 int
       break;
     case LOOKAT_SOUTH:
-    // it was looking a door at North
-      protaWorldY = protaWorldY - (320 << 8); // bits 0-7 fraction, bits 8-25 int
+      // it was looking a door at North
+      protaWorldY =
+          protaWorldY - (320 << 8); // bits 0-7 fraction, bits 8-25 int
       break;
     case LOOKAT_EAST:
-    // it was looking a door at West
-      protaWorldX = protaWorldX - (320 << 8); // bits 0-7 fraction, bits 8-25 int
+      // it was looking a door at West
+      protaWorldX =
+          protaWorldX - (320 << 8); // bits 0-7 fraction, bits 8-25 int
       break;
     case LOOKAT_WEST:
       // it was looking a door at East
-      protaWorldX = protaWorldX + (320 << 8); // bits 0-7 fraction, bits 8-25 int
+      protaWorldX =
+          protaWorldX + (320 << 8); // bits 0-7 fraction, bits 8-25 int
       break;
     }
-
+    updateRequests = updateRequests & 0xEF; // clear bit4
   }
 
-  updateRequests = 0; // All requests processed
+  // updateRequests = 0; // All requests processed
 }
 
 // lookAtDirection is already set!!!
@@ -303,26 +326,92 @@ void spawnActors() {
     direction = ACTOR_LEFT + ((ticks >> 1) & 0x01); // 3 or 4
     if (direction == ACTOR_LEFT) {
       if (currentMapPivot < streetEndPixels - 160 - 32 - 32) {
-        addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot + 320,ACTOR_Y, direction); 
+        addActor((rand() % 3) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y,
+                 direction);
         if (actorList[potentiallyCatchable].CaughtByDoctor == 0 &&
             potentiallyCatchable != 255) {
           addActor(ACTOR_DOCTOR_ID, currentMapPivot + 320, ACTOR_Y, direction);
         }
-        //addActor(ACTOR_POLI_ID, currentMapPivot + 320, ACTOR_Y, direction);
+        //addActor(ACTOR_OLDLADY_ID, currentMapPivot + 320, ACTOR_Y, direction);
         //addActor((rand()%3) + ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y, direction);
       }
     } else {
       if (currentMapPivot > 64) {
         // addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y,
         // direction);
-        //addActor(ACTOR_OLDLADY_ID + (rand()%2), currentMapPivot - 0, ACTOR_Y, direction);
+        addActor(ACTOR_OLDLADY_ID + (rand()%2), currentMapPivot - 0, ACTOR_Y, direction);
         if (actorList[potentiallyCatchable].CaughtByDoctor == 0 &&
             potentiallyCatchable != 255) {
           addActor(ACTOR_DOCTOR_ID, currentMapPivot - 0, ACTOR_Y, direction);
         }
         //addActor((rand()%3) + ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y, direction);
-        addActor(ACTOR_BOSS0_ID, currentMapPivot - 0, ACTOR_Y, direction);
+        //addActor(ACTOR_BOSS0_ID, currentMapPivot - 0, ACTOR_Y, direction);
       }
     }
   }
+}
+
+void getReadyPrinterForNextOutput() {
+  currentPrinterAreaYStep = 0;
+  currentPrinterCharacterX = 0;
+  currentPrinterTextCharacterToPrintPtr = messageToPrintOutOnPrinter;
+  updateRequests &= 0xDF; // 1101 1111 forces clean update request bit 5
+}
+
+void initPrinterArea() {
+  printerAreaBuffer = (unsigned char *)malloc(114 * 38);
+
+  memset(printerAreaBuffer, PRINTER_PAPER_COLOR, 114 * 38);
+
+  getReadyPrinterForNextOutput();
+  overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 160) + 44,
+                                      printerAreaBuffer, 114, 38,
+                                      GAME_SCREEN_WIDTH + 64);
+}
+
+void writeOnPrinterArea(unsigned char *str) {
+
+  if ((updateRequests & 0x20) != 0) { // 5th bit
+    return;                           // printer busy, don't add more requests
+  }
+  updateRequests |= 0x20;                  // add request, set bit
+  strcpy(messageToPrintOutOnPrinter, str); // store string to print out
+}
+
+void updatePrinterAreaIfStillWritting() {
+  if ((updateRequests & 0x20) == 0) { // 5th bit
+    return;                           // printer is not in use
+  }
+
+  // we need to make room first 7 Y lines
+  if (currentPrinterAreaYStep != 7) { // if it's 7 means scrolling up is over
+                                      // move one line up the whole buffer
+    memcpy(printerAreaBuffer, printerAreaBuffer + 114,
+           114 * 37); // move up everything one line
+    memset(printerAreaBuffer + (114 * 37), PRINTER_PAPER_COLOR,
+           114); // fills last line with PRINTER_PAPER_COLOR
+    currentPrinterAreaYStep++;
+  } else { // currentPrinterAreaYStep==7
+    if (*currentPrinterTextCharacterToPrintPtr != ' ') {
+      paintCharacter6x6AtAddrTransparent(
+          printerAreaBuffer + (114 * (37 - 7)) + (currentPrinterCharacterX * 7),
+          *currentPrinterTextCharacterToPrintPtr, 114);
+    }
+    currentPrinterCharacterX++;
+    currentPrinterTextCharacterToPrintPtr++;
+
+    if (*currentPrinterTextCharacterToPrintPtr == 0) {
+      getReadyPrinterForNextOutput();
+    } else if ((currentPrinterCharacterX % 16) == 0) { // 16 characters max
+      currentPrinterAreaYStep = 0;
+      currentPrinterCharacterX = 0;
+    }
+  }
+
+  // paint printerAreaBuffer
+  overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 160) + 45,
+                                      printerAreaBuffer, 114, 38,
+                                      GAME_SCREEN_WIDTH + 64);
+
+  // printString6x6(frameBufferOnRam + (384 * 160) + 44, "PAPA CRISTOBAL");
 }
