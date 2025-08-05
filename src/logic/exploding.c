@@ -29,7 +29,7 @@ void explodingLogicUpdate(int i) {
         actorList[i].Id = 0; // kill actor
       } else {
         actorList[i].Status = STATUS_EXPLODING_5;
-        actorList[i].SpriteId = actorList[i].SpriteId - 3;
+        actorList[i].SpriteId = actorList[i].SpriteId - 2;
       }
     }
   }
