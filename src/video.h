@@ -20,6 +20,7 @@
 
 #define PRINTER_PAPER_COLOR 11
 
+#define HEIGHTBAR  7
 
 extern unsigned char frameBufferOnRam[64000+(32*200+32*200)]; // (32*200+32*200) are extra side buffer
 extern unsigned char *backgroundMap;
@@ -56,7 +57,7 @@ int loadPaletteMCGA(const char *palettePath);
 
 void drawBulletImpact(void);
 
-void drawInjuryBar(unsigned char *dest, unsigned char *barFullInjury, unsigned char damageValue, unsigned int srcRowWidth);
+void drawInjuryBar(unsigned char *barFullInjury, unsigned char damageValue);
 
 #define getBulletproofVestOffset(x, y) (((y) << 5) + ((y) << 3) + (x)) // y*40 + x
 

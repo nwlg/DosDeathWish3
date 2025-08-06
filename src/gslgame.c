@@ -35,9 +35,6 @@ void gameSubstatus_Game_Init() {
   //draw empty bar injurt                                      
   overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 152) + 32 +83, injuryBarEmpty, 50, 7, 384);
   
-  //draw the piece of damage bar
-  drawInjuryBar(frameBufferOnRam + (384 * 152) + 32 +83, injuryBarFull, 75, 384);
-
   // overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 149) + 32 +
   // 269,bulletproofVest, 40, 40, GAME_SCREEN_WIDTH + 64);
 
