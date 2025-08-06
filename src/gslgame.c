@@ -26,9 +26,17 @@ void gameSubstatus_Game_Init() {
   loadPaletteMCGA("bin\\palette.bin");
   dashboard = loadBinaryFile("bin\\dboard.raw", 320 * 65);
   bulletproofVest = loadBinaryFile("bin\\bulletPV.raw", 40 * 40);
+  injuryBarEmpty = loadBinaryFile("bin\\barEmpty.raw", 50 * 7);
+  injuryBarFull = loadBinaryFile("bin\\barFull.raw", 50 * 7);
 
   overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 135) + 32,
                                       dashboard, 320, 65, 384);
+
+  //draw empty bar injurt                                      
+  overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 152) + 32 +83, injuryBarEmpty, 50, 7, 384);
+  
+  //draw the piece of damage bar
+  drawInjuryBar(frameBufferOnRam + (384 * 152) + 32 +83, injuryBarFull, 75, 384);
 
   // overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 149) + 32 +
   // 269,bulletproofVest, 40, 40, GAME_SCREEN_WIDTH + 64);

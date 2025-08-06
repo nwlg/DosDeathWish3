@@ -25,6 +25,8 @@ extern unsigned char frameBufferOnRam[64000+(32*200+32*200)]; // (32*200+32*200)
 extern unsigned char *backgroundMap;
 extern unsigned char *dashboard;
 extern unsigned char *bulletproofVest;
+extern unsigned char *injuryBarEmpty;
+extern unsigned char *injuryBarFull;
 extern unsigned char *weaponsOnDashboard;
 extern unsigned char *fullMiniMapBitmapOnRam;
 extern unsigned char *fullMiniMapBitmapOnRamMulticolor;
@@ -53,6 +55,8 @@ void setRGB(unsigned char index, unsigned char r, unsigned char g,
 int loadPaletteMCGA(const char *palettePath);
 
 void drawBulletImpact(void);
+
+void drawInjuryBar(unsigned char *dest, unsigned char *barFullInjury, unsigned char damageValue, unsigned int srcRowWidth);
 
 #define getBulletproofVestOffset(x, y) (((y) << 5) + ((y) << 3) + (x)) // y*40 + x
 
