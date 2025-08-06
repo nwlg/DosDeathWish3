@@ -33,7 +33,7 @@ unsigned char Enemy1_Walking_Hitting_Scenes[31 * 640];
 
 unsigned char Milady_Walking_RaisingSkirt_Scenes[20 * 456];
 
-unsigned char Actor_Explosion_Dying_Scenes[40 * 400];
+unsigned char Actor_Explosion_Dying_Scenes[40 * 560];
 
 unsigned char OldLady_Dying_Scenes[39 * 192];
 unsigned char OldLady_Walking_Hitting_Scenes[28 * 630];
@@ -249,6 +249,11 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 7), -20, -20, &commonShape},
     {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 8), -20, -20, &commonShape},
     {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 9), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 10), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 11), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 12), -20, -20, &commonShape},
+    {40, 40, Actor_Explosion_Dying_Scenes + (40 * 40 * 13), -20, -20, &commonShape},
+
     //machine gun
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 18), -15, -20, &commonShape},
     {30, 40, Prota_Running_Shooting_Scenes + (30 * 40 * 19), -15, -20, &commonShape},
