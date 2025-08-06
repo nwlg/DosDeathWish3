@@ -276,17 +276,17 @@ void drawBulletImpact()
 }
 
 
-void drawInjuryBar(unsigned char *dest, unsigned char *barFullInjury, unsigned char damageValue, unsigned int srcRowWidth){
+void drawInjuryBar(unsigned char *barFullInjury, unsigned char damageValue){
   
   unsigned char barWidthToDraw;
-  const unsigned char HEIGHTBAR = 7;
 
   if (damageValue > 100 ){
-    damageValue = 100;
+    damageValue = 99;
   }
 
+  // Clean previous bar
+  overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 152) + 32 + 83, injuryBarEmpty,50, HEIGHTBAR, GAME_SCREEN_WIDTH + 64);
   // Each horizontal pixel represents 2 life points
-  barWidthToDraw = damageValue / 2;
-
-  overwriteBufferWithAnotherBufferExt(dest, barFullInjury, barWidthToDraw, HEIGHTBAR, srcRowWidth);
+  barWidthToDraw = damageValue >> 1; // divide by 2
+  overwriteBufferWithAnotherBufferExtClipped(frameBufferOnRam + (384 * 152) + 32 + 83 , barFullInjury, 50, HEIGHTBAR, GAME_SCREEN_WIDTH + 64, barWidthToDraw);
 }

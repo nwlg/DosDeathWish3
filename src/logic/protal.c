@@ -19,6 +19,7 @@ void protaLogicInit(int i) {
   actorList[i].Status = STATUS_PROTA_PLAYER_CONTROL;
   actorList[i].Direction = actorList[i].Parameter0;
   actorList[i].Counter1 = 0;  //used to control who has been shot
+  actorList[i].Life = 99;
   actorSetSpeedX(i, 0);
 }
 
@@ -304,7 +305,13 @@ void protaPlayerControl(int i) {
     // if so, let's shoot
     actorList[i].Status = STATUS_PROTA_SHOOTING_0;
 
+    
+    
     writeOnPrinterArea("MULILINE DEMO   WHERE PAUL KERSEY WRITES STUFF 0123456789");
+    //draw the piece of damage bar
+    drawInjuryBar(injuryBarFull, actorList[i].Life);
+
+    actorList[i].Life -=2;
 
   } else if (controllerStatus == SCAN_M && previousControllerStatus != SCAN_M) {
     currentSelectedWeapon = (currentSelectedWeapon + 1) & 0x03; // between 0-3
