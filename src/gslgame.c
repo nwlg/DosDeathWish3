@@ -275,6 +275,10 @@ void processUpdateRequest() {
     updateRequests = updateRequests & 0xEF; // clear bit4
   }
 
+  if ((updateRequests & 0x40) != 0) { 
+    drawInjuryBar(injuryBarFull, actorList[protaActorIndex].Life);
+    updateRequests = updateRequests & 0x5F; // clear bit6
+  }
   // updateRequests = 0; // All requests processed
 }
 

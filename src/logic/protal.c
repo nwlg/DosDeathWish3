@@ -19,7 +19,7 @@ void protaLogicInit(int i) {
   actorList[i].Status = STATUS_PROTA_PLAYER_CONTROL;
   actorList[i].Direction = actorList[i].Parameter0;
   actorList[i].Counter1 = 0;  //used to control who has been shot
-  actorList[i].Life = 99;
+  actorList[i].Life = 0;
   actorSetSpeedX(i, 0);
 }
 
@@ -35,8 +35,16 @@ void protaLogicUpdate(int i) {
 
   case STATUS_PROTA_HURT_START:
     if(actorList[i].Counter1 == ACTOR_ENEMY0_ID){
-      drawBulletImpact();
+      if (drawBulletImpact()==1) {
+        actorList[i].Life += 6;
+      } else {
+         actorList[i].Life+=2; // just a scratch
+      }
+    } else {
+      actorList[i].Life += 3;
     }
+    updateRequests = updateRequests | 0x40; // update injury bar
+
     actorList[i].Counter1 = 0;
     actorList[i].Moving = 0;
     actorList[i].Status = STATUS_PROTA_HURT_0;
@@ -307,11 +315,11 @@ void protaPlayerControl(int i) {
 
     
     
-    writeOnPrinterArea("MULILINE DEMO   WHERE PAUL KERSEY WRITES STUFF 0123456789");
+    //writeOnPrinterArea("MULILINE DEMO   WHERE PAUL KERSEY WRITES STUFF 0123456789");
     //draw the piece of damage bar
-    drawInjuryBar(injuryBarFull, actorList[i].Life);
+    //drawInjuryBar(injuryBarFull, actorList[i].Life);
 
-    actorList[i].Life -=2;
+    //actorList[i].Life -=2;
 
   } else if (controllerStatus == SCAN_M && previousControllerStatus != SCAN_M) {
     currentSelectedWeapon = (currentSelectedWeapon + 1) & 0x03; // between 0-3
