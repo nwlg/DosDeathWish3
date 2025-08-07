@@ -319,7 +319,7 @@ void protaPlayerControl(int i) {
     //draw the piece of damage bar
     //drawInjuryBar(injuryBarFull, actorList[i].Life);
 
-    actorList[i].Life -=2;
+    //actorList[i].Life -=2;
 
   } else if (controllerStatus == SCAN_M && previousControllerStatus != SCAN_M) {
     currentSelectedWeapon = (currentSelectedWeapon + 1) & 0x03; // between 0-3

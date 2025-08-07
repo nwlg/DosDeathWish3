@@ -291,7 +291,12 @@ void drawInjuryBar(unsigned char *barFullInjury, unsigned char damageValue){
   
   unsigned char barWidthToDraw;
 
-  if (damageValue > 100 ){
+
+  if (damageValue < 100 ){
+     damageValue = damageValue; 
+  } else if (damageValue >= 175){
+    damageValue = 0;
+  }else {
     damageValue = 99;
   }
 
