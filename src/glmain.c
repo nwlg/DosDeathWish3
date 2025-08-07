@@ -30,6 +30,7 @@ unsigned char updateRequests;   // bit0->1 request update minimap
                                 // bit3->1 turn -90 
                                 // bit4->1 enter door
                                 // bit5->1 printer busy writting something out
+                                // bit6->1 update injury meter
 
 unsigned char controllerStatus;
 unsigned char previousControllerStatus;

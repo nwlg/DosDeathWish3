@@ -55,7 +55,7 @@ void setRGB(unsigned char index, unsigned char r, unsigned char g,
             unsigned char b);
 int loadPaletteMCGA(const char *palettePath);
 
-void drawBulletImpact(void);
+unsigned char drawBulletImpact(void);
 
 void drawInjuryBar(unsigned char *barFullInjury, unsigned char damageValue);
 

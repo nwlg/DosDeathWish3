@@ -31,7 +31,8 @@
         "ene1l.h": "c",
         "exploding.h": "c",
         "dos.h": "c",
-        "cmath": "c"
+        "cmath": "c",
+        "random": "c"
     },
     "C_Cpp.default.cStandard": "c89",
     "C_Cpp.codeAnalysis.clangTidy.enabled": false,
