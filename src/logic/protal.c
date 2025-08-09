@@ -315,7 +315,7 @@ void protaPlayerControl(int i) {
 
     
     
-    //writeOnPrinterArea("MULILINE DEMO   WHERE PAUL KERSEY WRITES STUFF 0123456789");
+    writeOnPrinterArea("MULILINE DEMO   WHERE PAUL KERSEY WRITES STUFF 0123456789");
     //draw the piece of damage bar
     //drawInjuryBar(injuryBarFull, actorList[i].Life);
 
