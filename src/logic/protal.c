@@ -43,7 +43,7 @@ void protaLogicUpdate(int i) {
     } else {
       actorList[i].Life += 3;
     }
-    updateRequests = updateRequests | 0x40; // update injury bar
+    updateRequests = updateRequests | 0x0040; // update injury bar
 
     actorList[i].Counter1 = 0;
     actorList[i].Moving = 0;
@@ -100,6 +100,7 @@ void protaLogicUpdate(int i) {
       {
         actorList[index].Status = actorList[index].IAmHitStatus;
         addScore(1);
+
       } // machinegun
       playSample(SFX_GUN);
       actorList[i].Counter0 = PROTA_SHOOTING_FRAMES / 4; // very fast
@@ -302,12 +303,12 @@ void protaPlayerControl(int i) {
   } else if (controllerStatus == SCAN_DOWN &&
              previousControllerStatus != SCAN_DOWN) { // turn -90
     // destroy any other updateRequests
-    updateRequests |= 0x04;
+    updateRequests |= 0x0004;
     actorSetSpeedX(i, 0);
   } else if (controllerStatus == SCAN_UP &&
              previousControllerStatus != SCAN_UP) { // turn +90
     // destroy any other updateRequests
-    updateRequests |= 0x08;
+    updateRequests |= 0x0008;
     actorSetSpeedX(i, 0);
   } else if (controllerStatus ==
              SCAN_SPACE /*&& previousControllerStatus != SCAN_SPACE*/) {
@@ -318,7 +319,7 @@ void protaPlayerControl(int i) {
     // if so, let's shoot
     actorList[i].Status = STATUS_PROTA_SHOOTING_0;
 
-    
+    updateAmmunition(-1);
     
     //writeOnPrinterArea("MULILINE DEMO   WHERE PAUL KERSEY WRITES STUFF 0123456789");
     //draw the piece of damage bar
@@ -328,7 +329,7 @@ void protaPlayerControl(int i) {
 
   } else if (controllerStatus == SCAN_M && previousControllerStatus != SCAN_M) {
     currentSelectedWeapon = (currentSelectedWeapon + 1) & 0x03; // between 0-3
-    // repaint weapon (TODO: and remaining bullets for this weapon)
+    updateAmmunition(0);
     overwriteBufferWithAnotherBufferExt(
         frameBufferOnRam + (DASHBOARD_WEAPON_Y * 384) +
             (DASHBOARD_WEAPON_X + 32),
@@ -343,7 +344,7 @@ void protaPlayerControl(int i) {
         & (0x01 << lookAtDirection)) !=0) { // N-> 0001, E-> 0010, S-> 0100, W-> 1000
       remainder = actorList[i].X.Xbytes.X % 320;
       if (160 - 12 < remainder && remainder < 160 + 12) {
-        updateRequests |= 0x10; // enter door
+        updateRequests |= 0x0010; // enter door
       }
     }
 

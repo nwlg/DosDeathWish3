@@ -21,7 +21,12 @@ void gameSubstatus_Game_Init() {
 
   minimapLayersStatus = 0;
   score = 0;
-  updateRequests = 0x81;
+  updateRequests = 0x0181;
+
+  ammunition[0] = 10; // bazooka
+  ammunition[1] = 40; // gun
+  ammunition[2] = 50; // machinegun
+  ammunition[3] = 20; // shotgun
 
   backgroundMap = (unsigned char *)malloc(320 * 9 * 128); // 9 screens max
   loadPaletteMCGA("bin\\palette.bin");
@@ -214,15 +219,15 @@ void updateMasterMapLocation() {
   if (newX != masterMapLocationX || newY != masterMapLocationY) {
     masterMapLocationX = newX;
     masterMapLocationY = newY;
-    updateRequests = updateRequests | 0x01;
+    updateRequests = updateRequests | 0x0001;
   }
 
   // blinking prota on minimap
   if ((ticks & 0x0F) == 0) {
     if ((updateRequests & 0x02) == 0) {
-      updateRequests = updateRequests | 0x02;
+      updateRequests = updateRequests | 0x0002;
     } else {
-      updateRequests = updateRequests & 0xFD;
+      updateRequests = updateRequests & 0xFFFD;
     }
     // updateRequests = (updateRequests & 0xfd) |
     //                  (!(updateRequests & 0x02)); // oposite b1
@@ -231,26 +236,26 @@ void updateMasterMapLocation() {
 
 void processUpdateRequest() {
 
-  if ((updateRequests & 0x01) != 0) {
+  if ((updateRequests & 0x0001) != 0) {
     updateDetailMiniMapOnScreenByLookAtDirection();
-    updateRequests = updateRequests & 0xFE; // clear bit0
+    updateRequests = updateRequests & 0xFFFE; // clear bit0
   }
-  if ((updateRequests & 0x02) != 0) {
+  if ((updateRequests & 0x0002) != 0) {
     updateProtaBlinkOnMiniMap();
-    updateRequests = updateRequests & 0xFD; // clear bit1
+    updateRequests = updateRequests & 0xFFFD; // clear bit1
   }
-  if ((updateRequests & 0x04) != 0) {
-    lookAtDirection = (lookAtDirection + 1) & 0x03; //+90
+  if ((updateRequests & 0x0004) != 0) {
+    lookAtDirection = (lookAtDirection + 1) & 0x0003; //+90
     gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
-    updateRequests = updateRequests & 0xFB; // clear bit2
+    updateRequests = updateRequests & 0xFFFB; // clear bit2
   }
-  if ((updateRequests & 0x08) != 0) {
-    lookAtDirection = (lookAtDirection - 1) & 0x03; //-90
+  if ((updateRequests & 0x0008) != 0) {
+    lookAtDirection = (lookAtDirection - 1) & 0x0003; //-90
     gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
-    updateRequests = updateRequests & 0xF7; // clear bit3
+    updateRequests = updateRequests & 0xFFF7; // clear bit3
   }
-  if ((updateRequests & 0x10) != 0) {               // enter door
-    lookAtDirection = (lookAtDirection + 2) & 0x03; // turns 180degrees
+  if ((updateRequests & 0x0010) != 0) {               // enter door
+    lookAtDirection = (lookAtDirection + 2) & 0x0003; // turns 180degrees
     gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
     switch (lookAtDirection) {
     case LOOKAT_NORTH:
@@ -274,16 +279,20 @@ void processUpdateRequest() {
           protaWorldX + (320 << 8); // bits 0-7 fraction, bits 8-25 int
       break;
     }
-    updateRequests = updateRequests & 0xEF; // clear bit4
+    updateRequests = updateRequests & 0xFFEF; // clear bit4
   }
 
-  if ((updateRequests & 0x40) != 0) { 
+  if ((updateRequests & 0x0040) != 0) { 
     drawInjuryBar(injuryBarFull, actorList[protaActorIndex].Life);
-    updateRequests = updateRequests & 0xBF; // clear bit6
+    updateRequests = updateRequests & 0xFFBF; // clear bit6
   }
-  if ((updateRequests & 0x80) != 0) { 
+  if ((updateRequests & 0x0080) != 0) { 
     updateScoreOnDashboard();
-    updateRequests = updateRequests & 0x7F; // clear bit7
+    updateRequests = updateRequests & 0xFF7F; // clear bit7
+  }
+  if ((updateRequests & 0x0100) != 0) { 
+    updateAmmoOnDashboard();
+    updateRequests = updateRequests & 0xFEFF; // clear bit7
   }
   // updateRequests = 0; // All requests processed
 }
@@ -298,7 +307,7 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll() {
   //  masterMapLocationY;
 
   updateMasterMapLocation();
-  updateRequests = updateRequests | 0x81;
+  updateRequests = updateRequests | 0x0081;
 
   getReadyStreet();
 
@@ -370,7 +379,7 @@ void getReadyPrinterForNextOutput() {
   currentPrinterAreaYStep = 0;
   currentPrinterCharacterX = 0;
   currentPrinterTextCharacterToPrintPtr = messageToPrintOutOnPrinter;
-  updateRequests &= 0xDF; // 1101 1111 forces clean update request bit 5
+  updateRequests &= 0xFFDF; // 1101 1111 forces clean update request bit 5
 }
 
 void initPrinterArea() {
@@ -386,15 +395,15 @@ void initPrinterArea() {
 
 void writeOnPrinterArea(unsigned char *str) {
 
-  if ((updateRequests & 0x20) != 0) { // 5th bit
+  if ((updateRequests & 0x0020) != 0) { // 5th bit
     return;                           // printer busy, don't add more requests
   }
-  updateRequests |= 0x20;                  // add request, set bit
+  updateRequests |= 0x0020;                  // add request, set bit
   strcpy(messageToPrintOutOnPrinter, str); // store string to print out
 }
 
 void updatePrinterAreaIfStillWritting() {
-  if ((updateRequests & 0x20) == 0) { // 5th bit
+  if ((updateRequests & 0x0020) == 0) { // 5th bit
     return;                           // printer is not in use
   }
 
@@ -451,5 +460,30 @@ void addScore(int value) {
   if (highScore < score) {
     highScore = score; // update high score
   }
-  updateRequests |= 0x80; // set bit7 to request score update on dashboard
+  updateRequests |= 0x0080; // set bit7 to request score update on dashboard
+}
+
+void updateAmmoOnDashboard() {
+  char ammoString[4];
+
+  // clean previous ammo copying from black scoreboard area
+  overwriteBufferWithAnotherBufferExtClipped(frameBufferOnRam + (384 * (160-23+8+35+2-3)) + 32 + 227, 
+  frameBufferOnRam + (384 * (160-23+8+35)) + 32 + 145,
+  GAME_SCREEN_WIDTH + 64, 6, GAME_SCREEN_WIDTH + 64, 20);
+  //
+  sprintf(ammoString, "%03d", ammunition[currentSelectedWeapon]);
+  printString6x6(frameBufferOnRam + (384 * (160-23+8+35+2-3)) + 32 + 227, ammoString, fontb6x6);
+  
+}
+
+void updateAmmunition(int value) {
+  if (value < 0) {
+    if (ammunition[currentSelectedWeapon] > 0) {
+      ammunition[currentSelectedWeapon] += value; // subtract (value it's negative)
+    } //else not enough amunition
+  } else {
+    if ((ammunition[currentSelectedWeapon] + value)<1000) {}
+    ammunition[currentSelectedWeapon] += value; // add
+  }
+  updateRequests |= 0x0100; // set bit8 to request ammunition update
 }

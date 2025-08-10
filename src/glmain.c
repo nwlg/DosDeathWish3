@@ -24,7 +24,7 @@ unsigned short streetEndPixels;
 
 unsigned char minimapLayersStatus;  //bit 0->prota
 
-unsigned char updateRequests;   // bit0->1 request update minimap
+unsigned short updateRequests;   // bit0->1 request update minimap
                                 // bit1->1 update prota minimapLayerStatus
                                 // bit2->1 turn +90 
                                 // bit3->1 turn -90 
@@ -32,6 +32,8 @@ unsigned char updateRequests;   // bit0->1 request update minimap
                                 // bit5->1 printer busy writting something out
                                 // bit6->1 update injury meter
                                 // bit7->1 update score on dashboard
+
+                                // bit 8-> update weapon ammo
 
 unsigned char controllerStatus;
 unsigned char previousControllerStatus;
@@ -45,6 +47,8 @@ unsigned char potentiallyCatchable;
 
 unsigned int score;
 unsigned int highScore;
+
+unsigned short ammunition[4]; // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
 
 unsigned char debugKeyPressed;//TODO: remove
 

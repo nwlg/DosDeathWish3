@@ -17,7 +17,7 @@ extern unsigned short streetEndPixels;
 
 
 extern unsigned char minimapLayersStatus;  //bit 0->prota
-extern unsigned char updateRequests;   // bit0->1 request update minimap, bit1->1 update prota minimapLayerStatus
+extern unsigned short updateRequests;   //
 
 extern unsigned char controllerStatus;
 extern unsigned char previousControllerStatus;
@@ -29,6 +29,8 @@ extern unsigned char potentiallyCatchable;
 
 extern unsigned int score;
 extern unsigned int highScore;
+
+extern unsigned short ammunition[4]; // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
 
 extern unsigned char debugKeyPressed;//TODO: remove
 
