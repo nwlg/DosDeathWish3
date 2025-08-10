@@ -419,7 +419,7 @@ void updatePrinterAreaIfStillWritting() {
     if (*currentPrinterTextCharacterToPrintPtr != ' ') {
       paintCharacter6x6AtAddrTransparent(
           printerAreaBuffer + (114 * (37 - 7)) + (currentPrinterCharacterX * 7),
-          *currentPrinterTextCharacterToPrintPtr, 114, font6x6);
+          *currentPrinterTextCharacterToPrintPtr, 114, fontb6x6);
     }
     currentPrinterCharacterX++;
     currentPrinterTextCharacterToPrintPtr++;
@@ -476,14 +476,14 @@ void updateAmmoOnDashboard() {
   
 }
 
-void updateAmmunition(int value) {
+void updateAmmunition(int value, unsigned char weapon) {
   if (value < 0) {
-    if (ammunition[currentSelectedWeapon] > 0) {
-      ammunition[currentSelectedWeapon] += value; // subtract (value it's negative)
+    if (ammunition[weapon] > 0) {
+      ammunition[weapon] += value; // subtract (value it's negative)
     } //else not enough amunition
   } else {
-    if ((ammunition[currentSelectedWeapon] + value)<1000) {}
-    ammunition[currentSelectedWeapon] += value; // add
+    if ((ammunition[weapon] + value)<1000) {}
+    ammunition[weapon] += value; // add
   }
   updateRequests |= 0x0100; // set bit8 to request ammunition update
 }

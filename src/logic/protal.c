@@ -319,9 +319,9 @@ void protaPlayerControl(int i) {
     // if so, let's shoot
     actorList[i].Status = STATUS_PROTA_SHOOTING_0;
 
-    updateAmmunition(-1);
+    updateAmmunition(-1, currentSelectedWeapon);
     
-    //writeOnPrinterArea("MULILINE DEMO   WHERE PAUL KERSEY WRITES STUFF 0123456789");
+    writeOnPrinterArea("MULILINE DEMO   WHERE PAUL KERSEY WRITES STUFF 0123456789");
     //draw the piece of damage bar
     //drawInjuryBar(injuryBarFull, actorList[i].Life);
 
@@ -329,7 +329,7 @@ void protaPlayerControl(int i) {
 
   } else if (controllerStatus == SCAN_M && previousControllerStatus != SCAN_M) {
     currentSelectedWeapon = (currentSelectedWeapon + 1) & 0x03; // between 0-3
-    updateAmmunition(0);
+    updateAmmunition(0, currentSelectedWeapon);
     overwriteBufferWithAnotherBufferExt(
         frameBufferOnRam + (DASHBOARD_WEAPON_Y * 384) +
             (DASHBOARD_WEAPON_X + 32),

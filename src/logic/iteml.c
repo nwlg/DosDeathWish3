@@ -1,6 +1,10 @@
+#include "iteml.h"
 #include "../actors.h"
 #include "../glmain.h"
 #include "../map.h"
+#include "../video.h"
+#include "../gslgame.h"
+#include "../main.h"
 
 // Parameter0 has the itemType
 
@@ -16,7 +20,36 @@ void itemLogicUpdate(int i) {
     // Collision (sort of ...)
     actorList[i].Id = 0;
     // Apply item effect (more bullets, etc)
-
+    switch (actorList[i].Parameter0) {
+    case ITEMTYPE_BAZOOKA:
+      updateAmmunition(10, actorList[i].Parameter0);
+      break;
+    case ITEMTYPE_GUN:
+      updateAmmunition(40, actorList[i].Parameter0);
+      break;
+    case ITEMTYPE_MACHINEGUN: 
+      updateAmmunition(50, actorList[i].Parameter0);
+      break;
+    case ITEMTYPE_SHOTGUN:
+      updateAmmunition(20, actorList[i].Parameter0);
+      break;
+    case ITEMTYPE_AIDKIT:
+      actorList[protaActorIndex].Life += 1; // heal
+      updateRequests |= 0x0040; // update injury bar
+    break;
+    case ITEMTYPE_PURSE:
+      addScore(1000);
+      break;
+    case ITEMTYPE_ARMOR:
+    //TODO: load from memory, and redraw on request , not from here
+      bulletproofVest = loadBinaryFile("bin\\bulletPV.raw", 40 * 40);
+      overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 149) + 32 + 269,
+                                      bulletproofVest, 40, 40, GAME_SCREEN_WIDTH + 64);     
+      break;
+    case ITEMTYPE_PLUNGER:
+      break;
+    }
+    
     // remove from mapItems
     mapItems[getMasterMapXYOffset(actorList[i].actorMapX,
                                   actorList[i].actorMapY)] = 0;

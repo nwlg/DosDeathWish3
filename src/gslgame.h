@@ -40,5 +40,5 @@ void updatePrinterAreaIfStillWritting();
 void updateScoreOnDashboard();
 void addScore(int value);
 void updateAmmoOnDashboard();
-void updateAmmunition(int value);
+void updateAmmunition(int value, unsigned char weapon);
 #endif
