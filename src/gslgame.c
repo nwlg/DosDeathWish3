@@ -99,7 +99,6 @@ void gameSubstatus_Game_MainLoop() {
   spawnActors();
   updatePrinterAreaIfStillWritting();
 
-  printf("%d\n",score);
 }
 
 void gameSubstatus_Game_EndScreen() { nextSubStatus(); }
@@ -280,7 +279,7 @@ void processUpdateRequest() {
 
   if ((updateRequests & 0x40) != 0) { 
     drawInjuryBar(injuryBarFull, actorList[protaActorIndex].Life);
-    updateRequests = updateRequests & 0x5F; // clear bit6
+    updateRequests = updateRequests & 0xBF; // clear bit6
   }
   if ((updateRequests & 0x80) != 0) { 
     updateScoreOnDashboard();
@@ -437,11 +436,14 @@ void updateScoreOnDashboard() {
   char scoreString[7];
 
   // Clear the previous score display
-    // Clean previous bar
-  overwriteBufferWithAnotherBufferExtClipped(frameBufferOnRam + (384 * (160-23)) + 32 + 89, injuryBarEmpty,50, HEIGHTBAR, GAME_SCREEN_WIDTH + 64, 41);
+    // Clean previous bars score & high score
+  overwriteBufferWithAnotherBufferExtClipped(frameBufferOnRam + (384 * (160-23)) + 32 + 89, injuryBarEmpty,50, HEIGHTBAR, GAME_SCREEN_WIDTH + 64, 27);
+  overwriteBufferWithAnotherBufferExtClipped(frameBufferOnRam + (384 * (160-23+8)) + 32 + 89, injuryBarEmpty,50, HEIGHTBAR, GAME_SCREEN_WIDTH + 64, 27);
 
-  sprintf(scoreString, "%06d", score);
+  sprintf(scoreString, "%04d", score);
   printString6x6(frameBufferOnRam + (384 * (160-23)) + 32 + 89, scoreString, fontb6x6);
+  sprintf(scoreString, "%04d", highScore);
+  printString6x6(frameBufferOnRam + (384 * (160-23+8)) + 32 + 89, scoreString, fontb6x6);
 }
 
 void addScore(int value) {
