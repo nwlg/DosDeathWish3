@@ -19,7 +19,7 @@ void protaLogicInit(int i) {
   actorList[i].Status = STATUS_PROTA_PLAYER_CONTROL;
   actorList[i].Direction = actorList[i].Parameter0;
   actorList[i].Counter1 = 0;  //used to control who has been shot
-  actorList[i].Life = 99;
+  actorList[i].Life = 1;
   actorSetSpeedX(i, 0);
 }
 
@@ -99,6 +99,7 @@ void protaLogicUpdate(int i) {
       if (index != 255) // found hittable actor
       {
         actorList[index].Status = actorList[index].IAmHitStatus;
+        addScore(1);
       } // machinegun
       playSample(SFX_GUN);
       actorList[i].Counter0 = PROTA_SHOOTING_FRAMES / 4; // very fast
@@ -112,6 +113,7 @@ void protaLogicUpdate(int i) {
       if (index != 255) // found hittable actor
       {
         actorList[index].Status = actorList[index].IAmHitStatus;
+        addScore(2);
       }
       playSample(SFX_SHOTGUN);
       actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2;
@@ -142,6 +144,7 @@ void protaLogicUpdate(int i) {
         if (index != 255) // found hittable actor
         {
           actorList[index].Status = actorList[index].IAmHitStatus;
+          addScore(3);
         }
         playSample(SFX_GUN);
         actorList[i].Counter0 = PROTA_SHOOTING_FRAMES; // fast
@@ -179,6 +182,7 @@ void protaLogicUpdate(int i) {
         {
           actorList[index].Status =
               actorList[index].IAmHitStatus + 1; // exploding status
+              addScore(4);
           // searches next close enemy to one just killed ... chance for a
           // double kill!
           indexNext = getNextHittableActorIndexForBazooka(index);
@@ -188,6 +192,7 @@ void protaLogicUpdate(int i) {
                     50) { // so if it's so close
               actorList[indexNext].Status =
                   actorList[indexNext].IAmHitStatus + 1; // exploding status
+              addScore(3);
             }
           }
         }
@@ -297,12 +302,12 @@ void protaPlayerControl(int i) {
   } else if (controllerStatus == SCAN_DOWN &&
              previousControllerStatus != SCAN_DOWN) { // turn -90
     // destroy any other updateRequests
-    updateRequests = 0x04;
+    updateRequests |= 0x04;
     actorSetSpeedX(i, 0);
   } else if (controllerStatus == SCAN_UP &&
              previousControllerStatus != SCAN_UP) { // turn +90
     // destroy any other updateRequests
-    updateRequests = 0x08;
+    updateRequests |= 0x08;
     actorSetSpeedX(i, 0);
   } else if (controllerStatus ==
              SCAN_SPACE /*&& previousControllerStatus != SCAN_SPACE*/) {
@@ -315,7 +320,7 @@ void protaPlayerControl(int i) {
 
     
     
-    writeOnPrinterArea("MULILINE DEMO   WHERE PAUL KERSEY WRITES STUFF 0123456789");
+    //writeOnPrinterArea("MULILINE DEMO   WHERE PAUL KERSEY WRITES STUFF 0123456789");
     //draw the piece of damage bar
     //drawInjuryBar(injuryBarFull, actorList[i].Life);
 
@@ -338,7 +343,7 @@ void protaPlayerControl(int i) {
         & (0x01 << lookAtDirection)) !=0) { // N-> 0001, E-> 0010, S-> 0100, W-> 1000
       remainder = actorList[i].X.Xbytes.X % 320;
       if (160 - 12 < remainder && remainder < 160 + 12) {
-        updateRequests = 0x10; // enter door
+        updateRequests |= 0x10; // enter door
       }
     }
 

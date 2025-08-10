@@ -31,6 +31,7 @@ unsigned char updateRequests;   // bit0->1 request update minimap
                                 // bit4->1 enter door
                                 // bit5->1 printer busy writting something out
                                 // bit6->1 update injury meter
+                                // bit7->1 update score on dashboard
 
 unsigned char controllerStatus;
 unsigned char previousControllerStatus;
@@ -41,6 +42,10 @@ unsigned char currentSelectedWeapon;  // 0-bazooka, 1-gun, 2-machinegun, 3-shotg
 unsigned char *openingScreen;
 
 unsigned char potentiallyCatchable;
+
+unsigned int score;
+unsigned int highScore;
+
 unsigned char debugKeyPressed;//TODO: remove
 
 void initStatusAndSubStatus() {

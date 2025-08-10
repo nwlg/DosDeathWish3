@@ -97,6 +97,7 @@ int main(void) {
   initStatusAndSubStatus();
   currentMapPivot = 0; // Map start position
   scrollDirection = 0; // move scroll right
+  highScore = 0;
 
   if (!dspReset()) {
     printf("Error: Cannot reset Sound Blaster 16\n");

@@ -37,4 +37,6 @@ void initPrinterArea();
 void writeOnPrinterArea(unsigned char *str);
 void updatePrinterAreaIfStillWritting();
 
+void updateScoreOnDashboard();
+void addScore(int value);
 #endif

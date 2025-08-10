@@ -26,6 +26,10 @@ extern unsigned char protaActorIndex;
 extern unsigned char currentSelectedWeapon;
 extern unsigned char potentiallyCatchable;
 
+
+extern unsigned int score;
+extern unsigned int highScore;
+
 extern unsigned char debugKeyPressed;//TODO: remove
 
 #define ACTOR_Y     57

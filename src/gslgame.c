@@ -20,7 +20,8 @@ void gameSubstatus_Game_Init() {
   protaWorldY = ((masterMapLocationY * 320 + 160) << 8) & 0xFFFFFF00;
 
   minimapLayersStatus = 0;
-  updateRequests = 0x01;
+  score = 0;
+  updateRequests = 0x81;
 
   backgroundMap = (unsigned char *)malloc(320 * 9 * 128); // 9 screens max
   loadPaletteMCGA("bin\\palette.bin");
@@ -97,6 +98,8 @@ void gameSubstatus_Game_MainLoop() {
 
   spawnActors();
   updatePrinterAreaIfStillWritting();
+
+  printf("%d\n",score);
 }
 
 void gameSubstatus_Game_EndScreen() { nextSubStatus(); }
@@ -279,6 +282,10 @@ void processUpdateRequest() {
     drawInjuryBar(injuryBarFull, actorList[protaActorIndex].Life);
     updateRequests = updateRequests & 0x5F; // clear bit6
   }
+  if ((updateRequests & 0x80) != 0) { 
+    updateScoreOnDashboard();
+    updateRequests = updateRequests & 0x7F; // clear bit7
+  }
   // updateRequests = 0; // All requests processed
 }
 
@@ -292,7 +299,7 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll() {
   //  masterMapLocationY;
 
   updateMasterMapLocation();
-  updateRequests = updateRequests | 0x01;
+  updateRequests = updateRequests | 0x81;
 
   getReadyStreet();
 
@@ -423,4 +430,24 @@ void updatePrinterAreaIfStillWritting() {
                                       GAME_SCREEN_WIDTH + 64);
 
   // printString6x6(frameBufferOnRam + (384 * 160) + 44, "PAPA CRISTOBAL");
+}
+
+void updateScoreOnDashboard() {
+  // Update the score display on the dashboard
+  char scoreString[7];
+
+  // Clear the previous score display
+    // Clean previous bar
+  overwriteBufferWithAnotherBufferExtClipped(frameBufferOnRam + (384 * (160-23)) + 32 + 89, injuryBarEmpty,50, HEIGHTBAR, GAME_SCREEN_WIDTH + 64, 41);
+
+  sprintf(scoreString, "%06d", score);
+  printString6x6(frameBufferOnRam + (384 * (160-23)) + 32 + 89, scoreString, fontb6x6);
+}
+
+void addScore(int value) {
+  score += value;
+  if (highScore < score) {
+    highScore = score; // update high score
+  }
+  updateRequests |= 0x80; // set bit7 to request score update on dashboard
 }
