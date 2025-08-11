@@ -34,11 +34,11 @@ void itemLogicUpdate(int i) {
       updateAmmunition(20, actorList[i].Parameter0);
       break;
     case ITEMTYPE_AIDKIT:
-      actorList[protaActorIndex].Life += 1; // heal
+      actorList[protaActorIndex].Life = 1; // heal
       updateRequests |= 0x0040; // update injury bar
     break;
     case ITEMTYPE_PURSE:
-      addScore(1000);
+      addScore(50);
       break;
     case ITEMTYPE_ARMOR:
     //TODO: load from memory, and redraw on request , not from here
@@ -47,6 +47,7 @@ void itemLogicUpdate(int i) {
                                       bulletproofVest, 40, 40, GAME_SCREEN_WIDTH + 64);     
       break;
     case ITEMTYPE_PLUNGER:
+      addScore(40);
       break;
     }
     
