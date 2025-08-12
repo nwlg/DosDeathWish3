@@ -34,10 +34,12 @@ void gameSubstatus_Game_Init() {
   bulletproofVest = loadBinaryFile("bin\\bulletPV.raw", 40 * 40);
   injuryBarEmpty = loadBinaryFile("bin\\barEmpty.raw", 50 * 7);
   injuryBarFull = loadBinaryFile("bin\\barFull.raw", 50 * 7);
+  compass = loadBinaryFile("bin\\compass.raw", 23 * 96);
 
   overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 135) + 32,
                                       dashboard, 320, 65, 384);
 
+  updateCompassOnScreen();                                      
   //draw empty bar injurt                                      
   overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 152) + 32 +83, injuryBarEmpty, 50, 7, 384);
   
@@ -75,6 +77,8 @@ void gameSubstatus_Game_StartScreen() {
   // printf("gameSubstatus_Game_StartStage22222: %u\n", printerAreaBuffer[114]);
   // waitForKeyPress();
   // delayALot();
+
+  updateCompassOnScreen();
 
   nextSubStatus();
 }
@@ -487,4 +491,14 @@ void updateAmmunition(int value, unsigned char weapon) {
     ammunition[weapon] += value; // add
   }
   updateRequests |= 0x0100; // set bit8 to request ammunition update
+}
+
+void updateCompassOnScreen() {
+  unsigned char *compassPtr;
+
+  compassPtr = compass + (lookAtDirection * 23 * 24);
+
+  // overwrite compass on screen
+  overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * (160-23+8-5)) + 32 + 181,
+                                      compassPtr, 23, 24, GAME_SCREEN_WIDTH + 64);
 }

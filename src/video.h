@@ -28,6 +28,7 @@ extern unsigned char *dashboard;
 extern unsigned char *bulletproofVest;
 extern unsigned char *injuryBarEmpty;
 extern unsigned char *injuryBarFull;
+extern unsigned char *compass;
 extern unsigned char *weaponsOnDashboard;
 extern unsigned char *fullMiniMapBitmapOnRam;
 extern unsigned char *fullMiniMapBitmapOnRamMulticolor;

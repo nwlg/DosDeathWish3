@@ -41,4 +41,5 @@ void updateScoreOnDashboard();
 void addScore(int value);
 void updateAmmoOnDashboard();
 void updateAmmunition(int value, unsigned char weapon);
+void updateCompassOnScreen();
 #endif
