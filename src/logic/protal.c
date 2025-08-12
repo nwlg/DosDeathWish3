@@ -194,6 +194,7 @@ void protaLogicUpdate(int i) {
               actorList[indexNext].Status =
                   actorList[indexNext].IAmHitStatus + 1; // exploding status
               addScore(3);
+              writeOnPrinterArea("BAZOOKA DOUBLE  KILL"); 
             }
           }
         }
@@ -321,7 +322,7 @@ void protaPlayerControl(int i) {
 
     updateAmmunition(-1, currentSelectedWeapon);
     
-    writeOnPrinterArea("MULILINE DEMO   WHERE PAUL KERSEY WRITES STUFF 0123456789");
+    //writeOnPrinterArea("MULILINE DEMO   WHERE PAUL KERSEY WRITES STUFF 0123456789");
     //draw the piece of damage bar
     //drawInjuryBar(injuryBarFull, actorList[i].Life);
 

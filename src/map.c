@@ -63,7 +63,7 @@ void processPersistentActors(unsigned char masterMapX, unsigned char masterMapY,
   unsigned short persistentActorX;
   unsigned char actorId;
 
-  persistentActorX = (destStart - backgroundMap) + (160 - 12);
+  persistentActorX = (destStart - backgroundMap) + (160 - 64);
   persistentActor = mapItems[getMasterMapXYOffset(masterMapX, masterMapY)];
   if (persistentActor == 0) {
     return;

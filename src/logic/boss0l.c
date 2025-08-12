@@ -1,6 +1,7 @@
 #include "boss0l.h"
 #include "../actors.h"
 #include "../map.h"
+#include "../gslgame.h"
 #include "ene2l.h"
 #include "tablel.h"
 
@@ -30,6 +31,7 @@ void bossLogicUpdate(int i) {
     } else {
       actorList[i].Status = STATUS_BOSS_SITTING;
     }
+    writeOnPrinterArea("BOSS KILLED     RIOT UNDER CONTROL");
     break;
 
   case STATUS_BOSS_DYING:

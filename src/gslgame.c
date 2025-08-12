@@ -424,7 +424,7 @@ void updatePrinterAreaIfStillWritting() {
     if (*currentPrinterTextCharacterToPrintPtr != ' ') {
       paintCharacter6x6AtAddrTransparent(
           printerAreaBuffer + (114 * (37 - 7)) + (currentPrinterCharacterX * 7),
-          *currentPrinterTextCharacterToPrintPtr, 114, fontb6x6);
+          *currentPrinterTextCharacterToPrintPtr, 114, font6x6);
     }
     currentPrinterCharacterX++;
     currentPrinterTextCharacterToPrintPtr++;

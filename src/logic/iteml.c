@@ -23,31 +23,39 @@ void itemLogicUpdate(int i) {
     switch (actorList[i].Parameter0) {
     case ITEMTYPE_BAZOOKA:
       updateAmmunition(10, actorList[i].Parameter0);
+      writeOnPrinterArea("BAZOOKA AMMO FOUND");
       break;
     case ITEMTYPE_GUN:
       updateAmmunition(40, actorList[i].Parameter0);
+      writeOnPrinterArea("YOU HAVE FOUND  40 BULLETS FOR YOUR GUN");
       break;
     case ITEMTYPE_MACHINEGUN: 
       updateAmmunition(50, actorList[i].Parameter0);
+      writeOnPrinterArea("YOUR MACHINE GUN IS FED WITH 50 EXTRA BULLETS");
       break;
     case ITEMTYPE_SHOTGUN:
       updateAmmunition(20, actorList[i].Parameter0);
+      writeOnPrinterArea("SHOTGUN AMMO STASH INCREASED");
       break;
     case ITEMTYPE_AIDKIT:
       actorList[protaActorIndex].Life = 1; // heal
       updateRequests |= 0x0040; // update injury bar
+      writeOnPrinterArea("HEALTH RESTORED DUE TO AID KIT");
     break;
     case ITEMTYPE_PURSE:
       addScore(50);
+      writeOnPrinterArea("PURSE FOUND AND SCORE INCREASED");
       break;
     case ITEMTYPE_ARMOR:
     //TODO: load from memory, and redraw on request , not from here
       bulletproofVest = loadBinaryFile("bin\\bulletPV.raw", 40 * 40);
       overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 149) + 32 + 269,
-                                      bulletproofVest, 40, 40, GAME_SCREEN_WIDTH + 64);     
+                                      bulletproofVest, 40, 40, GAME_SCREEN_WIDTH + 64);
+      writeOnPrinterArea("YOU HAVE GOT A  NEW BULLETPROOF VEST");     
       break;
     case ITEMTYPE_PLUNGER:
       addScore(40);
+      writeOnPrinterArea("PLUNGER FOUND   BUT NOT SURE    WHAT TO DO WITH THAT");
       break;
     }
     
