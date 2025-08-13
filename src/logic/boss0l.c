@@ -31,7 +31,6 @@ void bossLogicUpdate(int i) {
     } else {
       actorList[i].Status = STATUS_BOSS_SITTING;
     }
-    writeOnPrinterArea("BOSS KILLED     RIOT UNDER CONTROL");
     break;
 
   case STATUS_BOSS_DYING:
@@ -47,6 +46,7 @@ void bossLogicUpdate(int i) {
     actorList[bossIndex].SpriteId = ENEMY2_DYING_RIGHT_2;
     actorList[bossIndex].Status = STATUS_ENE2_DEAD;
     actorList[i].Id = 0;
+    writeOnPrinterArea("BOSS KILLED     RIOT IS UNDER   CONTROL");
     break;
   }
 }
