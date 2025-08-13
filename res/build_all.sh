@@ -33,6 +33,7 @@ python3 ../tools/getBitmap.py fontb.bmp
 python3 ../tools/getBitmap.py injuryBarEmpty.bmp
 python3 ../tools/getBitmap.py injuryBarFull.bmp
 python3 ../tools/getBitmap.py compass.bmp
+python3 ../tools/getBitmap.py x.bmp
 
 
 

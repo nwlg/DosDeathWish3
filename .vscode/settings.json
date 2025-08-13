@@ -33,7 +33,8 @@
         "dos.h": "c",
         "cmath": "c",
         "random": "c",
-        "iteml.h": "c"
+        "iteml.h": "c",
+        "ios": "c"
     },
     "C_Cpp.default.cStandard": "c89",
     "C_Cpp.codeAnalysis.clangTidy.enabled": false,

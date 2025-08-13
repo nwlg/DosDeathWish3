@@ -31,6 +31,7 @@ extern unsigned int score;
 extern unsigned int highScore;
 
 extern unsigned short ammunition[4]; // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
+extern unsigned char bossesKilledAtTheMoment;
 
 extern unsigned char debugKeyPressed;//TODO: remove
 

@@ -11,7 +11,8 @@
 #include <string.h>
 #include <time.h>
 
-void gameSubstatus_Game_Init() {
+void gameSubstatus_Game_Init()
+{
   lookAtDirection = INITIAL_LOOKAT;
   masterMapLocationX = INITIAL_MASTERMAPLOCATION_X;
   masterMapLocationY = INITIAL_MASTERMAPLOCATION_Y;
@@ -22,6 +23,7 @@ void gameSubstatus_Game_Init() {
   minimapLayersStatus = 0;
   score = 0;
   updateRequests = 0x0181;
+  bossesKilledAtTheMoment = 0;
 
   ammunition[0] = 10; // bazooka
   ammunition[1] = 40; // gun
@@ -35,14 +37,15 @@ void gameSubstatus_Game_Init() {
   injuryBarEmpty = loadBinaryFile("bin\\barEmpty.raw", 50 * 7);
   injuryBarFull = loadBinaryFile("bin\\barFull.raw", 50 * 7);
   compass = loadBinaryFile("bin\\compass.raw", 23 * 96);
+  xFace = loadBinaryFile("bin\\x.raw", 12 * 11);
 
   overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 135) + 32,
                                       dashboard, 320, 65, 384);
 
-  updateCompassOnScreen();                                      
-  //draw empty bar injurt                                      
-  overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 152) + 32 +83, injuryBarEmpty, 50, 7, 384);
-  
+  updateCompassOnScreen();
+  // draw empty bar injurt
+  overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 152) + 32 + 83, injuryBarEmpty, 50, 7, 384);
+
   // overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 149) + 32 +
   // 269,bulletproofVest, 40, 40, GAME_SCREEN_WIDTH + 64);
 
@@ -65,7 +68,8 @@ void gameSubstatus_Game_Init() {
 
 void gameSubstatus_Game_StartStage() { nextSubStatus(); }
 
-void gameSubstatus_Game_StartScreen() {
+void gameSubstatus_Game_StartScreen()
+{
   // printf("gameSubstatus_Game_StartStage1111: %u\n", printerAreaBuffer[114]);
   // waitForKeyPress();
   // delayALot();
@@ -92,8 +96,9 @@ void gameSubstatus_Game_StartScreen() {
 #     # #     #  #  #    ##    #       #     # #     # #
 #     # #     # ### #     #    ####### ####### ####### #
 */
-void gameSubstatus_Game_MainLoop() {
-  
+void gameSubstatus_Game_MainLoop()
+{
+
   initActorsSortByStreetXArray();
   sortAndGetNewActorsSortByStreetX();
 
@@ -108,7 +113,6 @@ void gameSubstatus_Game_MainLoop() {
 
   spawnActors();
   updatePrinterAreaIfStillWritting();
-
 }
 
 void gameSubstatus_Game_EndScreen() { nextSubStatus(); }
@@ -117,13 +121,16 @@ void gameSubstatus_Game_EndStage() { nextSubStatus(); }
 
 void gameSubstatus_Game_Exit() { nextStatus(); }
 
-void updateAllActors() {
+void updateAllActors()
+{
   int i;
   void (*updateFunction)(int i);
 
   potentiallyCatchable = 255;
-  for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
-    if (actorList[i].Id != 0) {
+  for (i = 0; i < MAX_NUMBER_ACTORS; i++)
+  {
+    if (actorList[i].Id != 0)
+    {
       updateFunction = actorList[i].LogicUpdate;
       updateFunction(i);
       updateActorLocationBasedOnSpeed(
@@ -137,25 +144,31 @@ void updateAllActors() {
   }
 }
 
-void potentiallyCatchableActorLogic(int i) {
+void potentiallyCatchableActorLogic(int i)
+{
   if ((potentiallyCatchable == 255) && (actorList[i].Id != 0) &&
-      (actorList[i].Life == 0)) {
+      (actorList[i].Life == 0))
+  {
     if ((actorList[i].Status != actorList[i].IAmHitStatus + 1) &&
         (actorList[i].Id != ACTOR_EXPLOSION_ID) &&
-        (actorList[i].CaughtByDoctor == 0)) {
+        (actorList[i].CaughtByDoctor == 0))
+    {
 
       potentiallyCatchable = i;
     }
   }
 }
 
-void paintSpritesOnScreenMemoryBuffer() {
+void paintSpritesOnScreenMemoryBuffer()
+{
   int i;
   void (*updateFunction)(int i);
 
-  for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
+  for (i = 0; i < MAX_NUMBER_ACTORS; i++)
+  {
     if ((actorList[i].Id != 0) && ((actorList[i].StatusFlags & 0x01) !=
-                                   0)) { // it's active and it's visible
+                                   0))
+    { // it's active and it's visible
       blitSpriteOnBuffer(
           frameBufferOnRam, spriteInfoList[actorList[i].SpriteId].src,
           (actorList[i].X.Xbytes.X +
@@ -169,24 +182,32 @@ void paintSpritesOnScreenMemoryBuffer() {
   }
 }
 
-void updateScrollLogic() {
+void updateScrollLogic()
+{
 
-  if (actorList[protaActorIndex].X.Xbytes.X < 160) {
+  if (actorList[protaActorIndex].X.Xbytes.X < 160)
+  {
     currentMapPivot = 0;
-  } else if (actorList[protaActorIndex].X.Xbytes.X > streetEndPixels) {
+  }
+  else if (actorList[protaActorIndex].X.Xbytes.X > streetEndPixels)
+  {
     currentMapPivot = streetEndPixels - 160;
-  } else {
+  }
+  else
+  {
     currentMapPivot = actorList[protaActorIndex].X.Xbytes.X - 160;
   }
 }
 
 // Updates protaWorldX || protaWorldY based on lookAtDirection & prota
 // SpeedXWord
-void updateProtaWorldLocation() {
+void updateProtaWorldLocation()
+{
   // based where Papa Cristobal is facing, alters X or Y
   // Warning! be aware we are adding or substracting SpeedXWord because is the
   // actor movement but it's not based on worlmap, it's based on current street
-  switch (lookAtDirection) {
+  switch (lookAtDirection)
+  {
   case LOOKAT_NORTH:
     // Positive X
     protaWorldX = protaWorldX +
@@ -213,7 +234,8 @@ void updateProtaWorldLocation() {
   }
 }
 
-void updateMasterMapLocation() {
+void updateMasterMapLocation()
+{
   unsigned char newX, newY;
   // find out where in the world is Papa Cristobal
   // X Y /320
@@ -221,17 +243,22 @@ void updateMasterMapLocation() {
       (unsigned char)((unsigned short)((protaWorldX >> 8) & 0x0000FFFF) / 320);
   newY =
       (unsigned char)((unsigned short)((protaWorldY >> 8) & 0x0000FFFF) / 320);
-  if (newX != masterMapLocationX || newY != masterMapLocationY) {
+  if (newX != masterMapLocationX || newY != masterMapLocationY)
+  {
     masterMapLocationX = newX;
     masterMapLocationY = newY;
     updateRequests = updateRequests | 0x0001;
   }
 
   // blinking prota on minimap
-  if ((ticks & 0x0F) == 0) {
-    if ((updateRequests & 0x02) == 0) {
+  if ((ticks & 0x0F) == 0)
+  {
+    if ((updateRequests & 0x02) == 0)
+    {
       updateRequests = updateRequests | 0x0002;
-    } else {
+    }
+    else
+    {
       updateRequests = updateRequests & 0xFFFD;
     }
     // updateRequests = (updateRequests & 0xfd) |
@@ -239,30 +266,37 @@ void updateMasterMapLocation() {
   }
 }
 
-void processUpdateRequest() {
+void processUpdateRequest()
+{
 
-  if ((updateRequests & 0x0001) != 0) {
+  if ((updateRequests & 0x0001) != 0)
+  {
     updateDetailMiniMapOnScreenByLookAtDirection();
     updateRequests = updateRequests & 0xFFFE; // clear bit0
   }
-  if ((updateRequests & 0x0002) != 0) {
+  if ((updateRequests & 0x0002) != 0)
+  {
     updateProtaBlinkOnMiniMap();
     updateRequests = updateRequests & 0xFFFD; // clear bit1
   }
-  if ((updateRequests & 0x0004) != 0) {
+  if ((updateRequests & 0x0004) != 0)
+  {
     lookAtDirection = (lookAtDirection + 1) & 0x0003; //+90
     gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
     updateRequests = updateRequests & 0xFFFB; // clear bit2
   }
-  if ((updateRequests & 0x0008) != 0) {
+  if ((updateRequests & 0x0008) != 0)
+  {
     lookAtDirection = (lookAtDirection - 1) & 0x0003; //-90
     gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
     updateRequests = updateRequests & 0xFFF7; // clear bit3
   }
-  if ((updateRequests & 0x0010) != 0) {               // enter door
+  if ((updateRequests & 0x0010) != 0)
+  {                                                   // enter door
     lookAtDirection = (lookAtDirection + 2) & 0x0003; // turns 180degrees
     gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
-    switch (lookAtDirection) {
+    switch (lookAtDirection)
+    {
     case LOOKAT_NORTH:
       // it was looking a door at South,
       protaWorldY =
@@ -287,15 +321,18 @@ void processUpdateRequest() {
     updateRequests = updateRequests & 0xFFEF; // clear bit4
   }
 
-  if ((updateRequests & 0x0040) != 0) { 
+  if ((updateRequests & 0x0040) != 0)
+  {
     drawInjuryBar(injuryBarFull, actorList[protaActorIndex].Life);
     updateRequests = updateRequests & 0xFFBF; // clear bit6
   }
-  if ((updateRequests & 0x0080) != 0) { 
+  if ((updateRequests & 0x0080) != 0)
+  {
     updateScoreOnDashboard();
     updateRequests = updateRequests & 0xFF7F; // clear bit7
   }
-  if ((updateRequests & 0x0100) != 0) { 
+  if ((updateRequests & 0x0100) != 0)
+  {
     updateAmmoOnDashboard();
     updateRequests = updateRequests & 0xFEFF; // clear bit7
   }
@@ -303,7 +340,8 @@ void processUpdateRequest() {
 }
 
 // lookAtDirection is already set!!!
-void getReadyProtaAtStreetLocationAndSetScreenScroll() {
+void getReadyProtaAtStreetLocationAndSetScreenScroll()
+{
   unsigned long temp;
   unsigned long offset;
 
@@ -316,7 +354,8 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll() {
 
   getReadyStreet();
 
-  switch (lookAtDirection) {
+  switch (lookAtDirection)
+  {
   case LOOKAT_NORTH:
     temp = (protaWorldX >> 8) & 0x0000FFFF;
     offset = (unsigned long)streetStart * 320; // streetStart must be X related
@@ -346,48 +385,59 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll() {
   }
 }
 
-void spawnActors() {
+void spawnActors()
+{
   unsigned char direction;
   int i;
 
   i = rand() % 300;
-  if (i < 2) {
+  if (i < 2)
+  {
     direction = ACTOR_LEFT + ((ticks >> 1) & 0x01); // 3 or 4
-    if (direction == ACTOR_LEFT) {
-      if (currentMapPivot < streetEndPixels - 160 - 32 - 32) {
+    if (direction == ACTOR_LEFT)
+    {
+      if (currentMapPivot < streetEndPixels - 160 - 32 - 32)
+      {
         addActor((rand() % 3) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y,
                  direction);
         if (actorList[potentiallyCatchable].CaughtByDoctor == 0 &&
-            potentiallyCatchable != 255) {
+            potentiallyCatchable != 255)
+        {
           addActor(ACTOR_DOCTOR_ID, currentMapPivot + 320, ACTOR_Y, direction);
         }
-        //addActor(ACTOR_OLDLADY_ID, currentMapPivot + 320, ACTOR_Y, direction);
-        //addActor((rand()%3) + ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y, direction);
+        // addActor(ACTOR_OLDLADY_ID, currentMapPivot + 320, ACTOR_Y, direction);
+        // addActor((rand()%3) + ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y, direction);
       }
-    } else {
-      if (currentMapPivot > 64) {
+    }
+    else
+    {
+      if (currentMapPivot > 64)
+      {
         // addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y,
         // direction);
-        addActor(ACTOR_OLDLADY_ID + (rand()%2), currentMapPivot - 0, ACTOR_Y, direction);
+        addActor(ACTOR_OLDLADY_ID + (rand() % 2), currentMapPivot - 0, ACTOR_Y, direction);
         if (actorList[potentiallyCatchable].CaughtByDoctor == 0 &&
-            potentiallyCatchable != 255) {
+            potentiallyCatchable != 255)
+        {
           addActor(ACTOR_DOCTOR_ID, currentMapPivot - 0, ACTOR_Y, direction);
         }
-        //addActor((rand()%3) + ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y, direction);
-        //addActor(ACTOR_BOSS0_ID, currentMapPivot - 0, ACTOR_Y, direction);
+        // addActor((rand()%3) + ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y, direction);
+        // addActor(ACTOR_BOSS0_ID, currentMapPivot - 0, ACTOR_Y, direction);
       }
     }
   }
 }
 
-void getReadyPrinterForNextOutput() {
+void getReadyPrinterForNextOutput()
+{
   currentPrinterAreaYStep = 0;
   currentPrinterCharacterX = 0;
   currentPrinterTextCharacterToPrintPtr = messageToPrintOutOnPrinter;
   updateRequests &= 0xFFDF; // 1101 1111 forces clean update request bit 5
 }
 
-void initPrinterArea() {
+void initPrinterArea()
+{
   printerAreaBuffer = (unsigned char *)malloc(114 * 38);
 
   memset(printerAreaBuffer, PRINTER_PAPER_COLOR, 114 * 38);
@@ -398,30 +448,38 @@ void initPrinterArea() {
                                       GAME_SCREEN_WIDTH + 64);
 }
 
-void writeOnPrinterArea(unsigned char *str) {
+void writeOnPrinterArea(unsigned char *str)
+{
 
-  if ((updateRequests & 0x0020) != 0) { // 5th bit
-    return;                           // printer busy, don't add more requests
+  if ((updateRequests & 0x0020) != 0)
+  {         // 5th bit
+    return; // printer busy, don't add more requests
   }
-  updateRequests |= 0x0020;                  // add request, set bit
+  updateRequests |= 0x0020;                // add request, set bit
   strcpy(messageToPrintOutOnPrinter, str); // store string to print out
 }
 
-void updatePrinterAreaIfStillWritting() {
-  if ((updateRequests & 0x0020) == 0) { // 5th bit
-    return;                           // printer is not in use
+void updatePrinterAreaIfStillWritting()
+{
+  if ((updateRequests & 0x0020) == 0)
+  {         // 5th bit
+    return; // printer is not in use
   }
 
   // we need to make room first 7 Y lines
-  if (currentPrinterAreaYStep != 7) { // if it's 7 means scrolling up is over
-                                      // move one line up the whole buffer
+  if (currentPrinterAreaYStep != 7)
+  { // if it's 7 means scrolling up is over
+    // move one line up the whole buffer
     memcpy(printerAreaBuffer, printerAreaBuffer + 114,
            114 * 37); // move up everything one line
     memset(printerAreaBuffer + (114 * 37), PRINTER_PAPER_COLOR,
            114); // fills last line with PRINTER_PAPER_COLOR
     currentPrinterAreaYStep++;
-  } else { // currentPrinterAreaYStep==7
-    if (*currentPrinterTextCharacterToPrintPtr != ' ') {
+  }
+  else
+  { // currentPrinterAreaYStep==7
+    if (*currentPrinterTextCharacterToPrintPtr != ' ')
+    {
       paintCharacter6x6AtAddrTransparent(
           printerAreaBuffer + (114 * (37 - 7)) + (currentPrinterCharacterX * 7),
           *currentPrinterTextCharacterToPrintPtr, 114, font6x6);
@@ -429,9 +487,12 @@ void updatePrinterAreaIfStillWritting() {
     currentPrinterCharacterX++;
     currentPrinterTextCharacterToPrintPtr++;
 
-    if (*currentPrinterTextCharacterToPrintPtr == 0) {
+    if (*currentPrinterTextCharacterToPrintPtr == 0)
+    {
       getReadyPrinterForNextOutput();
-    } else if ((currentPrinterCharacterX % 16) == 0) { // 16 characters max
+    }
+    else if ((currentPrinterCharacterX % 16) == 0)
+    { // 16 characters max
       currentPrinterAreaYStep = 0;
       currentPrinterCharacterX = 0;
     }
@@ -445,60 +506,104 @@ void updatePrinterAreaIfStillWritting() {
   // printString6x6(frameBufferOnRam + (384 * 160) + 44, "PAPA CRISTOBAL");
 }
 
-void updateScoreOnDashboard() {
+void updateScoreOnDashboard()
+{
   // Update the score display on the dashboard
   char scoreString[7];
 
   // Clear the previous score display
-    // Clean previous bars score & high score
-  overwriteBufferWithAnotherBufferExtClipped(frameBufferOnRam + (384 * (160-23)) + 32 + 89, injuryBarEmpty,50, HEIGHTBAR, GAME_SCREEN_WIDTH + 64, 27);
-  overwriteBufferWithAnotherBufferExtClipped(frameBufferOnRam + (384 * (160-23+8)) + 32 + 89, injuryBarEmpty,50, HEIGHTBAR, GAME_SCREEN_WIDTH + 64, 27);
+  // Clean previous bars score & high score
+  overwriteBufferWithAnotherBufferExtClipped(frameBufferOnRam + (384 * (160 - 23)) + 32 + 89, injuryBarEmpty, 50, HEIGHTBAR, GAME_SCREEN_WIDTH + 64, 27);
+  overwriteBufferWithAnotherBufferExtClipped(frameBufferOnRam + (384 * (160 - 23 + 8)) + 32 + 89, injuryBarEmpty, 50, HEIGHTBAR, GAME_SCREEN_WIDTH + 64, 27);
 
   sprintf(scoreString, "%04d", score);
-  printString6x6(frameBufferOnRam + (384 * (160-23)) + 32 + 89, scoreString, fontb6x6);
+  printString6x6(frameBufferOnRam + (384 * (160 - 23)) + 32 + 89, scoreString, fontb6x6);
   sprintf(scoreString, "%04d", highScore);
-  printString6x6(frameBufferOnRam + (384 * (160-23+8)) + 32 + 89, scoreString, fontb6x6);
+  printString6x6(frameBufferOnRam + (384 * (160 - 23 + 8)) + 32 + 89, scoreString, fontb6x6);
 }
 
-void addScore(int value) {
+void addScore(int value)
+{
   score += value;
-  if (highScore < score) {
+  if (highScore < score)
+  {
     highScore = score; // update high score
   }
   updateRequests |= 0x0080; // set bit7 to request score update on dashboard
 }
 
-void updateAmmoOnDashboard() {
+void updateAmmoOnDashboard()
+{
   char ammoString[4];
 
   // clean previous ammo copying from black scoreboard area
-  overwriteBufferWithAnotherBufferExtClipped(frameBufferOnRam + (384 * (160-23+8+35+2-3)) + 32 + 227, 
-  frameBufferOnRam + (384 * (160-23+8+35)) + 32 + 145,
-  GAME_SCREEN_WIDTH + 64, 6, GAME_SCREEN_WIDTH + 64, 20);
+  overwriteBufferWithAnotherBufferExtClipped(frameBufferOnRam + (384 * (160 - 23 + 8 + 35 + 2 - 3)) + 32 + 227,
+                                             frameBufferOnRam + (384 * (160 - 23 + 8 + 35)) + 32 + 145,
+                                             GAME_SCREEN_WIDTH + 64, 6, GAME_SCREEN_WIDTH + 64, 20);
   //
   sprintf(ammoString, "%03d", ammunition[currentSelectedWeapon]);
-  printString6x6(frameBufferOnRam + (384 * (160-23+8+35+2-3)) + 32 + 227, ammoString, fontb6x6);
-  
+  printString6x6(frameBufferOnRam + (384 * (160 - 23 + 8 + 35 + 2 - 3)) + 32 + 227, ammoString, fontb6x6);
 }
 
-void updateAmmunition(int value, unsigned char weapon) {
-  if (value < 0) {
-    if (ammunition[weapon] > 0) {
+void updateAmmunition(int value, unsigned char weapon)
+{
+  if (value < 0)
+  {
+    if (ammunition[weapon] > 0)
+    {
       ammunition[weapon] += value; // subtract (value it's negative)
-    } //else not enough amunition
-  } else {
-    if ((ammunition[weapon] + value)<1000) {}
+    } // else not enough amunition
+  }
+  else
+  {
+    if ((ammunition[weapon] + value) < 1000)
+    {
+    }
     ammunition[weapon] += value; // add
   }
   updateRequests |= 0x0100; // set bit8 to request ammunition update
 }
 
-void updateCompassOnScreen() {
+void updateCompassOnScreen()
+{
   unsigned char *compassPtr;
 
   compassPtr = compass + (lookAtDirection * 23 * 24);
 
   // overwrite compass on screen
-  overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * (160-23+8-5)) + 32 + 181,
+  overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * (160 - 23 + 8 - 5)) + 32 + 181,
                                       compassPtr, 23, 24, GAME_SCREEN_WIDTH + 64);
+}
+
+void updateBossesFaces()
+{
+
+  switch (bossesKilledAtTheMoment)
+  {
+  case 0:
+    return;
+    break;
+  case 1:
+    blitSpriteOnBuffer(frameBufferOnRam, xFace, 240, 136, 12, 11);
+    break;
+  case 2:
+    blitSpriteOnBuffer(frameBufferOnRam, xFace, 240 + 16, 136, 12, 11);
+    break;
+  case 3:
+    blitSpriteOnBuffer(frameBufferOnRam, xFace, 240 + 32, 136, 12, 11);
+    break;
+  case 4:
+    blitSpriteOnBuffer(frameBufferOnRam, xFace, 240, 136 + 18, 12, 11);
+    break;
+  case 5:
+    blitSpriteOnBuffer(frameBufferOnRam, xFace, 240 + 16, 136 + 18, 12, 11);
+    break;
+  case 6:
+    blitSpriteOnBuffer(frameBufferOnRam, xFace, 240 + 32, 136 + 18, 12, 11);
+    return;
+    break;
+  }
+
+  // overwriteBufferWithAnotherBufferExt(xSignDst,
+  //                                     xFace, 12, 11, GAME_SCREEN_WIDTH + 64);
 }

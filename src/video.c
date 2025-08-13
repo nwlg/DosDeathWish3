@@ -14,6 +14,7 @@ unsigned char *bulletproofVest;
 unsigned char *injuryBarEmpty;
 unsigned char *injuryBarFull;
 unsigned char *compass;
+unsigned char *xFace;
 unsigned char *weaponsOnDashboard;
 unsigned char *fullMiniMapBitmapOnRam;
 unsigned char *fullMiniMapBitmapOnRamMulticolor;

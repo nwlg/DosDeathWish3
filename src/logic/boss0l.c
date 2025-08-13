@@ -2,23 +2,28 @@
 #include "../actors.h"
 #include "../map.h"
 #include "../gslgame.h"
+#include "../glmain.h"
 #include "ene2l.h"
 #include "tablel.h"
 
-void bossLogicInit(int i) {
+void bossLogicInit(int i)
+{
   actorList[i].Status = STATUS_BOSS_SITTING;
   actorList[i].SpriteId = BOSS_SITTING_0;
   actorList[i].Counter1 = 0;
 }
 
-void bossLogicUpdate(int i) {
+void bossLogicUpdate(int i)
+{
   unsigned char bossTableIndex;
   unsigned char bossIndex;
 
-  switch (actorList[i].Status) {
+  switch (actorList[i].Status)
+  {
   case STATUS_BOSS_SITTING:
 
-    if (actorList[i].Counter1 == 1) {
+    if (actorList[i].Counter1 == 1)
+    {
       actorList[i].SpriteId = BOSS_IS_BEEN_SHOT_0;
     }
     break;
@@ -26,9 +31,12 @@ void bossLogicUpdate(int i) {
   case STATUS_BOSS_HAS_BEEN_SHOT:
     actorList[i].Counter1++;
     actorList[i].SpriteId = BOSS_IS_BEEN_SHOT_0;
-    if (actorList[i].Counter1 == 2) {
+    if (actorList[i].Counter1 == 2)
+    {
       actorList[i].Status = STATUS_BOSS_DYING;
-    } else {
+    }
+    else
+    {
       actorList[i].Status = STATUS_BOSS_SITTING;
     }
     break;
@@ -36,7 +44,7 @@ void bossLogicUpdate(int i) {
   case STATUS_BOSS_DYING:
     bossTableIndex = addActor(ACTOR_TABLE_ID, actorList[i].X.Xbytes.X,
                               actorList[i].Y.Ybytes.Y, actorList[i].Direction);
-    actorList[bossTableIndex].Status = STATUS_TABLE_BROKEN;    
+    actorList[bossTableIndex].Status = STATUS_TABLE_BROKEN;
     mapItems[getMasterMapXYOffset(
         actorList[i].actorMapX, // TODO: create constants for these IDs
         actorList[i].actorMapY)] =
@@ -47,6 +55,8 @@ void bossLogicUpdate(int i) {
     actorList[bossIndex].Status = STATUS_ENE2_DEAD;
     actorList[i].Id = 0;
     writeOnPrinterArea("BOSS KILLED     RIOT IS UNDER   CONTROL");
+    bossesKilledAtTheMoment++;
+    updateBossesFaces();
     break;
   }
 }

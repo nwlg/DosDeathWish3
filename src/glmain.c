@@ -49,6 +49,7 @@ unsigned int score;
 unsigned int highScore;
 
 unsigned short ammunition[4]; // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
+unsigned char bossesKilledAtTheMoment; // 0-6, 5 semibosses and 6 main boss
 
 unsigned char debugKeyPressed;//TODO: remove
 
