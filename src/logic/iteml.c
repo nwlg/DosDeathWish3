@@ -23,11 +23,11 @@ void itemLogicUpdate(int i) {
     switch (actorList[i].Parameter0) {
     case ITEMTYPE_BAZOOKA:
       updateAmmunition(10, actorList[i].Parameter0);
-      writeOnPrinterArea("BAZOOKA AMMO FOUND");
+      writeOnPrinterArea("BAZOOKA        AMMO FOUND");
       break;
     case ITEMTYPE_GUN:
       updateAmmunition(40, actorList[i].Parameter0);
-      writeOnPrinterArea("YOU HAVE FOUND  40 BULLETS FOR YOUR GUN");
+      writeOnPrinterArea("YOU HAVE FOUND  40 BULLETS FOR  YOUR GUN");
       break;
     case ITEMTYPE_MACHINEGUN: 
       updateAmmunition(50, actorList[i].Parameter0);
@@ -35,7 +35,7 @@ void itemLogicUpdate(int i) {
       break;
     case ITEMTYPE_SHOTGUN:
       updateAmmunition(20, actorList[i].Parameter0);
-      writeOnPrinterArea("SHOTGUN AMMO STASH INCREASED");
+      writeOnPrinterArea("SHOTGUN AMMO    STASH INCREASED");
       break;
     case ITEMTYPE_AIDKIT:
       actorList[protaActorIndex].Life = 1; // heal
