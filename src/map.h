@@ -37,6 +37,8 @@ extern unsigned char *mapKitchenLeftRightOpen;
 void initMapResources();
 void getReadyStreet();
 void initFirstTimeOnMemoryBitmapMiniMap();
+int paintDoorOnMiniMap(unsigned char doorsFlags, unsigned char dx,
+                            unsigned char dy, unsigned char defaultColor, int x, int y);
 void updateDetailMiniMapOnScreenByLookAtDirection();
 void updateProtaBlinkOnMiniMap();
 void reverse_memcpy(void *dst, const void *src, unsigned short n);

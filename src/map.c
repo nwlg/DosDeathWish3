@@ -4,8 +4,8 @@
 #include "logic/iteml.h"
 #include "main.h"
 #include "video.h"
-#include <string.h>
 #include <stdio.h>
+#include <string.h>
 
 unsigned char *masterMap;
 unsigned char
@@ -80,7 +80,7 @@ void processPersistentActors(unsigned char masterMapX, unsigned char masterMapY,
   case ITEMTYPE_ARMOR:
   case ITEMTYPE_PLUNGER:
     actorId = addActor(ACTOR_ITEM_ID, persistentActorX, ACTOR_Y + 18,
-             persistentActor);    
+                       persistentActor);
     break;
   case 8: // neat chair
     actorId = addActor(ACTOR_CHAIR_ID, persistentActorX, ACTOR_Y, 0);
@@ -104,14 +104,14 @@ void processPersistentActors(unsigned char masterMapX, unsigned char masterMapY,
     actorList[actorId].Status = 1; // broken chair
     break;
   case 15: // 15+1 neat semiboss
-    actorId = addActor(ACTOR_BOSS0_ID, persistentActorX, ACTOR_Y, 0);    
+    actorId = addActor(ACTOR_BOSS0_ID, persistentActorX, ACTOR_Y, 0);
     break;
 
-    // TODO: remove on production. This is just for debugging
-    default:
+  // TODO: remove on production. This is just for debugging
+  default:
     printf("default\n");
     printf("persistentActorX=%u persistentActor=%u\n", persistentActorX,
-         persistentActor);    
+           persistentActor);
     getchar();
   }
   actorList[actorId].actorMapX = masterMapX;
@@ -609,13 +609,15 @@ void resolveXYWest(unsigned char masterMapX, unsigned char masterMapY,
 }
 
 /*
-                    ######                              #####                                   
- ####  ###### ##### #     # ######   ##   #####  #   # #     # ##### #####  ###### ###### ##### 
-#    # #        #   #     # #       #  #  #    #  # #  #         #   #    # #      #        #   
-#      #####    #   ######  #####  #    # #    #   #    #####    #   #    # #####  #####    #   
-#  ### #        #   #   #   #      ###### #    #   #         #   #   #####  #      #        #   
-#    # #        #   #    #  #      #    # #    #   #   #     #   #   #   #  #      #        #   
- ####  ######   #   #     # ###### #    # #####    #    #####    #   #    # ###### ######   # 
+                    ######                              #####
+ ####  ###### ##### #     # ######   ##   #####  #   # #     # ##### #####
+###### ###### ##### #    # #        #   #     # #       #  #  #    #  # #  # #
+#    # #      #        # #      #####    #   ######  #####  #    # #    #   #
+#####    #   #    # #####  #####    # #  ### #        #   #   #   #      ######
+#    #   #         #   #   #####  #      #        # #    # #        #   #    #
+#      #    # #    #   #   #     #   #   #   #  #      #        #
+ ####  ######   #   #     # ###### #    # #####    #    #####    #   #    #
+###### ######   #
 */
 void getReadyStreet() {
   unsigned char tmpX;
@@ -627,8 +629,8 @@ void getReadyStreet() {
   unsigned char *destStart;
   unsigned char streetRoomLimiter;
 
-  memset(backgroundMap, 2, 320 * 9 * 128); //pedazo de error por aqui!
-  //memset(backgroundMap, 2, 9 * 320 * 200); // ERROR HORROR!!
+  memset(backgroundMap, 2, 320 * 9 * 128); // pedazo de error por aqui!
+  // memset(backgroundMap, 2, 9 * 320 * 200); // ERROR HORROR!!
 
   streetRoomLimiter =
       masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] &
@@ -758,6 +760,7 @@ void initFirstTimeOnMemoryBitmapMiniMap() {
   int v;
   unsigned char value;
   unsigned char multicolorValue;
+  unsigned char doorsFlags;
 
   // Clean full on-memory minimap bitmap
   memset(fullMiniMapBitmapOnRam, 0x01,
@@ -775,7 +778,10 @@ void initFirstTimeOnMemoryBitmapMiniMap() {
       // Obtener el valor del byte en masterMap
       value =
           masterMap[y * MASTER_MAP_WIDTH + x]; // TODO: optimize? probably not
+      doorsFlags = value & 0x0F;               // 4 bits for doors flags
 
+      multicolorValue = ((value & 0xc0) >> 6) +
+                        WHITE_COLOUR; // 0,1,2,3 + WHITE_COLOUR = white r g b
       // Copiar ese valor a un bloque de 4x4 en fullMiniMapBitmapOnRam
       for (dy = 0; dy < 4; dy++) {
         for (dx = 0; dx < 4; dx++) {
@@ -786,18 +792,59 @@ void initFirstTimeOnMemoryBitmapMiniMap() {
                                  u] =
               (value & 0xc0) == 0
                   ? WHITE_COLOUR
-                  : BLACK_COLOUR; // TODO: optimize? probably not
-                                  //  2 or 1 are colours
+                  : paintDoorOnMiniMap(doorsFlags, dx, dy, BLACK_COLOUR, x, y);
 
-          multicolorValue =
-              ((value & 0xc0) >> 6) +
-              WHITE_COLOUR; // 0,1,2,3 + WHITE_COLOUR = white r g b
           fullMiniMapBitmapOnRamMulticolor
-              [v * MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH + u] = multicolorValue;
+              [v * MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH + u] =
+                  (value & 0xc0) == 0
+                      ? WHITE_COLOUR
+                      : paintDoorOnMiniMap(doorsFlags, dx, dy, multicolorValue, x, y);
         }
       }
     }
   }
+}
+
+int paintDoorOnMiniMap(unsigned char doorsFlags, unsigned char dx,
+                       unsigned char dy, unsigned char defaultColor, int x, int y) {
+
+  //if defautColor is BLACK_COLOUR means we are painting minimap Exterior (from street POV)
+  // we don't want to paint interior doors!!!
+
+  // North Door
+  if ((doorsFlags & 0x01) != 0 && dy == 0 && (dx == 1 || dx == 2)) {
+    //return ORANGE_COLOUR; // North Door
+    if (defaultColor == BLACK_COLOUR && !((masterMap[((y-1) * MASTER_MAP_WIDTH) + x]) & 0xc0)==0){     
+      return BLACK_COLOUR;
+    } else {
+      return ORANGE_COLOUR;
+    } 
+  }
+  // South Door
+  if ((doorsFlags & 0x04) != 0 && dy == 3 && (dx == 1 || dx == 2)) {
+    if (defaultColor == BLACK_COLOUR && !((masterMap[((y+1) * MASTER_MAP_WIDTH) + x]) & 0xc0)==0){     
+      return BLACK_COLOUR;
+    } else {
+      return ORANGE_COLOUR;
+    }
+  }
+  // East Door
+  if ((doorsFlags & 0x02) != 0 && (dy == 1 || dy == 2) && (dx == 3)) {
+    if (defaultColor == BLACK_COLOUR && !((masterMap[((y) * MASTER_MAP_WIDTH) + x + 1]) & 0xc0)==0){     
+      return BLACK_COLOUR;
+    } else {
+      return ORANGE_COLOUR;
+    }
+  }
+  // West Door
+  if ((doorsFlags & 0x08) != 0 && (dy == 1 || dy == 2) && (dx == 0)) {
+    if (defaultColor == BLACK_COLOUR && !((masterMap[((y) * MASTER_MAP_WIDTH) + x - 1]) & 0xc0)==0){     
+      return BLACK_COLOUR;
+    } else {
+      return ORANGE_COLOUR;
+    }
+  }
+  return defaultColor; // no door
 }
 
 void updateDetailMiniMapOnScreenByLookAtDirection() {

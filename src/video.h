@@ -17,6 +17,8 @@
 #define RED_COLOUR      3
 #define GREEN_COLOUR    4
 #define BLUE_COLOUR     5
+#define ORANGE_COLOUR   6
+
 
 #define PRINTER_PAPER_COLOR 11
 
