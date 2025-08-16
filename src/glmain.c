@@ -115,6 +115,8 @@ void gameLogicIntro() {
 
   fullMiniMapBitmapOnRam = (unsigned char *)malloc(MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH*MINI_MAP_ONMEMORY_BITMAP_PIXELS_HEIGHT);
   fullMiniMapBitmapOnRamMulticolor = (unsigned char *)malloc(MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH*MINI_MAP_ONMEMORY_BITMAP_PIXELS_HEIGHT);
+  fullMiniMapBitmapItemsAndPersistentActors = (unsigned char *)malloc(MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH*MINI_MAP_ONMEMORY_BITMAP_PIXELS_HEIGHT);
+  onScreenMiniMapBitmapItemsAndBossesSprite = (unsigned char *)malloc(7*4*7*4);
   initFirstTimeOnMemoryBitmapMiniMap();
 
   initSound();

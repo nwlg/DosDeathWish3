@@ -18,6 +18,8 @@
 #define GREEN_COLOUR    4
 #define BLUE_COLOUR     5
 #define ORANGE_COLOUR   6
+#define YELLOW_COLOUR   7
+#define PURPLE_COLOUR   9
 
 
 #define PRINTER_PAPER_COLOR 11
@@ -35,6 +37,8 @@ extern unsigned char *xFace;
 extern unsigned char *weaponsOnDashboard;
 extern unsigned char *fullMiniMapBitmapOnRam;
 extern unsigned char *fullMiniMapBitmapOnRamMulticolor;
+extern unsigned char *fullMiniMapBitmapItemsAndPersistentActors;
+extern unsigned char *onScreenMiniMapBitmapItemsAndBossesSprite; // this guy has got transparent pixels (value 0x00)
 
 extern unsigned short currentMapPivot;
 extern unsigned char scrollDirection;       // 0 right , 1 left

@@ -5,7 +5,7 @@
 #define MASTER_MAP_WIDTH    24
 #define MASTER_MAP_HEIGHT   18
 
-#define MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH      26*4   //26=16+8+2
+#define MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH      26*4   //26=16+8+2 //104
 #define MINI_MAP_ONMEMORY_BITMAP_PIXELS_HEIGHT     22*4
 
 
@@ -37,13 +37,17 @@ extern unsigned char *mapKitchenLeftRightOpen;
 void initMapResources();
 void getReadyStreet();
 void initFirstTimeOnMemoryBitmapMiniMap();
+int paintItemOrBoss(unsigned char valueItemsMap, unsigned char dx,
+                       unsigned char dy);
 int paintDoorOnMiniMap(unsigned char doorsFlags, unsigned char dx,
                             unsigned char dy, unsigned char defaultColor, int x, int y);
 void updateDetailMiniMapOnScreenByLookAtDirection();
 void updateProtaBlinkOnMiniMap();
+void cleanItemOrBossFromFullMiniMapBitmapItemsAndPersistentActors(int actorIndex);
+void updateMinimapLayerItemsAndBosses();
 void reverse_memcpy(void *dst, const void *src, unsigned short n);
-void copy_rotated_map_portion_plus90(unsigned char *dest, unsigned char *src, int src_x, int src_y, int dest_x, int dest_y, int copy_width, int copy_height);
-void copy_rotated_map_portion_minus90(unsigned char *dest, unsigned char *src, int src_x, int src_y, int dest_x, int dest_y, int copy_width, int copy_height);
+void copy_rotated_map_portion_plus90(unsigned char *dest, unsigned char *src, int src_x, int src_y, int dest_x, int dest_y, int copy_width, int copy_height,int dest_width);
+void copy_rotated_map_portion_minus90(unsigned char *dest, unsigned char *src, int src_x, int src_y, int dest_x, int dest_y, int copy_width, int copy_height, int dest_width);
 void paint4x4SquareAtMiniMapXY(unsigned char column, unsigned char row, unsigned char color);
 
 #endif

@@ -18,6 +18,8 @@ unsigned char *xFace;
 unsigned char *weaponsOnDashboard;
 unsigned char *fullMiniMapBitmapOnRam;
 unsigned char *fullMiniMapBitmapOnRamMulticolor;
+unsigned char *fullMiniMapBitmapItemsAndPersistentActors;
+unsigned char *onScreenMiniMapBitmapItemsAndBossesSprite; // this guy has got transparent pixels (value 0x00)
 unsigned short currentMapPivot;
 unsigned char scrollDirection;
 

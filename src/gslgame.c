@@ -276,6 +276,7 @@ void processUpdateRequest()
   }
   if ((updateRequests & 0x0002) != 0)
   {
+    updateMinimapLayerItemsAndBosses();
     updateProtaBlinkOnMiniMap();
     updateRequests = updateRequests & 0xFFFD; // clear bit1
   }

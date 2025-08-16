@@ -57,6 +57,9 @@ void bossLogicUpdate(int i)
     writeOnPrinterArea("BOSS KILLED     RIOT IS UNDER   CONTROL");
     bossesKilledAtTheMoment++;
     updateBossesFaces();
+    cleanItemOrBossFromFullMiniMapBitmapItemsAndPersistentActors(i); // clean
+                                                                      // from
+                                                                      // fullMiniMapBitmapItemsAndPersistentActors
     break;
   }
 }
