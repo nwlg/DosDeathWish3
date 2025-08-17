@@ -97,7 +97,7 @@ void enemy2LogicUpdate(int i) {
     actorList[i].Status = STATUS_ENE2_HURT_0;
     actorList[i].Counter0 = ENE2_HURT_FRAMES * 2;
     actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
-                                ? ENEMY2_DYING_LEFT_0
+                                ? ENEMY2_DYING_RIGHT_0
                                 : ENEMY2_DYING_LEFT_0;
     break;
   // +1 hurt_start

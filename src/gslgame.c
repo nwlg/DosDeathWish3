@@ -386,12 +386,21 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll()
   }
 }
 
+
+/*
+ ####  #####    ##   #    # #    #   # #    ####  #####  ####  #####   ####  
+#      #    #  #  #  #    # ##   #  #   #  #    #   #   #    # #    # #      
+ ####  #    # #    # #    # # #  # #     # #        #   #    # #    #  ####  
+     # #####  ###### # ## # #  # # ####### #        #   #    # #####       # 
+#    # #      #    # ##  ## #   ## #     # #    #   #   #    # #   #  #    # 
+ ####  #      #    # #    # #    # #     #  ####    #    ####  #    #  ####  
+*/
 void spawnActors()
 {
   unsigned char direction;
   int i;
 
-  i = rand() % 300;
+  i = rand() % 200;
   if (i < 2)
   {
     direction = ACTOR_LEFT + ((ticks >> 1) & 0x01); // 3 or 4
@@ -399,7 +408,9 @@ void spawnActors()
     {
       if (currentMapPivot < streetEndPixels - 160 - 32 - 32)
       {
-        addActor((rand() % 3) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y,
+        // addActor((rand() % 6) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y,
+        //          direction);
+        addActor(ACTOR_ENEMY2_ID, currentMapPivot + 320, ACTOR_Y,
                  direction);
         if (actorList[potentiallyCatchable].CaughtByDoctor == 0 &&
             potentiallyCatchable != 255)
@@ -416,7 +427,8 @@ void spawnActors()
       {
         // addActor((rand()%3) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y,
         // direction);
-        addActor(ACTOR_OLDLADY_ID + (rand() % 2), currentMapPivot - 0, ACTOR_Y, direction);
+        // addActor((rand() % 6) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y, direction);
+        addActor(ACTOR_ENEMY2_ID, currentMapPivot - 0, ACTOR_Y, direction);
         if (actorList[potentiallyCatchable].CaughtByDoctor == 0 &&
             potentiallyCatchable != 255)
         {

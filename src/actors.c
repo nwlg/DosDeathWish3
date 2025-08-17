@@ -75,14 +75,10 @@ ActorInitDefault actorDefaultByType[15] = {
      &enemy1KillLogic, &enemy1UpdateScenesLogic}, // ACTOR_ENEMY1_ID
     {MILADY_WALKING_RIGHT_0, 10, 0x01, NO_STATUS ,&miladyLogicInit, &miladyLogicUpdate,
      &miladyKillLogic, &miladyUpdateScenesLogic}, // ACTOR_MILADY_ID
-    {ACTOR_EXPLOSION_DYING_RIGHT_0, 10, 0x01, NO_STATUS ,&explodingLogicInit, &explodingLogicUpdate,
-     &explodingKillLogic, &explodingUpdateScenesLogic}, // ACTOR_EXPLOSION_ID
     {OLDLADY_WALKING_RIGHT_0, 10, 0x01, STATUS_OLDLADY_HURT_START ,&oldladyLogicInit, &oldladyLogicUpdate,
      &oldladyKillLogic, &oldladyUpdateScenesLogic}, // ACTOR_OLDLADY_ID
     {ENEMY1_WALKING_RIGHT_0, 10, 0x01, STATUS_ENE2_HURT_START, &enemy2LogicInit, &enemy2LogicUpdate,
      &enemy2KillLogic, &enemy2UpdateScenesLogic}, // ACTOR_ENEMY2_ID
-    {DOCTOR_RUNNING_RIGHT_0, 10, 0x01, NO_STATUS, &doctorLogicInit, &doctorLogicUpdate,
-     &doctorKillLogic, &doctorUpdateScenesLogic}, // ACTOR_DOCTOR_ID
     {POLI_RUNNING_RIGHT_0, 10, 0x01, STATUS_POLI_HURT_0, &poliLogicInit, &poliLogicUpdate,
      &poliKillLogic, &poliUpdateScenesLogic}, // ACTOR_POLI_ID,
     {TELE_NEW_0, 10, 0x00, STATUS_TELE_BROKEN, &teleLogicInit, &teleLogicUpdate,
@@ -95,6 +91,10 @@ ActorInitDefault actorDefaultByType[15] = {
      &bossKillLogic, &bossUpdateScenesLogic}, // ACTOR_BOSS0_ID
     {ITEM_BAZOOKA_0, 10, 0x00, 0, &itemLogicInit, &itemLogicUpdate,
      &itemKillLogic, &itemUpdateScenesLogic}, // ACTOR_ITEM_ID
+    {ACTOR_EXPLOSION_DYING_RIGHT_0, 10, 0x01, NO_STATUS ,&explodingLogicInit, &explodingLogicUpdate,
+     &explodingKillLogic, &explodingUpdateScenesLogic}, // ACTOR_EXPLOSION_ID
+    {DOCTOR_RUNNING_RIGHT_0, 10, 0x01, NO_STATUS, &doctorLogicInit, &doctorLogicUpdate,
+     &doctorKillLogic, &doctorUpdateScenesLogic} // ACTOR_DOCTOR_ID
 };
 
 // HittableActors
@@ -104,16 +104,16 @@ unsigned char hittableActorsByActor[14 * 9] = {
     ACTOR_PROTA_ID, ACTOR_POLI_ID, 255, 255, 255, 255, 255, 255,255,                                                        // ACTOR_ENEMY0_ID
     ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID, 255, 255, 255, 255,255,                              // ACTOR_ENEMY1_ID
     255, 255, 255,255,255,255,255,255,255,                                                                              // ACTOR_MILADY_ID
-    255,255,255,255,255,255,255,255,255,                                                                              // ACTOR_EXPLOSION_ID
     ACTOR_ENEMY1_ID,255,255,255,255,255,255,255,255,                                                                   // ACTOR_OLDLADY_ID
     ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID,255,255,255,255,255,                                // ACTOR_ENEMY2_ID
-    255,255,255,255, 255,255,255,255,255,                                                                              // ACTOR_DOCTOR_ID
     ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID,255,255,255,255,255,255,                                            // ACTOR_POLI_ID
     255, 255, 255, 255, 255,255,255,255,255,                                                                              // ACTOR_TELE_ID
     255, 255, 255, 255, 255,255,255,255,255,                                                                              // ACTOR_CHAIR_ID
     255, 255, 255, 255, 255,255,255,255,255,                                                                             // ACTOR_TABLE_ID
-    255, 255, 255, 255, 255,255,255,255,255,
-    255, 255, 255, 255, 255,255,255,255,255                                                                            //ACTOR_BOSS0_ID
+    255, 255, 255, 255, 255,255,255,255,255,                                                                           // ACTOR_BOSS0_ID                        
+    255, 255, 255, 255, 255,255,255,255,255,                                                                          // ACTOR_ITEM_ID  
+    255,255,255,255,255,255,255,255,255,                                                                              // ACTOR_EXPLOSION_ID
+    255,255,255,255, 255,255,255,255,255                                                                              // ACTOR_DOCTOR_ID
   }; 
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {

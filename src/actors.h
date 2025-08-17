@@ -12,8 +12,7 @@ void actorSetSpeedX(int actorIndex, signed short speedX);
 
 void actorSetSpeedY(int actorIndex, signed short speedY);
 
-void actorSetSpeed(int actorIndex, signed short speedX,
-                   signed short speedY);
+void actorSetSpeed(int actorIndex, signed short speedX, signed short speedY);
 
 void updateActorLocationBasedOnSpeed(int actorIndex);
 
@@ -23,25 +22,26 @@ void discardActorNotInboundsAndUpdateIsVisibleFlag(int actorIndex);
 
 unsigned char checkIfActorIsAboutToLeaveStreet(int actorIndex);
 
-unsigned char checkIfActorIsAboutToLeaveStreetOffset(int actorIndex, int offset);
+unsigned char checkIfActorIsAboutToLeaveStreetOffset(int actorIndex,
+                                                     int offset);
 
 void turnActorDirection(int actorIndex);
 
 unsigned char getNextHittableActorIndex(int actorIndex);
 unsigned char getNextHittableActorIndexForBazooka(int actorIndex);
 
-unsigned char checkHittableActorsAtActorsSortByStreetX(int indexAtActorsSortByStreetX, int actorIndex);
+unsigned char
+checkHittableActorsAtActorsSortByStreetX(int indexAtActorsSortByStreetX,
+                                         int actorIndex);
 
 #define MAX_NUMBER_ACTORS 20
 
 extern const unsigned char COUNTER_DESINTEGRATION_BODY;
 extern const unsigned char COUNTER_INIT_DESINTEGRATION_BODY;
 
-
-
 typedef struct {
-  signed char centerOffsetX;  // offset from actorCenter
-  signed char centerOffsetY;  // offset from actorCenter
+  signed char centerOffsetX; // offset from actorCenter
+  signed char centerOffsetY; // offset from actorCenter
   unsigned char radiusX;
   unsigned char radiusY;
 } CollisionBoxInfo;
@@ -49,11 +49,13 @@ typedef struct {
   unsigned char width;
   unsigned char height;
   unsigned char *src;
-  signed char centerOffsetX;  // this is just for painting purposes, sprite is painted from left top corner
-  signed char centerOffsetY;  // this is just for painting purposes, sprite is painted from left top corner
-  CollisionBoxInfo *collisionInfo;  // just for collision purposes. It will be used along actor center x,y
+  signed char centerOffsetX; // this is just for painting purposes, sprite is
+                             // painted from left top corner
+  signed char centerOffsetY; // this is just for painting purposes, sprite is
+                             // painted from left top corner
+  CollisionBoxInfo *collisionInfo; // just for collision purposes. It will be
+                                   // used along actor center x,y
 } SpriteInfo;
-
 
 typedef struct {
   unsigned char SpriteId;
@@ -67,7 +69,7 @@ typedef struct {
 } ActorInitDefault;
 
 typedef struct {
-  unsigned char Id;   // 0 means disabled
+  unsigned char Id; // 0 means disabled
   unsigned char Status;
   union {
     unsigned short Yword; // Acceso como un word (16 bits)
@@ -83,10 +85,11 @@ typedef struct {
       unsigned short X;   // Word bajo (o alto, según endianness)
     } Xbytes;             // Acceso como bytes individuales
   } X;
-/*
-Xdec está en X3bytes[0].
-X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más significativo).
-*/
+  /*
+  Xdec está en X3bytes[0].
+  X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más
+  significativo).
+  */
 
   unsigned char Moving;
 
@@ -95,36 +98,38 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
     struct {
       unsigned char SpeedYdec; // Byte alto (o bajo, según endianness)
       unsigned char SpeedY;    // Byte bajo (o alto, según endianness)
-    } Ybytes;             // Acceso como bytes individuales
+    } Ybytes;                  // Acceso como bytes individuales
   } SpeedY;
   union {
     signed short SpeedXWord; // Acceso como un word (16 bits)
     struct {
       unsigned char SpeedXdec; // Byte alto (o bajo, según endianness)
       unsigned char SpeedX;    // Byte bajo (o alto, según endianness)
-    } Xbytes;             // Acceso como bytes individuales
+    } Xbytes;                  // Acceso como bytes individuales
   } SpeedX;
-
 
   unsigned char SpriteId;
   unsigned char AnimCnt;
-  unsigned char Life;         // 0=Kill the actor
-  unsigned char ControlCfg;   //if set 
-                              //bit 0->Actor destroyed out of screen limits 
-  unsigned char StatusFlags;  //MUST BE READONLY. If set
-                              //bit 0 -> Actor is visible on screen
+  unsigned char Life;       // 0=Kill the actor
+  unsigned char ControlCfg; // if set
+                            // bit 0->Actor destroyed out of screen limits
+  unsigned char StatusFlags; // MUST BE READONLY. If set
+                             // bit 0 -> Actor is visible on screen
 
-  unsigned char Direction;    // 1=Up, 2=Down, 3=Left, 4=Right
-  unsigned char Parameter0;   // Passed on creation
+  unsigned char Direction;  // 1=Up, 2=Down, 3=Left, 4=Right
+  unsigned char Parameter0; // Passed on creation
   unsigned char Counter0;
   unsigned char Counter1;
-  unsigned short Counter2;  //word counter
-  unsigned short Counter3;  //word counter
+  unsigned short Counter2; // word counter
+  unsigned short Counter3; // word counter
   unsigned char actorMapX; // to store map coords, just for persistent actors
-  unsigned char actorMapY;  // to store map coords, just for persistent actors
-  unsigned char CaughtByDoctor; //The actor has been caught by the doctor when he was injured, 0 - no caught, 1 - caught
-  unsigned char IndexAtActorsSortByStreetX; // actorsSortByStreetX sorted , so index indicates where this actor is located on the street
-  unsigned char HittableActors[9]; //255 means empty
+  unsigned char actorMapY; // to store map coords, just for persistent actors
+  unsigned char CaughtByDoctor; // The actor has been caught by the doctor when
+                                // he was injured, 0 - no caught, 1 - caught
+  unsigned char IndexAtActorsSortByStreetX; // actorsSortByStreetX sorted , so
+                                            // index indicates where this actor
+                                            // is located on the street
+  unsigned char HittableActors[9];          // 255 means empty
   unsigned char IAmHitStatus;
   void (*LogicInit)(int i);
   void (*LogicUpdate)(int i);
@@ -132,16 +137,17 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
   void (*UpdateScenes)(int i);
 } Actor;
 
-
-
 /*
- #####  ######  ######  ### ####### #######     #####   #####  ####### #     # #######  #####  
-#     # #     # #     #  #     #    #          #     # #     # #       ##    # #       #     # 
-#       #     # #     #  #     #    #          #       #       #       # #   # #       #       
- #####  ######  ######   #     #    #####       #####  #       #####   #  #  # #####    #####  
-      # #       #   #    #     #    #                # #       #       #   # # #             # 
-#     # #       #    #   #     #    #          #     # #     # #       #    ## #       #     # 
- #####  #       #     # ###    #    #######     #####   #####  ####### #     # #######  #####
+ #####  ######  ######  ### ####### #######     #####   #####  ####### #     #
+#######  ##### #     # #     # #     #  #     #    #          #     # #     # #
+##    # #       #     # #       #     # #     #  #     #    #          #       #
+#       # #   # #       #
+ #####  ######  ######   #     #    #####       #####  #       #####   #  #  #
+#####    ##### # #       #   #    #     #    #                # #       # #   #
+# #             # #     # #       #    #   #     #    #          #     # #     #
+#       #    ## #       #     #
+ #####  #       #     # ###    #    #######     #####   #####  ####### #     #
+#######  #####
 */
 #define PROTA_STILL_LEFT 0
 #define PROTA_RUN_LEFT_0 1
@@ -267,21 +273,20 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 #define PROTA_SHOOTING_BAZOOKA_RIGHT_1 108
 #define PROTA_SHOOTING_BAZOOKA_RIGHT_2 109
 
-#define ACTOR_EXPLOSION_DYING_LEFT_0  110
-#define ACTOR_EXPLOSION_DYING_LEFT_1  111
-#define ACTOR_EXPLOSION_DYING_LEFT_2  112
-#define ACTOR_EXPLOSION_DYING_LEFT_3  113
-#define ACTOR_EXPLOSION_DYING_LEFT_4  114
-#define ACTOR_EXPLOSION_DYING_LEFT_5  115
-#define ACTOR_EXPLOSION_DYING_LEFT_6  116
-#define ACTOR_EXPLOSION_DYING_RIGHT_0  117
-#define ACTOR_EXPLOSION_DYING_RIGHT_1  118
-#define ACTOR_EXPLOSION_DYING_RIGHT_2  119
-#define ACTOR_EXPLOSION_DYING_RIGHT_3  120
-#define ACTOR_EXPLOSION_DYING_RIGHT_4  121
-#define ACTOR_EXPLOSION_DYING_RIGHT_5  122
-#define ACTOR_EXPLOSION_DYING_RIGHT_6  123
-
+#define ACTOR_EXPLOSION_DYING_LEFT_0 110
+#define ACTOR_EXPLOSION_DYING_LEFT_1 111
+#define ACTOR_EXPLOSION_DYING_LEFT_2 112
+#define ACTOR_EXPLOSION_DYING_LEFT_3 113
+#define ACTOR_EXPLOSION_DYING_LEFT_4 114
+#define ACTOR_EXPLOSION_DYING_LEFT_5 115
+#define ACTOR_EXPLOSION_DYING_LEFT_6 116
+#define ACTOR_EXPLOSION_DYING_RIGHT_0 117
+#define ACTOR_EXPLOSION_DYING_RIGHT_1 118
+#define ACTOR_EXPLOSION_DYING_RIGHT_2 119
+#define ACTOR_EXPLOSION_DYING_RIGHT_3 120
+#define ACTOR_EXPLOSION_DYING_RIGHT_4 121
+#define ACTOR_EXPLOSION_DYING_RIGHT_5 122
+#define ACTOR_EXPLOSION_DYING_RIGHT_6 123
 
 #define PROTA_SHOOTING_MACHINEGUN_LEFT_0 124
 #define PROTA_SHOOTING_MACHINEGUN_RIGHT_0 125
@@ -423,37 +428,31 @@ X está en X3bytes[1] (byte menos significativo) y X3bytes[2] (byte más signifi
 
 /// END SPRITE SCENES -----------------------
 
-
-
-
-
-
 // Directions 0=Left, 1=Right
 #define ACTOR_LEFT 0
 #define ACTOR_RIGHT 1
 
-#define ACTOR_PROTA_ID      1
-#define ACTOR_ENEMY0_ID     2
-#define ACTOR_ENEMY1_ID     3
-#define ACTOR_MILADY_ID     4
-#define ACTOR_EXPLOSION_ID  5
-#define ACTOR_OLDLADY_ID    6
-#define ACTOR_ENEMY2_ID     7
-#define ACTOR_DOCTOR_ID     8
-#define ACTOR_POLI_ID       9
-#define ACTOR_TELE_ID       10
-#define ACTOR_CHAIR_ID       11
-#define ACTOR_TABLE_ID       12
-#define ACTOR_BOSS0_ID       13
-#define ACTOR_ITEM_ID        14
+#define ACTOR_PROTA_ID 1
+#define ACTOR_ENEMY0_ID 2
+#define ACTOR_ENEMY1_ID 3
+#define ACTOR_MILADY_ID 4
+#define ACTOR_OLDLADY_ID 5
+#define ACTOR_ENEMY2_ID 6
+#define ACTOR_POLI_ID 7
+#define ACTOR_TELE_ID 8
+#define ACTOR_CHAIR_ID 9
+#define ACTOR_TABLE_ID 10
+#define ACTOR_BOSS0_ID 11
+#define ACTOR_ITEM_ID 12
+#define ACTOR_EXPLOSION_ID 13
+#define ACTOR_DOCTOR_ID 14
 
 #define NO_STATUS 0
 #define GENERIC_BAU_STATUS 0
 
-
-#define NUMBER_OF_SPRITE_SCENES   242+4
-#define ACTOR_LOWER_STREET_MIN    32+8
-#define ACTOR_UPPER_STREET_MAX    64+32+16
+#define NUMBER_OF_SPRITE_SCENES 242 + 4
+#define ACTOR_LOWER_STREET_MIN 32 + 8
+#define ACTOR_UPPER_STREET_MAX 64 + 32 + 16
 
 extern Actor actorList[MAX_NUMBER_ACTORS];
 extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
