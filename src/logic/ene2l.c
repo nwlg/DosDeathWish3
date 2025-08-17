@@ -35,9 +35,10 @@ void enemy2LogicUpdate(int i) {
     }
     else
     {
-      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
-                                  ? ENEMY2_DYING_RIGHT_2
-                                  : ENEMY2_DYING_LEFT_2;
+      actorList[i].Id = 0;
+      // actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
+      //                             ? ENEMY2_DYING_RIGHT_2
+      //                             : ENEMY2_DYING_LEFT_2;
     }
   }
 

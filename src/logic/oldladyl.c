@@ -46,9 +46,10 @@ void oldladyLogicUpdate(int i)
     }
     else
     {
-      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
-                                  ? OLDLADY_DYING_RIGHT_1
-                                  : OLDLADY_DYING_LEFT_1;
+      actorList[i].Id = 0;
+      // actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
+      //                             ? OLDLADY_DYING_RIGHT_1
+      //                             : OLDLADY_DYING_LEFT_1;
     }
 
     actorList[i].Counter1 = actorList[i].Direction;

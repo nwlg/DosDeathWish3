@@ -361,44 +361,27 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll() {
 void spawnActors() {
   unsigned char direction;
   int i;
-
+  
+  direction = ACTOR_LEFT + ((ticks >> 1) & 0x01); // 3 or 4
   i = rand() % 200;
   if (i < 2) {
-    direction = ACTOR_LEFT + ((ticks >> 1) & 0x01); // 3 or 4
     if (direction == ACTOR_LEFT) {
       if (currentMapPivot < streetEndPixels - 160 - 32 - 32) {
         addActor((rand() % 6) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y,
                  direction);
-        // addActor(ACTOR_ENEMY2_ID, currentMapPivot + 320, ACTOR_Y, direction);
-        //  if (potentiallyCatchable != 255 &&
-        //  actorList[potentiallyCatchable].CaughtByDoctor == 0)
-        //  {
-        //    addActor(ACTOR_DOCTOR_ID, currentMapPivot + 320, ACTOR_Y,
-        //    direction);
-        //  }
-        //  addActor(ACTOR_OLDLADY_ID, currentMapPivot + 320, ACTOR_Y,
-        //  direction); addActor((rand()%3) + ACTOR_TELE_ID, currentMapPivot -
-        //  0, ACTOR_Y, direction);
       }
     } else {
       if (currentMapPivot > 64) {
-        // addActor((rand() % 3) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y,
-        //          direction);
         addActor((rand() % 6) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y,
                  direction);
-        // addActor(ACTOR_ENEMY2_ID, currentMapPivot - 0, ACTOR_Y, direction);
-        //  if (potentiallyCatchable != 255 &&
-        //  actorList[potentiallyCatchable].CaughtByDoctor == 0)
-        //  {
-        //    addActor(ACTOR_DOCTOR_ID, currentMapPivot - 0, ACTOR_Y,
-        //    direction);
-        //  }
-        //  addActor((rand()%3) + ACTOR_TELE_ID, currentMapPivot - 0, ACTOR_Y,
-        //  direction); addActor(ACTOR_BOSS0_ID, currentMapPivot - 0, ACTOR_Y,
-        //  direction);
       }
     }
   }
+
+  if ((rand() % 300)>2){
+    return;
+  }
+
   if (potentiallyCatchable != 255 &&
       actorList[potentiallyCatchable].CaughtByDoctor == DOCTOR_PATIENT_AVAILABLE_TO_BE_SAVED) {
     if ((direction == ACTOR_LEFT) &&

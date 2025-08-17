@@ -41,9 +41,10 @@ void poliLogicUpdate(int i)
     }
     else
     {
-      actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
-                                  ? POLI_DYING_RIGHT_2
-                                  : POLI_DYING_LEFT_2;
+      actorList[i].Id = 0;
+      // actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
+      //                             ? POLI_DYING_RIGHT_2
+      //                             : POLI_DYING_LEFT_2;
     }
   }
 

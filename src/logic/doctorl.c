@@ -30,8 +30,9 @@ void doctorLogicInit(int i) {
 void doctorLogicUpdate(int i) {
 
   if (checkIfActorIsAboutToLeaveStreet(i) == 1) {
-    turnActorDirection(i);
-    doctorUpdateScenesLogicCore(i);
+    actorList[i].Id = 0;
+    // turnActorDirection(i);
+    // doctorUpdateScenesLogicCore(i);
   }
 
   switch (actorList[i].Status) {
@@ -43,7 +44,7 @@ void doctorLogicUpdate(int i) {
          0)) // Is the actor potentiallyCatchable is still available?
     {
       actorList[actorList[i].Counter1].Counter2 =
-          COUNTER_DESINTEGRATION_BODY; // Extra time so that the body doesn't
+          COUNTER_DESINTEGRATION_BODY+50; // Extra time so that the body doesn't
                                        // disintigrate during the course of
                                        // piking it up
       // let's check if the actor to be rescued is close enough to be rescued
