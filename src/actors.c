@@ -508,7 +508,7 @@ unsigned char addActor(unsigned char actorType, unsigned short X,
   actorList[i].SpeedX.SpeedXWord = 0;
   actorList[i].SpeedY.SpeedYWord = 0;
   actorList[i].Parameter0 = Parameter0;
-  actorList[i].CaughtByDoctor = 0;
+  actorList[i].CaughtByDoctor = DOCTOR_PATIENT_AVAILABLE_TO_BE_SAVED;
   actorList[i].ControlCfg = actorDefaultByType[actorType].ControlCfg;
   actorList[i].StatusFlags = 0;                                       // invisible by default until engine updates this
   actorList[i].KillLogic = actorDefaultByType[actorType].KillLogic;

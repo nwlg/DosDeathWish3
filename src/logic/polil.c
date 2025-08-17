@@ -1,6 +1,7 @@
 #include "ene0l.h"
 #include "protal.h"
 #include "polil.h"
+#include "doctorl.h"
 #include "../glmain.h"
 #include "../actors.h"
 #include "../main.h"
@@ -166,7 +167,7 @@ void poliLogicUpdate(int i)
     if(actorList[i].Counter2 == 0){
       actorList[i].Status = STATUS_POLI_DESINTEGRATION_BODY_1;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? POLI_DYING_RIGHT_3 : POLI_DYING_LEFT_3;
-      actorList[i].CaughtByDoctor = 1;
+      actorList[i].CaughtByDoctor = DOCTOR_PATIENT_DEINTEGRATING;
       actorList[i].Counter2 = COUNTER_INIT_DESINTEGRATION_BODY;
     }
     break;

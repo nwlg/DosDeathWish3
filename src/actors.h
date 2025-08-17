@@ -125,7 +125,7 @@ typedef struct {
   unsigned char actorMapX; // to store map coords, just for persistent actors
   unsigned char actorMapY; // to store map coords, just for persistent actors
   unsigned char CaughtByDoctor; // The actor has been caught by the doctor when
-                                // he was injured, 0 - no caught, 1 - caught
+                                // he was injured, 0 - no caught, 1 - caught , 255 - deintegrated
   unsigned char IndexAtActorsSortByStreetX; // actorsSortByStreetX sorted , so
                                             // index indicates where this actor
                                             // is located on the street

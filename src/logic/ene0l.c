@@ -1,5 +1,6 @@
 #include "ene0l.h"
 #include "protal.h"
+#include "doctorl.h"
 #include "../glmain.h"
 #include "../actors.h"
 #include "../main.h"
@@ -167,7 +168,7 @@ void enemy0LogicUpdate(int i)
     if(actorList[i].Counter2 == 0){
       actorList[i].Status = STATUS_ENE0_DESINTEGRATION_BODY_1;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? ENEMY0_DYING_RIGHT_3 : ENEMY0_DYING_LEFT_3;
-      actorList[i].CaughtByDoctor = 1;
+      actorList[i].CaughtByDoctor = DOCTOR_PATIENT_DEINTEGRATING;
       actorList[i].Counter2 = COUNTER_INIT_DESINTEGRATION_BODY;
     }
     break;

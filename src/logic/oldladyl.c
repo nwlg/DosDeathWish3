@@ -1,4 +1,5 @@
 #include "oldladyl.h"
+#include "doctorl.h"
 #include "../actors.h"
 #include "../main.h"
 #include "ene2l.h"
@@ -277,7 +278,7 @@ void oldladyLogicUpdate(int i)
     if(actorList[i].Counter3 == 0){
       actorList[i].Status = STATUS_OLDLADY_DESINTEGRATION_BODY_1;
       actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? OLDLADY_DYING_RIGHT_2 : OLDLADY_DYING_LEFT_2;
-      actorList[i].CaughtByDoctor = 1;
+      actorList[i].CaughtByDoctor = DOCTOR_PATIENT_DEINTEGRATING;
       actorList[i].Counter3 = COUNTER_INIT_DESINTEGRATION_BODY;
     }
     break;

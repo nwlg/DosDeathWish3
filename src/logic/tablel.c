@@ -1,6 +1,7 @@
 #include "tablel.h"
 #include "../actors.h"
 #include "../map.h"
+#include "doctorl.h"
 
 void tableLogicInit(int i) {
 
@@ -20,7 +21,7 @@ void tableLogicUpdate(int i) {
     actorList[i].SpriteId = TABLE_BROKEN_0;
     actorList[i].Life = 0;
     actorList[i].CaughtByDoctor =
-        1; // We prevent it from being collected by the doctor when destroyed
+        DOCTOR_PATIENT_NOT_AVAILABLE_TO_BE_SAVED; // We prevent it from being collected by the doctor when destroyed
     mapItems[getMasterMapXYOffset(
         actorList[i].actorMapX, // TODO: create constants for these IDs
         actorList[i].actorMapY)] =

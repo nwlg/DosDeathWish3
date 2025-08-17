@@ -15,7 +15,8 @@ void doctorLogicInit(int i) {
   actorList[i].Direction = actorList[i].Parameter0;
   actorList[i].Status = STATUS_DOCTOR_RUNNING;
   actorList[i].Counter1 = potentiallyCatchable;
-  actorList[potentiallyCatchable].CaughtByDoctor = 1; // This one is taken!!!
+  actorList[potentiallyCatchable].CaughtByDoctor =
+      DOCTOR_PATIENT_NOT_AVAILABLE_TO_BE_SAVED; // This one is taken!!!
 
   if (actorList[i].Direction == ACTOR_RIGHT) {
     actorList[i].SpriteId = DOCTOR_RUNNING_RIGHT_0;
@@ -36,9 +37,15 @@ void doctorLogicUpdate(int i) {
   switch (actorList[i].Status) {
   case STATUS_DOCTOR_RUNNING:
     // First keep checking if actor to be rescued is still active!!
-    if (actorList[actorList[i].Counter1].Id != 0) // what happens if the actor to be rescued is still available?
+    if ((actorList[actorList[i].Counter1].Id != 0) 
+        && (actorList[actorList[i].Counter1].CaughtByDoctor == DOCTOR_PATIENT_NOT_AVAILABLE_TO_BE_SAVED) 
+        && (actorList[actorList[i].Counter1].Life ==
+         0)) // Is the actor potentiallyCatchable is still available?
     {
-      actorList[actorList[i].Counter1].Counter2 = COUNTER_DESINTEGRATION_BODY; //Extra time so that the body doesn't disintigrate during the course of piking it up
+      actorList[actorList[i].Counter1].Counter2 =
+          COUNTER_DESINTEGRATION_BODY; // Extra time so that the body doesn't
+                                       // disintigrate during the course of
+                                       // piking it up
       // let's check if the actor to be rescued is close enough to be rescued
       if (getActorsDistanceAbs(i, actorList[i].Counter1) <
           DOCTOR_CATCHING_DISTANCE) {
@@ -47,7 +54,7 @@ void doctorLogicUpdate(int i) {
             .Status++; // actor being rescued jumps to next status, and them
                        // will be on that status until being exited from screen
                        // edge
-        actorList[actorList[i].Counter1].Moving = 1; // move               
+        actorList[actorList[i].Counter1].Moving = 1; // move
         if (actorList[i].Direction == ACTOR_RIGHT) {
           actorSetSpeedX(actorList[i].Counter1, -DOCTOR_SPEED);
           actorSetSpeedX(i, -DOCTOR_SPEED);

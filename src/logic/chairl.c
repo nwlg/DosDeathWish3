@@ -1,4 +1,5 @@
 #include "chairl.h"
+#include "doctorl.h"
 #include "../actors.h"
 #include "../map.h"
 
@@ -19,7 +20,7 @@ void chairLogicUpdate(int i) {
 
     actorList[i].SpriteId = CHAIR_BROKEN_0;
     actorList[i].Life = 0;
-    actorList[i].CaughtByDoctor = 1;
+    actorList[i].CaughtByDoctor = DOCTOR_PATIENT_NOT_AVAILABLE_TO_BE_SAVED;
     // update from mapItems
     mapItems[getMasterMapXYOffset(
         actorList[i].actorMapX, // TODO: create constants for these IDs
