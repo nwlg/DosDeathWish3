@@ -1,0 +1,117 @@
+Main Menu
+Smart load
+Snapshot
+Machine
+Audio
+Display
+Storage
+Debug
+Network
+Windows
+Settings
+Search menu
+Procrastinate
+Help
+ESC Close menu
+F10 Exit ZEsarUX
+
+Main Menu-> Machine
+--Select manufacturer--
+Amstrad
+Ascii Corp
+Cambridge Computers
+Chloe Corporation
+Coleco Industries
+Czerweny Electronica
+Investronica
+Jupiter Cantab
+Mario Prato
+Microdigital Eletronica
+Miles Gordon Technology
+NedoPC
+New Horizons
+Next Team
+Pentagon
+Science of Cambridge
+Sega
+Sinclair Research
+Spectravideo Intl
+Timex Computer
+Timex Sinclair
+TS Labs
+ZXUno Team
+    List type [Manufacturer]
+[ ] Custom rom
+Hotswap machine
+ESC Close
+
+Main Menu-> Debug
+Reset
+Set PC=0
+Hard Reset
+Generate NMI
+Debug CPU
+Machine Info
+Load Source Code
+Load Symbol Table
+Debug DMA
+Debug I/O Ports
+Spectrum Next
+Debug console
+Hexadecimal Editor
+View Basic
+View Basic variables
+View GO SUB stack
+View Sensors
+View Sprites
+Visual memory
+Load binary block
+Save binary block
+File utilities
+Write message
+Shortcuts helper
+Ascii Table
+CPU Transaction Log
+CPU Statistics
+Find
+Poke
+Input File Spooling
+ESC Close
+
+Main Menu-> Audio
+Audio Chip Registers
+Audio Chip Piano
+Audio Chip Sheet
+Audio Chip Info
+Spectrum Next DAC
+Wave Piano
+Waveform
+AY Player
+--External Audio Source--
+[ ] Enable External Audio Source
+AY Mixer
+Audio Chip to .mid
+ESC Close
+
+Tape
+--Standard Tape--
+    Input []
+[ ] Input tape inserted
+    Tape Viewer
+    View Expanded
+    Output []
+[ ] Output tape inserted
+    Tape Viewer
+    View Expanded
+--Input Real Tape--
+    File []
+[ ] Inserted
+[ ] Playing
+    Tape Viewer
+    View Expanded
+    Visual Real Tape
+    Visual Casette Tape
+    Run Tape Copier
+    Software made by me
+ESC Close
+

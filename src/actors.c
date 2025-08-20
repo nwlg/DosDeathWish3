@@ -101,7 +101,7 @@ ActorInitDefault actorDefaultByType[15] = {
 //  Prota is first entry and so on
 unsigned char hittableActorsByActor[14 * 9] = {
     ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID,ACTOR_TELE_ID,ACTOR_CHAIR_ID,ACTOR_TABLE_ID,ACTOR_BOSS0_ID,     // ACTOR_PROTA_ID
-    ACTOR_PROTA_ID, ACTOR_POLI_ID, 255, 255, 255, 255, 255, 255,255,                                                        // ACTOR_ENEMY0_ID
+    ACTOR_PROTA_ID, ACTOR_POLI_ID, ACTOR_OLDLADY_ID, 255, 255, 255, 255, 255,255,                                      // ACTOR_ENEMY0_ID
     ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID, 255, 255, 255, 255,255,                              // ACTOR_ENEMY1_ID
     255, 255, 255,255,255,255,255,255,255,                                                                              // ACTOR_MILADY_ID
     ACTOR_ENEMY1_ID,255,255,255,255,255,255,255,255,                                                                   // ACTOR_OLDLADY_ID
@@ -478,6 +478,14 @@ void cleanActorsButProta()
   }
 }
 
+/*
+  ##   #####  #####    # #    ####  #####  ####  #####  
+ #  #  #    # #    #  #   #  #    #   #   #    # #    # 
+#    # #    # #    # #     # #        #   #    # #    # 
+###### #    # #    # ####### #        #   #    # #####  
+#    # #    # #    # #     # #    #   #   #    # #   #  
+#    # #####  #####  #     #  ####    #    ####  #    #
+*/
 unsigned char addActor(unsigned char actorType, unsigned short X,
                        unsigned char Y, unsigned char Parameter0)
 {

@@ -110,8 +110,8 @@ void processPersistentActors(unsigned char masterMapX, unsigned char masterMapY,
   // TODO: remove on production. This is just for debugging
   default:
     printf("default\n");
-    printf("persistentActorX=%u persistentActor=%u\n", persistentActorX,
-           persistentActor);
+    printf("persistentActorX=%u persistentActor=%u masterMapX=%u masterMapY=%u lookAtDirection=%u\n", persistentActorX,
+           persistentActor, masterMapX, masterMapY, lookAtDirection);
     getchar();
   }
   actorList[actorId].actorMapX = masterMapX;
@@ -877,7 +877,13 @@ int paintDoorOnMiniMap(unsigned char doorsFlags, unsigned char dx,
       return ORANGE_COLOUR;
     }
   }
-  return defaultColor; // no door
+
+  ////////////////////////////////////////////////////////////////////************************************************************** */
+  if (y==0 || x>20 || y>16 || x==0){
+    return BLACK_COLOUR; // no door, but we are on the left side of the map
+  } else {
+    return defaultColor; // no door
+  }
 }
 
 void updateDetailMiniMapOnScreenByLookAtDirection() {

@@ -42,8 +42,8 @@ extern unsigned char debugKeyPressed;//TODO: remove
 #define LOOKAT_SOUTH    2
 #define LOOKAT_WEST     3
 
-#define INITIAL_MASTERMAPLOCATION_X     10//13//4//10
-#define INITIAL_MASTERMAPLOCATION_Y     7//14//8//5
+#define INITIAL_MASTERMAPLOCATION_X     2//19//10//13//4//10
+#define INITIAL_MASTERMAPLOCATION_Y     16//2//7//14//8//5
 #define INITIAL_LOOKAT                  LOOKAT_NORTH
 
 #define GAMESTATUS_INTRO    0
