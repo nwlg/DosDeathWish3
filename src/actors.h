@@ -108,7 +108,7 @@ typedef struct {
     } Xbytes;                  // Acceso como bytes individuales
   } SpeedX;
 
-  unsigned char SpriteId;
+  unsigned short SpriteId;
   unsigned char AnimCnt;
   unsigned char Life;       // 0=Kill the actor
   unsigned char ControlCfg; // if set
