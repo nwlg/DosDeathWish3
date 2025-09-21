@@ -331,6 +331,17 @@ void drawStreetRightSide(unsigned char rawMapValue, unsigned char *destStart,
 
 void drawStreetBottomCenter(unsigned char rawMapValue,
                             unsigned char *destStart) {
+  
+  // draw bottom centre
+  overwriteBufferWithAnotherBufferExt(
+        destStart + 96 + (92 * BACKGROUNDMAP_MAX_WIDTH),
+        mapStreetLeftRightOpen + (4 * 96 * 64) + (28*96),
+                                        96, 64-28, BACKGROUNDMAP_MAX_WIDTH);
+  overwriteBufferWithAnotherBufferExt(
+        destStart + 96+64 + (92 * BACKGROUNDMAP_MAX_WIDTH),
+        mapStreetLeftRightOpen + (4 * 96 * 64) + (28*96),
+                                        96, 64-28, BACKGROUNDMAP_MAX_WIDTH);                          
+
   if (rawMapValue == 0) { // street bottom open
     // mapStreetDown              size 128x9      location center(96,118)
     overwriteBufferWithAnotherBufferExt(
