@@ -295,10 +295,13 @@ void drawStreetCenter(unsigned char rawMapValue, unsigned char *destStart,
             (locationSubtype * 128),
         512, 72, BACKGROUNDMAP_MAX_WIDTH, 128);
     // mapStreetDown                     size 128x9      location center(96,84)
-    // sourceY+9
     overwriteBufferWithAnotherBufferExt(
-        destStart + 96 + (84 * BACKGROUNDMAP_MAX_WIDTH),
-        mapStreetDown + (1 * 128 * 9), 128, 9, BACKGROUNDMAP_MAX_WIDTH);
+        destStart + 96 + (70 * BACKGROUNDMAP_MAX_WIDTH),
+        mapStreetLeftRightOpen + (96*64*4) + (96*6), 96, 22, BACKGROUNDMAP_MAX_WIDTH);
+    overwriteBufferWithAnotherBufferExtClipped(
+        destStart + 96 + 96 + (70 * BACKGROUNDMAP_MAX_WIDTH),
+        mapStreetLeftRightOpen + (96*64*4) + (96*6), 96, 22, BACKGROUNDMAP_MAX_WIDTH,32);
+
     // door?
     if ((doorsFlags & (0x01 << direction)) !=
         0) { // N-> 0001, E-> 0010, S-> 0100, W-> 1000
