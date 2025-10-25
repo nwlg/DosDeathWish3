@@ -1,4 +1,5 @@
 #!/bin/bash
+rm *.raw 2>/dev/null
 set -e 
 
 python3 ../../../tools/getBitmap.py kitchen_center_closed.bmp

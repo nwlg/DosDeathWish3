@@ -128,29 +128,29 @@ void drawDoor(unsigned char *destStart, unsigned char locationSubtype) {
 
 void drawIndoorsLeftSide(unsigned char rawMapValue, unsigned char *destStart,
                          unsigned char roomType) {
-  if (rawMapValue == 0) { // street left open
+  if (rawMapValue == 0) { // indoors left open
     switch (roomType) {
     case 1:
-      // 96x72
+      // 96x128
       overwriteBufferWithAnotherBufferExt(destStart,
-                                          mapBathroomLeftRightOpen + 0, 96, 72,
+                                          mapBathroomLeftRightOpen + 0, 96, 128,
                                           BACKGROUNDMAP_MAX_WIDTH);
       break;
     case 2:
-      // 96x72
+      // 96x128
       overwriteBufferWithAnotherBufferExt(destStart,
                                           mapSittingroomLeftRightOpen + 0, 96,
-                                          72, BACKGROUNDMAP_MAX_WIDTH);
+                                          128, BACKGROUNDMAP_MAX_WIDTH);
       break;
     case 3:
-      // 96x72
+      // 96x128
       overwriteBufferWithAnotherBufferExt(destStart,
-                                          mapKitchenLeftRightOpen + 0, 96, 72,
+                                          mapKitchenLeftRightOpen + 0, 96, 128,
                                           BACKGROUNDMAP_MAX_WIDTH);
       break;
     }
   } else {
-    // street left closed
+    // indoors left closed
     switch (roomType) {
     case 1:
       // 96x128
@@ -186,6 +186,16 @@ void drawIndoorsCenter(unsigned char rawMapValue, unsigned char *destStart,
         mapBathroomCenterClosed + (512 * 72 * direction) +
             (128 * locationSubtype),
         512, 72, BACKGROUNDMAP_MAX_WIDTH, 128);
+    // add bottom part of bathroom, 2 blocks 
+    overwriteBufferWithAnotherBufferExt(
+        destStart + 96 + (72 * BACKGROUNDMAP_MAX_WIDTH),
+        mapBathroomLeftRightOpen + (72*96),
+        96, 56, BACKGROUNDMAP_MAX_WIDTH);
+    overwriteBufferWithAnotherBufferExtClipped(
+        destStart + 96 + 96 + (72 * BACKGROUNDMAP_MAX_WIDTH),
+        mapBathroomLeftRightOpen + (72*96),
+        96, 56, BACKGROUNDMAP_MAX_WIDTH, 32);
+
     break;
   case 2:
     overwriteBufferWithAnotherBufferExtClipped(
@@ -193,6 +203,17 @@ void drawIndoorsCenter(unsigned char rawMapValue, unsigned char *destStart,
         mapSittingroomCenterClosed + (512 * 72 * direction) +
             (128 * locationSubtype),
         512, 72, BACKGROUNDMAP_MAX_WIDTH, 128);
+
+            // add bottom part of sittingroom, 2 blocks 
+    overwriteBufferWithAnotherBufferExt(
+        destStart + 96 + (72 * BACKGROUNDMAP_MAX_WIDTH),
+        mapSittingroomLeftRightOpen + (72*96),
+        96, 56, BACKGROUNDMAP_MAX_WIDTH);
+    overwriteBufferWithAnotherBufferExtClipped(
+        destStart + 96 + 96 + (72 * BACKGROUNDMAP_MAX_WIDTH),
+        mapSittingroomLeftRightOpen + (72*96),
+        96, 56, BACKGROUNDMAP_MAX_WIDTH, 32);
+
     break;
   case 3:
     overwriteBufferWithAnotherBufferExtClipped(
@@ -200,6 +221,15 @@ void drawIndoorsCenter(unsigned char rawMapValue, unsigned char *destStart,
         mapKitchenCenterClosed + (512 * 72 * direction) +
             (128 * locationSubtype),
         512, 72, BACKGROUNDMAP_MAX_WIDTH, 128);
+    // add bottom part of kitchen, 2 blocks 
+    overwriteBufferWithAnotherBufferExt(
+        destStart + 96 + (72 * BACKGROUNDMAP_MAX_WIDTH),
+        mapKitchenLeftRightOpen + (72*96),
+        96, 56, BACKGROUNDMAP_MAX_WIDTH);
+    overwriteBufferWithAnotherBufferExtClipped(
+        destStart + 96 + 96 + (72 * BACKGROUNDMAP_MAX_WIDTH),
+        mapKitchenLeftRightOpen + (72*96),
+        96, 56, BACKGROUNDMAP_MAX_WIDTH, 32);
     break;
   }
 
@@ -212,30 +242,30 @@ void drawIndoorsCenter(unsigned char rawMapValue, unsigned char *destStart,
 
 void drawIndoorsRightSide(unsigned char rawMapValue, unsigned char *destStart,
                           unsigned char roomType) {
-  if (rawMapValue == 0) { // street right open
+  if (rawMapValue == 0) { // indoors right open
     switch (roomType)     // TODO: same as drawIndoorsRightSide open!!!!!
     {
     case 1:
-      // 96x72
+      // 96x128
       overwriteBufferWithAnotherBufferExt(destStart + 96 + 128,
-                                          mapBathroomLeftRightOpen + 0, 96, 72,
+                                          mapBathroomLeftRightOpen + 0, 96, 128,
                                           BACKGROUNDMAP_MAX_WIDTH);
       break;
     case 2:
-      // 96x72
+      // 96x128
       overwriteBufferWithAnotherBufferExt(destStart + 96 + 128,
                                           mapSittingroomLeftRightOpen + 0, 96,
-                                          72, BACKGROUNDMAP_MAX_WIDTH);
+                                          128, BACKGROUNDMAP_MAX_WIDTH);
       break;
     case 3:
-      // 96x72
+      // 96x128
       overwriteBufferWithAnotherBufferExt(destStart + 96 + 128,
-                                          mapKitchenLeftRightOpen + 0, 96, 72,
+                                          mapKitchenLeftRightOpen + 0, 96, 128,
                                           BACKGROUNDMAP_MAX_WIDTH);
       break;
     }
   } else {
-    // street right closed
+    // indoors right closed
     switch (roomType) {
     case 1:
       // 96x128
