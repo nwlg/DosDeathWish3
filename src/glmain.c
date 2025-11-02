@@ -11,6 +11,8 @@
 
 unsigned char gameStatus;
 unsigned char gameSubStatus;
+unsigned char gameOverFlag;
+unsigned char gamePausedFlag;
 
 unsigned char lookAtDirection; // 0 North, 1 East, 2 South , 3 West
 unsigned char masterMapLocationX;
@@ -112,6 +114,8 @@ void gameLogicIntro() {
   //load mapresources
   initMapResources();
   previousControllerStatus=0;
+  gameOverFlag = 0;
+  gamePausedFlag = 0;
 
   fullMiniMapBitmapOnRam = (unsigned char *)malloc(MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH*MINI_MAP_ONMEMORY_BITMAP_PIXELS_HEIGHT);
   fullMiniMapBitmapOnRamMulticolor = (unsigned char *)malloc(MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH*MINI_MAP_ONMEMORY_BITMAP_PIXELS_HEIGHT);

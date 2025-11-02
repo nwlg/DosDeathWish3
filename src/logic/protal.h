@@ -10,6 +10,8 @@
 #define STATUS_PROTA_SHOOTING_1             5
 #define STATUS_PROTA_SHOOTING_2             6
 #define STATUS_PROTA_SHOOTING_3             7
+#define STATUS_PROTA_DYING_0                8
+#define STATUS_PROTA_DYING_1                9
 
 
 #define PROTA_HURT_FRAMES 10

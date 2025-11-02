@@ -7,6 +7,7 @@
 #include "../sound.h"
 #include "../video.h"
 #include "../gslgame.h"
+#include "../glmain.h"
 #include <stdlib.h>
 #include <time.h>
 
@@ -45,6 +46,19 @@ void protaLogicUpdate(int i) {
     }
     updateRequests = updateRequests | 0x0040; // update injury bar
 
+    // if life>100 then player start to die!!!
+    if (actorList[i].Life > 100) {
+      gameOverFlag = 1; // GAME OVER begins
+      actorList[i].Status = STATUS_PROTA_DYING_0;
+      actorList[i].Counter1 = 20; // counter to next dying scene
+          actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
+                                ? PROTA_DYING_RIGHT_0
+                                : PROTA_DYING_LEFT_0;
+      writeOnPrinterArea("    GAME OVER");
+      return;
+
+    }
+
     actorList[i].Counter1 = 0;
     actorList[i].Moving = 0;
     actorList[i].Status = STATUS_PROTA_HURT_0;
@@ -75,6 +89,26 @@ void protaLogicUpdate(int i) {
                                   : PROTA_RUN_LEFT_0;
     }
     break;
+
+
+  case STATUS_PROTA_DYING_0:
+    actorList[i].Counter1--;
+    if (actorList[i].Counter1 == 0) {
+      actorList[i].Status = STATUS_PROTA_DYING_1;
+      actorList[i].Counter1 = 20; // counter to next dying scene
+      actorList[i].SpriteId = actorList[i].SpriteId + 1;
+    }
+    break;
+
+  case STATUS_PROTA_DYING_1:
+    actorList[i].Counter1--;
+    if (actorList[i].Counter1 == 0) {
+      // GAME OVER
+ 
+    }
+    break;
+
+
 
   case STATUS_PROTA_SHOOTING_0:
     actorList[i].Moving = 0; // stop moving

@@ -4,6 +4,8 @@
 
 extern unsigned char gameStatus;
 extern unsigned char gameSubStatus;
+extern unsigned char gameOverFlag;
+extern unsigned char gamePausedFlag;
 
 extern unsigned char lookAtDirection; // 0 North, 1 East, 2 South , 3 West
 extern unsigned char masterMapLocationX;

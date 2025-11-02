@@ -749,6 +749,11 @@ unsigned char checkHittableActorsAtActorsSortByStreetX(int indexAtActorsSortBySt
   unsigned char targetActorId = actorList[actorsSortByStreetX[indexAtActorsSortByStreetX]].Id;
   int i;
 
+  if (gameOverFlag!=0 && ((targetActorId == ACTOR_PROTA_ID) || (actorList[actorIndex].Id == ACTOR_PROTA_ID)))
+  {
+    return 255; // if game over, prota is not taken into account (cadaver on the street)
+  }
+
   for (i = 0; i < 9; i++)
   {
     if (hittableActors[i] == 255)
