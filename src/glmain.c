@@ -106,6 +106,8 @@ void gameLogicIntro() {
   aKey = getControllerStatus();
   while (aKey==getControllerStatus()){
   }
+  controllerStatus = 0; // cleans key, so it doesn't start game straight away
+  
   
   loadSprites();
   loadFont();

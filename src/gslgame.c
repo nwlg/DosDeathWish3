@@ -131,7 +131,7 @@ void gameSubstatus_Game_MainLoop() {
   paintSpritesOnScreenMemoryBuffer();
   processUpdateRequest();
 
-  spawnActors();
+  spawnActors(0);
   updatePrinterAreaIfStillWritting();
 }
 
@@ -383,7 +383,7 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll() {
 #    # #      #    # ##  ## #   ## #     # #    #   #   #    # #   #  #    #
  ####  #      #    # #    # #    # #     #  ####    #    ####  #    #  ####
 */
-void spawnActors() {
+void spawnActors(unsigned char alwaysSpawn) {
   unsigned char direction;
   int i;
   
@@ -403,8 +403,10 @@ void spawnActors() {
     }
   }
 
-  if ((rand() % 300)>2){
-    return;
+  if (alwaysSpawn==0){  // this flag controls if we always spawn or we do it randomly
+    if ((rand() % 300)>2){
+      return;
+    }
   }
 
   if (potentiallyCatchable != 255 &&

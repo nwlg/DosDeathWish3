@@ -1,10 +1,13 @@
 #include "miladyl.h"
 #include "../actors.h"
 #include "../main.h"
+#include "../glmain.h"
+#include "../gslgame.h"
 #include <stdio.h>
 #include <stdlib.h>
 
 void miladyLogicInit(int i) {
+  actorList[i].Counter3 = MILADY_TIME_BE_REMOVED;
   actorList[i].Counter2 = (rand() % (5 * 60)) + 2; // 0 to 5 seconds
   actorList[i].Moving = 1;
   actorList[i].Direction = actorList[i].Parameter0;
@@ -29,6 +32,16 @@ void miladyLogicUpdate(int i) {
   }
 
   actorList[i].Counter2--;
+
+  if (gameOverFlag==1){
+    actorList[i].Counter3--;
+    if (actorList[i].Counter3 == 0) {
+      // remove myself from the game
+      actorList[i].Id = 0;
+      spawnActors(1); // spawn another actor right away
+      return;
+    }
+  }     
 
   switch (actorList[i].Status) {
   case STATUS_MILADY_WALKING:

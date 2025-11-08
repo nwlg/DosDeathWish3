@@ -11,6 +11,8 @@
 #define MILADY_INIT_RAISE_SKIRT 250
 #define MILADY_RAISING_SKIRT 25
 
+#define MILADY_TIME_BE_REMOVED 60*40 // frames to be removed after being caught
+
 void miladyLogicInit(int i);
 
 void miladyLogicUpdate(int i);
