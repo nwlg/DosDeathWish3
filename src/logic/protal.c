@@ -50,6 +50,7 @@ void protaLogicUpdate(int i) {
     if (actorList[i].Life > 100) {
       gameOverFlag = 1; // GAME OVER begins
       actorList[i].Status = STATUS_PROTA_DYING_0;
+      actorList[i].Moving = 0;
       actorList[i].Counter1 = 20; // counter to next dying scene
           actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
                                 ? PROTA_DYING_RIGHT_0

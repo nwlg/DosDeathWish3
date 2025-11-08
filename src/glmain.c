@@ -114,7 +114,7 @@ void gameLogicIntro() {
   //load mapresources
   initMapResources();
   previousControllerStatus=0;
-  gameOverFlag = 0;
+  gameOverFlag = 1;
   gamePausedFlag = 0;
 
   fullMiniMapBitmapOnRam = (unsigned char *)malloc(MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH*MINI_MAP_ONMEMORY_BITMAP_PIXELS_HEIGHT);
@@ -131,7 +131,9 @@ void gameLogicIntro() {
 
 void gameLogicMenu() {
   // based on gameSubStatus
-  nextStatus();
+  
+  gameLogicGame();
+
 }
 
 void gameLogicGame() {

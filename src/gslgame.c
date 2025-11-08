@@ -55,7 +55,13 @@ void gameSubstatus_Game_Init() {
   cleanActors();
   currentSelectedWeapon = WEAPON_BAZOOKA;
   // Add prota
-  protaActorIndex = addActor(ACTOR_PROTA_ID, 160, ACTOR_Y, ACTOR_RIGHT);
+  
+  if (gameOverFlag==0){
+    protaActorIndex = addActor(ACTOR_PROTA_ID, 160, ACTOR_Y, ACTOR_RIGHT);
+  } else {
+    protaActorIndex = addActor(ACTOR_OLDLADY_ID, 160, ACTOR_Y, ACTOR_RIGHT);
+  }
+  
   // paintCharacter6x6AtAddrTransparent(
   //     frameBufferOnRam + (384 * 160) + 64, 'P', GAME_SCREEN_WIDTH + 64);
 
@@ -97,6 +103,21 @@ void gameSubstatus_Game_StartScreen() {
 #     # #     # ### #     #    ####### ####### ####### #
 */
 void gameSubstatus_Game_MainLoop() {
+  unsigned char aKey;
+
+  aKey = controllerStatus;
+  if ((gameOverFlag==1) && (aKey == SCAN_SPACE)){
+      aKey = getControllerStatus();
+      while (aKey==getControllerStatus()){
+      }
+
+      gameOverFlag = 0; //starts the game
+      gameSubStatus = 0;
+      //clear controller
+      controllerStatus = 0;
+      nextStatus();
+      return;   //Starts game
+  }
 
   initActorsSortByStreetXArray();
   sortAndGetNewActorsSortByStreetX();
@@ -136,7 +157,11 @@ void updateAllActors() {
       updateSpriteScene(i); // checks if actor is not present
     }
 
-    potentiallyCatchableActorLogic(i); // This is for doctors!
+    if ( ((gameOverFlag==1) && (i != protaActorIndex))
+        || (gameOverFlag==0)
+    ){
+         potentiallyCatchableActorLogic(i); // This is for doctors! 
+    }
   }
 }
 
