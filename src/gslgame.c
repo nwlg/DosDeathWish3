@@ -133,6 +133,7 @@ void gameSubstatus_Game_MainLoop() {
 
   spawnActors(0);
   updatePrinterAreaIfStillWritting();
+
 }
 
 void gameSubstatus_Game_EndScreen() { nextSubStatus(); }
@@ -214,30 +215,32 @@ void updateProtaWorldLocation() {
   // based where Papa Cristobal is facing, alters X or Y
   // Warning! be aware we are adding or substracting SpeedXWord because is the
   // actor movement but it's not based on worlmap, it's based on current street
-  switch (lookAtDirection) {
-  case LOOKAT_NORTH:
-    // Positive X
-    protaWorldX = protaWorldX +
-                  (signed long)actorList[protaActorIndex]
-                      .SpeedX.SpeedXWord; // bits 0-7 fraction, bits 8-25 int
-    break;
-  case LOOKAT_EAST:
-    // Positive Y
-    protaWorldY = protaWorldY +
-                  (signed long)actorList[protaActorIndex]
-                      .SpeedX.SpeedXWord; // bits 0-7 fraction, bits 8-25 int
-    break;
-  case LOOKAT_SOUTH:
-    // Negative X
-    protaWorldX = protaWorldX -
-                  (signed long)actorList[protaActorIndex]
-                      .SpeedX.SpeedXWord; // bits 0-7 fraction, bits 8-25 int
-    break;
-  case LOOKAT_WEST:
-    // Negative Y
-    protaWorldY = protaWorldY -
-                  (signed long)actorList[protaActorIndex]
-                      .SpeedX.SpeedXWord; // bits 0-7 fraction, bits 8-25 int
+  if (actorList[protaActorIndex].Moving != 0) {
+    switch (lookAtDirection) {
+    case LOOKAT_NORTH:
+      // Positive X
+      protaWorldX = protaWorldX +
+                    (signed long)actorList[protaActorIndex]
+                        .SpeedX.SpeedXWord; // bits 0-7 fraction, bits 8-25 int
+      break;
+    case LOOKAT_EAST:
+      // Positive Y
+      protaWorldY = protaWorldY +
+                    (signed long)actorList[protaActorIndex]
+                        .SpeedX.SpeedXWord; // bits 0-7 fraction, bits 8-25 int
+      break;
+    case LOOKAT_SOUTH:
+      // Negative X
+      protaWorldX = protaWorldX -
+                    (signed long)actorList[protaActorIndex]
+                        .SpeedX.SpeedXWord; // bits 0-7 fraction, bits 8-25 int
+      break;
+    case LOOKAT_WEST:
+      // Negative Y
+      protaWorldY = protaWorldY -
+                    (signed long)actorList[protaActorIndex]
+                        .SpeedX.SpeedXWord; // bits 0-7 fraction, bits 8-25 int
+    }
   }
 }
 
@@ -266,6 +269,33 @@ void updateMasterMapLocation() {
     //                  (!(updateRequests & 0x02)); // oposite b1
   }
 }
+
+
+
+// based on actorIndex (an actor X,Y on current street), streetStart and streetEnd
+void updateMasterMapLocationXYAndProtaWorldXY(int actorIndex) {
+   switch (lookAtDirection) {
+    case LOOKAT_NORTH:
+      protaWorldX = (((streetStart*320) + actorList[actorIndex].X.Xbytes.X ) << 8) & 0xFFFFFF00; ;
+      // protaWorldY remains the same
+    break;
+    case LOOKAT_SOUTH:
+      protaWorldX = (((streetStart*320) - actorList[actorIndex].X.Xbytes.X ) << 8) & 0xFFFFFF00; ;
+      // protaWorldY remains the same
+    break;
+    case LOOKAT_EAST:
+      protaWorldY = (((streetStart*320) + actorList[actorIndex].Y.Ybytes.Y ) << 8) & 0xFFFFFF00; ;
+      // protaWorldX remains the same
+    break;
+    case LOOKAT_WEST:
+      protaWorldY = (((streetStart*320) - actorList[actorIndex].Y.Ybytes.Y ) << 8) & 0xFFFFFF00; ;
+      // protaWorldX remains the same
+  }
+  masterMapLocationX = ((protaWorldX & 0xFFFFFF00)>>8)/320;
+  masterMapLocationY = ((protaWorldY & 0xFFFFFF00)>>8)/320;
+ }
+
+
 
 void processUpdateRequest() {
 
@@ -392,13 +422,19 @@ void spawnActors(unsigned char alwaysSpawn) {
   if (i < 2) {
     if (direction == ACTOR_LEFT) {
       if (currentMapPivot < streetEndPixels - 160 - 32 - 32) {
-        addActor((rand() % 6) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y,
-                 direction);
+        if (addActor((rand() % 6) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y,
+                 direction)==0){
+                  updateMasterMapLocationXYAndProtaWorldXY(0);
+                  printf("**************************0\n");
+                 }
       }
     } else {
       if (currentMapPivot > 64) {
-        addActor((rand() % 6) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y,
-                 direction);
+        if (addActor((rand() % 6) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y,
+                 direction)==0){
+                  updateMasterMapLocationXYAndProtaWorldXY(0);
+                  printf("**************************1\n");
+                 }
       }
     }
   }
@@ -413,9 +449,15 @@ void spawnActors(unsigned char alwaysSpawn) {
       actorList[potentiallyCatchable].CaughtByDoctor == DOCTOR_PATIENT_AVAILABLE_TO_BE_SAVED) {
     if ((direction == ACTOR_LEFT) &&
         (currentMapPivot < streetEndPixels - 160 - 32 - 32)) {
-      addActor(ACTOR_DOCTOR_ID, currentMapPivot + 320, ACTOR_Y, direction);
+      if (addActor(ACTOR_DOCTOR_ID, currentMapPivot + 320, ACTOR_Y, direction)==0){ // if prota or demo main actor, update protaWorldX/Y
+         updateMasterMapLocationXYAndProtaWorldXY(0);
+         printf("**************************2\n");
+      }
     } else if ((direction == ACTOR_RIGHT) && (currentMapPivot > 64)) {
-      addActor(ACTOR_DOCTOR_ID, currentMapPivot - 0, ACTOR_Y, direction);
+      if (addActor(ACTOR_DOCTOR_ID, currentMapPivot - 0, ACTOR_Y, direction)==0){ // if prota or demo main actor, update protaWorldX/Y
+         updateMasterMapLocationXYAndProtaWorldXY(0);
+         printf("**************************3\n");
+      }
     }
   }
 }

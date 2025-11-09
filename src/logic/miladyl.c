@@ -33,7 +33,7 @@ void miladyLogicUpdate(int i) {
 
   actorList[i].Counter2--;
 
-  if (gameOverFlag==1){
+  if (gameOverFlag==1){   // if game over is active
     actorList[i].Counter3--;
     if (actorList[i].Counter3 == 0) {
       // remove myself from the game

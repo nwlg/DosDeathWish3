@@ -24,12 +24,13 @@ void updateAllActors();
 void potentiallyCatchableActorLogic(int i);
 void paintSpritesOnScreenMemoryBuffer();
 void updateScrollLogic();
+void updateMasterMapLocationXYAndProtaWorldXY(int actorIndex);
 void processUpdateRequest();
 void updateProtaWorldLocation();
 void updateMasterMapLocation();
 void getReadyProtaAtStreetLocationAndSetScreenScroll();
 
-void spawnActors();
+void spawnActors(unsigned char alwaysSpawn);
 
 
 void getReadyPrinterForNextOutput();

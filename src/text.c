@@ -43,4 +43,3 @@ void printString6x6(unsigned char *dst, const char *str, unsigned char *font) {
         str++;     // Pasa al siguiente carácter del string
     }
 }
-

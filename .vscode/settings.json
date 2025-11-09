@@ -35,7 +35,8 @@
         "random": "c",
         "iteml.h": "c",
         "ios": "c",
-        "miladyl.h": "c"
+        "miladyl.h": "c",
+        "gslgame.h": "c"
     },
     "C_Cpp.default.cStandard": "c89",
     "C_Cpp.codeAnalysis.clangTidy.enabled": false,
