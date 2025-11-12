@@ -12,7 +12,15 @@
 #include <string.h>
 #include <time.h>
 
+int phraseLengthInPixels;
+
 void gameSubstatus_Game_Init() {
+
+  phraseLengthInPixels = strlen(demoText) * 7; 
+  memset(textBuffer, 0, TEXT_AREA_WIDTH * TEXT_AREA_HEIGHT);
+  printString6x6ScrollDemo(textBuffer, demoText, font6x6);
+
+
   lookAtDirection = INITIAL_LOOKAT;
   masterMapLocationX = INITIAL_MASTERMAPLOCATION_X;
   masterMapLocationY = INITIAL_MASTERMAPLOCATION_Y;
@@ -104,7 +112,6 @@ void gameSubstatus_Game_StartScreen() {
 */
 void gameSubstatus_Game_MainLoop() {
   unsigned char aKey;
-  const char *text = "                             EN UN LUGAR DE LA MANCHA CUYO NOMBRE NO QUIERO ACORDARME NO HA MUCHO TIEMPO QUE VIVIA UN HIDALGO DE LOS DE LANZA EN ASTILLERO ADARGA ANTIGUA ROCIN FLACO Y GALGO CORREDOR UNA OLLA DE MAS VACA QUE CARNERO SALPICON LAS MAS NOCHES DUELOS Y QUEBRANTOS LOS SABADOS LENTEJAS LOS VIERNES ALGUN PALOMINO DE ANADIDURA LOS DOMINGOS CONSUMIAN LAS TRES PARTES DE SU HACIENDA";
 
   aKey = controllerStatus;
   if ((gameOverFlag==1) && (aKey == SCAN_SPACE)){
@@ -121,7 +128,7 @@ void gameSubstatus_Game_MainLoop() {
   }
 
   if (gameOverFlag==1){
-      updateScrollingText(text);
+      updateScrollingText();
   }
   initActorsSortByStreetXArray();
   sortAndGetNewActorsSortByStreetX();

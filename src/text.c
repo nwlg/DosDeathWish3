@@ -4,10 +4,13 @@
 #include "video.h"
 #include <string.h>
 
+const char *demoText = "                             EN UN LUGAR DE LA MANCHA CUYO NOMBRE NO QUIERO ACORDARME NO HA MUCHO TIEMPO QUE VIVIA UN HIDALGO DE LOS DE LANZA EN ASTILLERO ADARGA ANTIGUA ROCIN FLACO Y GALGO CORREDOR UNA OLLA DE MAS VACA QUE CARNERO SALPICON LAS MAS NOCHES DUELOS Y QUEBRANTOS LOS SABADOS LENTEJAS LOS VIERNES ALGUN PALOMINO DE ANADIDURA LOS DOMINGOS CONSUMIAN LAS TRES PARTES DE SU HACIENDA";
+
 unsigned char *font6x6;
 unsigned char *fontb6x6;
 unsigned char textBuffer[TEXT_AREA_WIDTH * TEXT_AREA_HEIGHT];
 int scrollOffset = 0;
+
 
 void loadFont() { 
     font6x6 = loadBinaryFile("bin\\font6x6.raw", 0); 
@@ -76,15 +79,9 @@ void copyTextBufferToFrameBufferTransparent( unsigned char *frameBuffer, unsigne
 
 
 
-void updateScrollingText(const char *fullText) {
+void updateScrollingText() {
 
-    int phraseLengthInPixels = strlen(fullText) * 7; 
-
-    memset(textBuffer, 0, TEXT_AREA_WIDTH * TEXT_AREA_HEIGHT);
-
-    printString6x6ScrollDemo(textBuffer, fullText, font6x6);
-
-    copyTextBufferToFrameBufferTransparent(frameBufferOnRam,textBuffer,50, 120,VISIBLE_WIDTH,scrollOffset);
+    copyTextBufferToFrameBufferTransparent(frameBufferOnRam,textBuffer,32, 120,VISIBLE_WIDTH,scrollOffset);
 
     scrollOffset++;
 
