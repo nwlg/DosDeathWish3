@@ -62,12 +62,17 @@ void gameSubstatus_Game_Init() {
 
   cleanActors();
   currentSelectedWeapon = WEAPON_BAZOOKA;
+
+  initPrinterArea();
+
   // Add prota
   
   if (gameOverFlag==0){
     protaActorIndex = addActor(ACTOR_PROTA_ID, 160, ACTOR_Y, ACTOR_RIGHT);
+    writeOnPrinterArea("   GAME START");
   } else {
     protaActorIndex = addActor(ACTOR_OLDLADY_ID, 160, ACTOR_Y, ACTOR_RIGHT);
+    writeOnPrinterArea("  FIRE TO START");
   }
   
   // paintCharacter6x6AtAddrTransparent(
@@ -76,8 +81,7 @@ void gameSubstatus_Game_Init() {
   // printString6x6(frameBufferOnRam + (384 * 160) + 44, "PAPA CRISTOBAL");
   // printString6x6(frameBufferOnRam + (384 * (160 + 7)) + 44, "Y PAUL KERSEY");
   // printString6x6(frameBufferOnRam + (384 * (160 + 14)) + 44, "0123456789");
-  initPrinterArea();
-
+  
   nextSubStatus();
 }
 
@@ -144,8 +148,6 @@ void gameSubstatus_Game_MainLoop() {
 
   spawnActors(0);
   updatePrinterAreaIfStillWritting();
-
-
 }
 
 void gameSubstatus_Game_EndScreen() { nextSubStatus(); }

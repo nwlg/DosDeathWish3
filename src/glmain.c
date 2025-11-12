@@ -108,7 +108,6 @@ void gameLogicIntro() {
   }
   controllerStatus = 0; // cleans key, so it doesn't start game straight away
   
-  
   loadSprites();
   loadFont();
   //load mastermap

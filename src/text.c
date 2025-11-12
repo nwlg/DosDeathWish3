@@ -4,7 +4,7 @@
 #include "video.h"
 #include <string.h>
 
-const char *demoText = "                             EN UN LUGAR DE LA MANCHA CUYO NOMBRE NO QUIERO ACORDARME NO HA MUCHO TIEMPO QUE VIVIA UN HIDALGO DE LOS DE LANZA EN ASTILLERO ADARGA ANTIGUA ROCIN FLACO Y GALGO CORREDOR UNA OLLA DE MAS VACA QUE CARNERO SALPICON LAS MAS NOCHES DUELOS Y QUEBRANTOS LOS SABADOS LENTEJAS LOS VIERNES ALGUN PALOMINO DE ANADIDURA LOS DOMINGOS CONSUMIAN LAS TRES PARTES DE SU HACIENDA";
+const char *demoText = "                                                  WELCOME TO MSDOS DEATH WISH 3 GAME      THIS IS A FAN MADE TRIBUTE TO THE CLASSIC 1987 DEATH WISH 3 GAME BY GREMLING GRAPHICS      HELP PAUL KERSEY TO STOP THE NEW YORK RIOTS AND EVILISH MANNY FRAKER      PROTECT AND SERVE ALONG COPS TRYING TO HELP      GAME IS CREATED BY FERNANDO GARCIA AND CLEMENTE XXXXXX 2026";
 
 unsigned char *font6x6;
 unsigned char *fontb6x6;
@@ -81,7 +81,7 @@ void copyTextBufferToFrameBufferTransparent( unsigned char *frameBuffer, unsigne
 
 void updateScrollingText() {
 
-    copyTextBufferToFrameBufferTransparent(frameBufferOnRam,textBuffer,32, 120,VISIBLE_WIDTH,scrollOffset);
+    copyTextBufferToFrameBufferTransparent(frameBufferOnRam,textBuffer,32, 120-10,VISIBLE_WIDTH,scrollOffset);
 
     scrollOffset++;
 
