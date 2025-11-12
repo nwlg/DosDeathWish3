@@ -104,6 +104,7 @@ void gameSubstatus_Game_StartScreen() {
 */
 void gameSubstatus_Game_MainLoop() {
   unsigned char aKey;
+  const char *text = "                             EN UN LUGAR DE LA MANCHA CUYO NOMBRE NO QUIERO ACORDARME NO HA MUCHO TIEMPO QUE VIVIA UN HIDALGO DE LOS DE LANZA EN ASTILLERO ADARGA ANTIGUA ROCIN FLACO Y GALGO CORREDOR UNA OLLA DE MAS VACA QUE CARNERO SALPICON LAS MAS NOCHES DUELOS Y QUEBRANTOS LOS SABADOS LENTEJAS LOS VIERNES ALGUN PALOMINO DE ANADIDURA LOS DOMINGOS CONSUMIAN LAS TRES PARTES DE SU HACIENDA";
 
   aKey = controllerStatus;
   if ((gameOverFlag==1) && (aKey == SCAN_SPACE)){
@@ -119,6 +120,9 @@ void gameSubstatus_Game_MainLoop() {
       return;   //Starts game
   }
 
+  if (gameOverFlag==1){
+      updateScrollingText(text);
+  }
   initActorsSortByStreetXArray();
   sortAndGetNewActorsSortByStreetX();
 
@@ -133,6 +137,7 @@ void gameSubstatus_Game_MainLoop() {
 
   spawnActors(0);
   updatePrinterAreaIfStillWritting();
+
 
 }
 
