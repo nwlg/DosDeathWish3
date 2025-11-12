@@ -2,6 +2,7 @@
     "files.associations": {
         "main.h": "c",
         "stdlib.h": "c",
-        "sound.h": "c"
+        "sound.h": "c",
+        "video.h": "c"
     }
 }
