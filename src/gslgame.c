@@ -6,6 +6,7 @@
 #include "map.h"
 #include "text.h"
 #include "video.h"
+#include "sound.h"
 #include "logic/doctorl.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -85,7 +86,13 @@ void gameSubstatus_Game_Init() {
   nextSubStatus();
 }
 
-void gameSubstatus_Game_StartStage() { nextSubStatus(); }
+void gameSubstatus_Game_StartStage() { 
+  if (gameOverFlag==0){
+    initSound("bin\\music1.vgm");    //game
+  } else {
+      initSound("bin\\music0.vgm"); //demo
+  }
+  nextSubStatus(); }
 
 void gameSubstatus_Game_StartScreen() {
   // printf("gameSubstatus_Game_StartStage1111: %u\n", printerAreaBuffer[114]);

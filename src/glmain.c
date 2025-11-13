@@ -124,7 +124,6 @@ void gameLogicIntro() {
   onScreenMiniMapBitmapItemsAndBossesSprite = (unsigned char *)malloc(7*4*7*4);
   initFirstTimeOnMemoryBitmapMiniMap();
 
-  initSound();
   musicReplayerEnabled = 1;
 
   nextStatus();

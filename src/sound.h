@@ -57,7 +57,7 @@ void muteOpl3();
 void oplDelay();
 void oplWrite(unsigned char reg, unsigned char val);
 void opl_writeB(unsigned char reg, unsigned char val);
-void initSound();
+void initSound(const char *musicFilePath);
 void playThatFunkyMusic();
 
 #endif

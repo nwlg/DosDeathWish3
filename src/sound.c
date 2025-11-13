@@ -161,12 +161,17 @@ void opl_writeB(unsigned char reg, unsigned char val) {
   oplDelay();
 }
 
-void initSound() {
+void initSound(const char *musicFilePath) {
 #if SOUND_ENABLE==1
   unsigned long data_offset;
   unsigned long opl2Freq;
-    
-  currentMusicVgm = loadBinaryFile("bin\\music.vgm", 0);
+
+
+  if (currentMusicVgm != NULL) {
+    free(currentMusicVgm);
+    currentMusicVgm = NULL;
+  }
+  currentMusicVgm = loadBinaryFile(musicFilePath, 0);
   current_music_tic = 0;
 
   if (strncmp((const char *)currentMusicVgm, "Vgm ", 4) != 0) {
