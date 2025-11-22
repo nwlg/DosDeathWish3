@@ -61,7 +61,11 @@ void enemy2LogicUpdate(int i) {
       playSample(SFX_CLUBHIT);
       // Make the other actor hurt
       nextActorIndex = actorList[i].Counter1;
-      if (actorList[nextActorIndex].Status == GENERIC_BAU_STATUS) {
+      if (actorList[nextActorIndex].Status == GENERIC_BAU_STATUS
+      || 
+      (actorList[nextActorIndex].Id == ACTOR_PROTA_ID && 
+        (actorList[nextActorIndex].Status >=STATUS_PROTA_NO_AMMO_0 && actorList[nextActorIndex].Status <=STATUS_PROTA_NO_AMMO_2 ))        
+      ) {
         if (actorList[nextActorIndex].Id == ACTOR_OLDLADY_ID) {
           actorList[nextActorIndex].Status = STATUS_OLDLADY_FAITH_START;
         } else {
@@ -215,7 +219,7 @@ unsigned char checkIfCollides2(int i) {
       return 0; // do not hit enemy0. It should not be always hit
     }
     if (actorList[nextActorIndex].Life != 0 &&
-        getActorsDistanceAbs(i, nextActorIndex) < 20 && actorList[nextActorIndex].Status == GENERIC_BAU_STATUS) {
+        getActorsDistanceAbs(i, nextActorIndex) < 20 ) { //&& actorList[nextActorIndex].Status == GENERIC_BAU_STATUS
       actorList[i].Counter1 = nextActorIndex; // Use later. Write the index of
                                               // the other actor for later
 
