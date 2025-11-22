@@ -418,13 +418,17 @@ typedef struct {
 #define BOSS_SITTING_0 236
 #define BOSS_IS_BEEN_SHOT_0 237
 
-#define ITEM_BAZOOKA_0 238
-#define ITEM_GUN_0 239
-#define ITEM_MACHINEGUN_0 240
-#define ITEM_SHOTGUN_0 241
-#define ITEM_ARMOR_0 242
-#define ITEM_AIDKIT_0 243
-#define ITEM_PLUNGER_0 244
+
+#define PROTA_OUTOFAMMO_0 238
+#define PROTA_OUTOFAMMO_1 239
+
+#define ITEM_BAZOOKA_0 240
+#define ITEM_GUN_0 241
+#define ITEM_MACHINEGUN_0 242
+#define ITEM_SHOTGUN_0 243
+#define ITEM_ARMOR_0 244
+#define ITEM_AIDKIT_0 245
+#define ITEM_PLUNGER_0 246
 
 /// END SPRITE SCENES -----------------------
 
@@ -450,7 +454,7 @@ typedef struct {
 #define NO_STATUS 0
 #define GENERIC_BAU_STATUS 0
 
-#define NUMBER_OF_SPRITE_SCENES 242 + 4
+#define NUMBER_OF_SPRITE_SCENES 248
 #define ACTOR_LOWER_STREET_MIN 32 + 8
 #define ACTOR_UPPER_STREET_MAX 64 + 32 + 16
 

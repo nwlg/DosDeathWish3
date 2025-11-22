@@ -12,6 +12,9 @@
 #define STATUS_PROTA_SHOOTING_3             7
 #define STATUS_PROTA_DYING_0                8
 #define STATUS_PROTA_DYING_1                9
+#define STATUS_PROTA_NO_AMMO_0              10
+#define STATUS_PROTA_NO_AMMO_1              11
+#define STATUS_PROTA_NO_AMMO_2              12
 
 
 #define PROTA_HURT_FRAMES 10
@@ -28,4 +31,6 @@ void protaUpdateScenesLogic(int i);
 void protaUpdateScenesLogicCore(int i);
 
 void protaPlayerControl(int i);
+void changeWeapon();
+unsigned char checkIfProtaCanShoot();
 #endif

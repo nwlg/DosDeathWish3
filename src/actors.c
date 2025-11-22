@@ -21,7 +21,7 @@
 #include <stdint.h>
 #include <string.h>
 
-unsigned char Prota_Dying_Scenes[40 * 320];
+unsigned char Prota_Dying_Scenes[40 * 400];
 unsigned char Prota_Running_Shooting_Scenes[31 * 800];
 unsigned char Prota_Running_Shooting_Gun_Bazooka_Scenes[30 * 1040];
 
@@ -386,6 +386,9 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {38, 40, Boss_Sitting_Dying_Scenes + (38 * 40 * 0), -20, -20, &commonShape},
     {38, 40, Boss_Sitting_Dying_Scenes + (38 * 40 * 1), -20, -20, &commonShape},
 
+    {40, 40, Prota_Dying_Scenes + (40 * 40 * 8), -20, -20, &commonShape},
+    {40, 40, Prota_Dying_Scenes + (40 * 40 * 9), -20, -20, &commonShape},
+
     {32, 16, CollectableItems + (32 * 16 * 0), -16, -8, &commonShape},
     {32, 16, CollectableItems + (32 * 16 * 1), -16, -8, &commonShape},
     {32, 16, CollectableItems + (32 * 16 * 2), -16, -8, &commonShape},
@@ -393,7 +396,8 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {32, 16, CollectableItems + (32 * 16 * 4), -16, -8, &commonShape},
     {32, 16, CollectableItems + (32 * 16 * 5), -16, -8, &commonShape},
     {32, 16, CollectableItems + (32 * 16 * 6), -16, -8, &commonShape},
-    {32, 16, CollectableItems + (32 * 16 * 7), -16, -8, &commonShape}        
+    {32, 16, CollectableItems + (32 * 16 * 7), -16, -8, &commonShape}
+       
   };
 
 void loadFile(char *filename, unsigned char *dest)
@@ -527,7 +531,7 @@ unsigned char addActor(unsigned char actorType, unsigned short X,
   actorList[i].UpdateScenes = actorDefaultByType[actorType].UpdateScenes;
   actorList[i].LogicInit = actorDefaultByType[actorType].LogicInit;
   actorList[i].IAmHitStatus = actorDefaultByType[actorType].IAmHitStatus; //+1 is exploding
-
+  
   memcpy(actorList[i].HittableActors, hittableActorsByActor + (9 * (actorType - 1)), 9);
 
   // Run init function

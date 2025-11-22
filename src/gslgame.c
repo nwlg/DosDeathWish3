@@ -34,10 +34,14 @@ void gameSubstatus_Game_Init() {
   updateRequests = 0x0181;
   bossesKilledAtTheMoment = 0;
 
-  ammunition[0] = 10; // bazooka
-  ammunition[1] = 40; // gun
-  ammunition[2] = 50; // machinegun
-  ammunition[3] = 20; // shotgun
+  // ammunition[0] = 10; // bazooka
+  // ammunition[1] = 40; // gun
+  // ammunition[2] = 50; // machinegun
+  // ammunition[3] = 20; // shotgun
+  ammunition[0] = 2; // bazooka
+  ammunition[1] = 2; // gun
+  ammunition[2] = 2; // machinegun
+  ammunition[3] = 2; // shotgun
 
   backgroundMap = (unsigned char *)malloc(320 * 9 * 128); // 9 screens max
   loadPaletteMCGA("bin\\palette.bin");

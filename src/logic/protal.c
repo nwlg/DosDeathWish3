@@ -28,12 +28,52 @@ void protaLogicInit(int i) {
 
 void protaLogicUpdate(int i) {
   unsigned char index, indexNext;
+  unsigned char tmpWeapon;
 
   switch (actorList[i].Status) {
   case STATUS_PROTA_PLAYER_CONTROL:
-    protaPlayerControl(i);
-    break;
+            protaPlayerControl(i);  //BAU
+            break;
 
+/*
+    switch (actorList[i].SubStatus) {
+        case 0:
+            protaPlayerControl(i);  //BAU
+            break;
+
+        case SUBSTATUS_PROTA_NO_AMMO_0:
+          actorList[i].Counter0--;
+          if (actorList[i].Counter0 == 0) {
+            actorList[i].Status = SUBSTATUS_PROTA_NO_AMMO_1;
+            actorList[i].Counter0 = 30;
+            actorList[i].SpriteId = PROTA_OUTOFAMMO_1;
+          }
+          break;
+        
+        case SUBSTATUS_PROTA_NO_AMMO_1:
+          actorList[i].Counter0--;
+          if (actorList[i].Counter0 == 0) {
+            actorList[i].Status = SUBSTATUS_PROTA_NO_AMMO_2;
+            actorList[i].Counter0 = 20;
+            actorList[i].SpriteId = PROTA_OUTOFAMMO_0;
+          }
+          break;
+
+        case SUBSTATUS_PROTA_NO_AMMO_2:
+          actorList[i].Counter0--;
+          if (actorList[i].Counter0 == 0) {
+            actorList[i].Moving = 1; // allow movement
+            actorList[i].SpeedX.SpeedXWord = 0x0000;
+            actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
+                                        ? PROTA_STILL_RIGHT
+                                        : PROTA_STILL_LEFT;
+            actorList[i].SubStatus = 0; // back to normal BAU
+            actorList[i].Status = STATUS_PROTA_PLAYER_CONTROL; // JUST in case , probably not needed
+          }
+          break;
+    }
+    break;
+    */
   case STATUS_PROTA_HURT_START:
     if(actorList[i].Counter1 == ACTOR_ENEMY0_ID){
       if (drawBulletImpact()==1) {
@@ -113,6 +153,20 @@ void protaLogicUpdate(int i) {
 
   case STATUS_PROTA_SHOOTING_0:
     actorList[i].Moving = 0; // stop moving
+    if ((tmpWeapon = checkIfProtaCanShoot())==4){ //4 means no weapon has ammunition available
+      // out of ammo for all weapons
+      actorList[i].Status = STATUS_PROTA_NO_AMMO_0;
+      actorList[i].Counter0 = 20;
+      actorList[i].SpriteId = PROTA_OUTOFAMMO_0;
+     // printf("%d\n", actorList[i].SpriteId);
+     // getchar();
+      //playSample(SFX_OUTOFAMMO);
+      return;
+    } else {
+      currentSelectedWeapon = tmpWeapon;
+      changeWeapon();
+    }
+
     actorList[i].Status = STATUS_PROTA_SHOOTING_1;
     switch (currentSelectedWeapon) // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
     {
@@ -272,7 +326,47 @@ void protaLogicUpdate(int i) {
       actorList[i].Status = STATUS_PROTA_PLAYER_CONTROL;
     }
     break;
+
+
+        case STATUS_PROTA_NO_AMMO_0:
+          actorList[i].Counter0--;
+          if (actorList[i].Counter0 == 0) {
+            actorList[i].Status = STATUS_PROTA_NO_AMMO_1;
+            actorList[i].Counter0 = 30;
+            actorList[i].SpriteId = PROTA_OUTOFAMMO_1;
+          }
+          break;
+        
+        case STATUS_PROTA_NO_AMMO_1:
+          actorList[i].Counter0--;
+          if (actorList[i].Counter0 == 0) {
+            actorList[i].Status = STATUS_PROTA_NO_AMMO_2;
+            actorList[i].Counter0 = 20;
+            actorList[i].SpriteId = PROTA_OUTOFAMMO_0;
+          }
+          break;
+
+        case STATUS_PROTA_NO_AMMO_2:
+          actorList[i].Counter0--;
+          if (actorList[i].Counter0 == 0) {
+            actorList[i].Moving = 1; // allow movement
+            actorList[i].SpeedX.SpeedXWord = 0x0000;
+
+            if (controllerStatus == SCAN_SPACE) {
+              actorList[i].SpriteId = PROTA_OUTOFAMMO_1;
+              actorList[i].Status = STATUS_PROTA_NO_AMMO_1;
+              actorList[i].Counter0 = 30;
+            } else {
+              actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
+                                          ? PROTA_STILL_RIGHT
+                                          : PROTA_STILL_LEFT;
+              actorList[i].Status = STATUS_PROTA_PLAYER_CONTROL; // JUST in case , probably not needed
+            }
+          }
+          break;
+  
   }
+
 }
 
 void protaKillLogic(int i) {}
@@ -367,12 +461,7 @@ void protaPlayerControl(int i) {
 
   } else if (controllerStatus == SCAN_M && previousControllerStatus != SCAN_M) {
     currentSelectedWeapon = (currentSelectedWeapon + 1) & 0x03; // between 0-3
-    updateAmmunition(0, currentSelectedWeapon);
-    overwriteBufferWithAnotherBufferExt(
-        frameBufferOnRam + (DASHBOARD_WEAPON_Y * 384) +
-            (DASHBOARD_WEAPON_X + 32),
-        weaponsOnDashboard + ((32 * 16) * currentSelectedWeapon), 32, 16,
-        GAME_SCREEN_WIDTH + 64);
+    changeWeapon();
   } else if (controllerStatus == SCAN_ENTER &&
              previousControllerStatus != SCAN_ENTER) {
     // enter door
@@ -403,5 +492,32 @@ void protaPlayerControl(int i) {
     }
     actorSetSpeedX(i, 0);
   }
+}
+
+void changeWeapon()
+{
+  updateAmmunition(0, currentSelectedWeapon);
+  overwriteBufferWithAnotherBufferExt(
+      frameBufferOnRam + (DASHBOARD_WEAPON_Y * 384) +
+          (DASHBOARD_WEAPON_X + 32),
+      weaponsOnDashboard + ((32 * 16) * currentSelectedWeapon), 32, 16,
+      GAME_SCREEN_WIDTH + 64);
+}
+
+// returns 4 if cannot shoot, 0,1,2,3 weapon can shoot (if ammunition not available, returns next weapon that can shoot)
+unsigned char checkIfProtaCanShoot() {
+  int count;
+  unsigned char originalWeapon;
+
+  count = 4;
+  originalWeapon = currentSelectedWeapon;
+  while(ammunition[originalWeapon]==0){
+    count--;
+    if (count==0){  
+      return 4; // cannot shoot
+    }
+    originalWeapon = (originalWeapon + 1) & 0x03; // between 0-3
+  }
+  return originalWeapon;
 }
 
