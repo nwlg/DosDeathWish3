@@ -326,11 +326,11 @@ void drawStreetCenter(unsigned char rawMapValue, unsigned char *destStart,
         512, 72, BACKGROUNDMAP_MAX_WIDTH, 128);
     // mapStreetDown                     size 128x9      location center(96,84)
     overwriteBufferWithAnotherBufferExt(
-        destStart + 96 + (70 * BACKGROUNDMAP_MAX_WIDTH),
-        mapStreetLeftRightOpen + (96*64*4) + (96*6), 96, 22, BACKGROUNDMAP_MAX_WIDTH);
+        destStart + 96 + (72 * BACKGROUNDMAP_MAX_WIDTH),
+        mapStreetLeftRightOpen + (96*64*4) + (96*8), 96, 20, BACKGROUNDMAP_MAX_WIDTH);
     overwriteBufferWithAnotherBufferExtClipped(
-        destStart + 96 + 96 + (70 * BACKGROUNDMAP_MAX_WIDTH),
-        mapStreetLeftRightOpen + (96*64*4) + (96*6), 96, 22, BACKGROUNDMAP_MAX_WIDTH,32);
+        destStart + 96 + 96 + (72 * BACKGROUNDMAP_MAX_WIDTH),
+        mapStreetLeftRightOpen + (96*64*4) + (96*8), 96, 20, BACKGROUNDMAP_MAX_WIDTH,32);
 
     // door?
     if ((doorsFlags & (0x01 << direction)) !=
@@ -653,15 +653,13 @@ void resolveXYWest(unsigned char masterMapX, unsigned char masterMapY,
 }
 
 /*
-                    ######                              #####
- ####  ###### ##### #     # ######   ##   #####  #   # #     # ##### #####
-###### ###### ##### #    # #        #   #     # #       #  #  #    #  # #  # #
-#    # #      #        # #      #####    #   ######  #####  #    # #    #   #
-#####    #   #    # #####  #####    # #  ### #        #   #   #   #      ######
-#    #   #         #   #   #####  #      #        # #    # #        #   #    #
-#      #    # #    #   #   #     #   #   #   #  #      #        #
- ####  ######   #   #     # ###### #    # #####    #    #####    #   #    #
-###### ######   #
+                    ######                              #####                                   
+ ####  ###### ##### #     # ######   ##   #####  #   # #     # ##### #####  ###### ###### ##### 
+#    # #        #   #     # #       #  #  #    #  # #  #         #   #    # #      #        #   
+#      #####    #   ######  #####  #    # #    #   #    #####    #   #    # #####  #####    #   
+#  ### #        #   #   #   #      ###### #    #   #         #   #   #####  #      #        #   
+#    # #        #   #    #  #      #    # #    #   #   #     #   #   #   #  #      #        #   
+ ####  ######   #   #     # ###### #    # #####    #    #####    #   #    # ###### ######   # 
 */
 void getReadyStreet() {
   unsigned char tmpX;
@@ -830,7 +828,7 @@ void initFirstTimeOnMemoryBitmapMiniMap() {
       doorsFlags = value & 0x0F;               // 4 bits for doors flags
 
       multicolorValue = ((value & 0xc0) >> 6) +
-                        WHITE_COLOUR; // 0,1,2,3 + WHITE_COLOUR = white r g b
+                        COLOR_BASE_MINIMAP_INDOORS;//WHITE_COLOUR; // 0,1,2,3 + WHITE_COLOUR = white r g b
 
       valueItemsMap = mapItems[y * MASTER_MAP_WIDTH +
                                x]; // 1-8 pickable items, 16 boss alive
@@ -1038,7 +1036,7 @@ void updateProtaBlinkOnMiniMap() {
   if (minimapLayersStatus & 0x01) { // 0
     paint4x4SquareAtMiniMapXY(3, 3, onColor);
   } else {
-    paint4x4SquareAtMiniMapXY(3, 3, 255);
+    paint4x4SquareAtMiniMapXY(3, 3, WHITE_COLOUR);
   }
   // turn status
   minimapLayersStatus = (minimapLayersStatus & 0xFE) |

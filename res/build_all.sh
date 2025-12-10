@@ -36,7 +36,35 @@ python3 ../tools/getBitmap.py compass.bmp
 python3 ../tools/getBitmap.py x.bmp
 
 
-
-
-
+cp prota_running_shooting30x800.raw ../src/bin/pro_1.raw
+cp prota_running_shooting_gun_bazooka30x1040.raw ../src/bin/pro_2.raw
+cp prota_dying*.raw ../src/bin/pro_0.raw
+cp enemy0_running_shooting*.raw ../src/bin/ene0_1.raw
+cp enemy0_dying*.raw ../src/bin/ene0_0.raw
+cp enemy1_walking_hitting*.raw ../src/bin/ene1_1.raw
+cp enemy1_dying*.raw ../src/bin/ene1_0.raw
+cp milady_walking_RaisingSkirt*.raw ../src/bin/milady_0.raw
+cp actor_explosion_dying*.raw ../src/bin/explosio.raw
+cp dashboard*.raw ../src/bin/dboard.raw
+cp weapons_dashboard*.raw ../src/bin/weapons.raw
+cp oldLady_walking_hitting*.raw ../src/bin/oldLdy_1.raw
+cp oldLady_dying*.raw ../src/bin/oldLdy_0.raw
+cp loading_screen_logo*.raw ../src/bin/opening.raw
+cp enemy2_running_attacking*.raw ../src/bin/ene2_1.raw
+cp enemy2_dying*.raw ../src/bin/ene2_0.raw
+cp doctor_running_catching*.raw ../src/bin/doctor_0.raw
+cp poli_running_shooting*.raw ../src/bin/poli_1.raw
+cp poli_dying*.raw ../src/bin/poli_0.raw
+cp tele_new_broken*.raw ../src/bin/tele_0.raw
+cp chair_new_broken*.raw ../src/bin/chair_0.raw
+cp table_new_broken*.raw ../src/bin/table_0.raw
+cp boss_sitting_dying*.raw ../src/bin/boss_0.raw
+cp collectable_items*.raw ../src/bin/items.raw
+cp bulletproofVest*.raw ../src/bin/bulletPV.raw
+cp font6x258.raw ../src/bin/font6x6.raw
+cp fontb6x258.raw ../src/bin/fontb6x6.raw
+cp injuryBarEmpty*.raw ../src/bin/barEmpty.raw
+cp injuryBarFull*.raw ../src/bin/barFull.raw
+cp compass*.raw ../src/bin/compass.raw
+cp x*.raw ../src/bin/x.raw
 

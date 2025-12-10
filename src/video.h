@@ -13,16 +13,16 @@
 
 
 #define BLACK_COLOUR    1
-#define WHITE_COLOUR    2
-#define RED_COLOUR      3
-#define GREEN_COLOUR    4
-#define BLUE_COLOUR     5
-#define ORANGE_COLOUR   6
-#define YELLOW_COLOUR   7
-#define PURPLE_COLOUR   9
+#define WHITE_COLOUR    254
+#define RED_COLOUR      32
+#define GREEN_COLOUR    201
+#define BLUE_COLOUR     138
+#define ORANGE_COLOUR   180
+#define YELLOW_COLOUR   244
+#define PURPLE_COLOUR   55
+#define COLOR_BASE_MINIMAP_INDOORS 92;//124
 
-
-#define PRINTER_PAPER_COLOR 11
+#define PRINTER_PAPER_COLOR 210
 
 #define HEIGHTBAR  7
 
