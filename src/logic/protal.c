@@ -481,14 +481,19 @@ void protaPlayerControl(int i) {
       actorList[i].SpriteId =
           currentSelectedWeapon != WEAPON_GUN
               ? PROTA_STILL_RIGHT
-              : PROTA_STILL_NO_WEAPON_RIGHT; // next func increases this
+              : PROTA_STILL_NO_WEAPON_RIGHT-1; // next func increases this
                                              // straight away
+                                       
     } else if (actorList[i].Direction == ACTOR_LEFT) {
       actorList[i].SpriteId =
           currentSelectedWeapon != WEAPON_GUN
               ? PROTA_STILL_LEFT
-              : PROTA_STILL_NO_WEAPON_LEFT; // next func increases this straight
+              : PROTA_STILL_NO_WEAPON_LEFT-1; // next func increases this straight
                                             // away
+                                             if (actorList[i].SpriteId==PROTA_STILL_NO_WEAPON_LEFT) {
+                                              delayALot();
+                                             }
+
     }
     actorSetSpeedX(i, 0);
   }

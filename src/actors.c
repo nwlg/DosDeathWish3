@@ -23,7 +23,7 @@
 
 unsigned char Prota_Dying_Scenes[40 * 400];
 unsigned char Prota_Running_Shooting_Scenes[31 * 800];
-unsigned char Prota_Running_Shooting_Gun_Bazooka_Scenes[30 * 1040];
+unsigned char Prota_Running_Shooting_Gun_Bazooka_Scenes[30 * 1080];
 
 unsigned char Enemy0_Dying_Scenes[40 * 400];
 unsigned char Enemy0_Running_Shooting_Scenes[31 * 400];

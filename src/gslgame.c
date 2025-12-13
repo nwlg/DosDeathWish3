@@ -124,6 +124,8 @@ void gameSubstatus_Game_StartScreen() {
 void gameSubstatus_Game_MainLoop() {
   unsigned char aKey;
 
+  printf("actorList[protaActorIndex].SpriteId=%d\n", actorList[protaActorIndex].SpriteId);
+
   aKey = controllerStatus;
   if ((gameOverFlag==1) && (aKey == SCAN_SPACE)){
       aKey = getControllerStatus();
