@@ -30,50 +30,14 @@ void protaLogicUpdate(int i) {
   unsigned char index, indexNext;
   unsigned char tmpWeapon;
 
+  actorList[i].AnimCnt=actorList[i].AnimCnt+1;
+
   switch (actorList[i].Status) {
   case STATUS_PROTA_PLAYER_CONTROL:
             protaPlayerControl(i);  //BAU
             break;
 
-/*
-    switch (actorList[i].SubStatus) {
-        case 0:
-            protaPlayerControl(i);  //BAU
-            break;
 
-        case SUBSTATUS_PROTA_NO_AMMO_0:
-          actorList[i].Counter0--;
-          if (actorList[i].Counter0 == 0) {
-            actorList[i].Status = SUBSTATUS_PROTA_NO_AMMO_1;
-            actorList[i].Counter0 = 30;
-            actorList[i].SpriteId = PROTA_OUTOFAMMO_1;
-          }
-          break;
-        
-        case SUBSTATUS_PROTA_NO_AMMO_1:
-          actorList[i].Counter0--;
-          if (actorList[i].Counter0 == 0) {
-            actorList[i].Status = SUBSTATUS_PROTA_NO_AMMO_2;
-            actorList[i].Counter0 = 20;
-            actorList[i].SpriteId = PROTA_OUTOFAMMO_0;
-          }
-          break;
-
-        case SUBSTATUS_PROTA_NO_AMMO_2:
-          actorList[i].Counter0--;
-          if (actorList[i].Counter0 == 0) {
-            actorList[i].Moving = 1; // allow movement
-            actorList[i].SpeedX.SpeedXWord = 0x0000;
-            actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
-                                        ? PROTA_STILL_RIGHT
-                                        : PROTA_STILL_LEFT;
-            actorList[i].SubStatus = 0; // back to normal BAU
-            actorList[i].Status = STATUS_PROTA_PLAYER_CONTROL; // JUST in case , probably not needed
-          }
-          break;
-    }
-    break;
-    */
   case STATUS_PROTA_HURT_START:
     if(actorList[i].Counter1 == ACTOR_ENEMY0_ID){
       if (drawBulletImpact()==1) {
@@ -375,7 +339,7 @@ void protaUpdateScenesLogic(int i) {
   if (actorList[i].Status == STATUS_PROTA_PLAYER_CONTROL &&
       actorList[i].SpeedX.SpeedXWord != 0) {
     // 6 scenes per side
-    if ((ticks & 0x07) == 0) {
+    if ((actorList[i].AnimCnt & 0x07) == 0) {
       protaUpdateScenesLogicCore(i);
     }
   }
@@ -481,19 +445,15 @@ void protaPlayerControl(int i) {
       actorList[i].SpriteId =
           currentSelectedWeapon != WEAPON_GUN
               ? PROTA_STILL_RIGHT
-              : PROTA_STILL_NO_WEAPON_RIGHT-1; // next func increases this
+              : PROTA_STILL_NO_WEAPON_RIGHT; // next func increases this
                                              // straight away
                                        
     } else if (actorList[i].Direction == ACTOR_LEFT) {
       actorList[i].SpriteId =
           currentSelectedWeapon != WEAPON_GUN
               ? PROTA_STILL_LEFT
-              : PROTA_STILL_NO_WEAPON_LEFT-1; // next func increases this straight
+              : PROTA_STILL_NO_WEAPON_LEFT; // next func increases this straight
                                             // away
-                                             if (actorList[i].SpriteId==PROTA_STILL_NO_WEAPON_LEFT) {
-                                              delayALot();
-                                             }
-
     }
     actorSetSpeedX(i, 0);
   }
