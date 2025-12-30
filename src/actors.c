@@ -44,7 +44,8 @@ unsigned char Enemy2_Running_Attacking_Scenes[28 * 640];
 unsigned char Doctor_Running_Catching_Scenes[29 * 960];
 
 unsigned char Poli_Dying_Scenes[40 * 400];
-unsigned char Poli_Running_Shooting_Scenes[28 * 666];
+
+unsigned char Poli_Running_Shooting_Scenes[30 * 720];
 
 unsigned char Tele_New_Broken_Scenes[27 * 62];
 
@@ -342,25 +343,24 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 22), -15, -20, &commonShape},
     {29, 40, Doctor_Running_Catching_Scenes + (29 * 40 * 23), -15, -20, &commonShape},
 
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 0), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 1), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 2), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 3), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 4), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 5), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 6), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 7), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 8), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 9), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 10), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 11), -15, -17, &commonShape},
-
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 12), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 13), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 14), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 15), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 16), -15, -17, &commonShape},
-    {28, 37, Poli_Running_Shooting_Scenes + (28 * 37 * 17), -15, -17, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 0), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 1), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 2), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 3), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 4), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 5), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 6), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 7), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 8), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 9), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 10), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 11), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 12), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 13), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 14), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 15), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 16), -15, -20, &commonShape},
+    {30, 40, Poli_Running_Shooting_Scenes + (30 * 40 * 17), -15, -20, &commonShape},
 
     {40, 40, Poli_Dying_Scenes + (40 * 40 * 0), -20, -20, &commonShape},
     {40, 40, Poli_Dying_Scenes + (40 * 40 * 1), -20, -20, &commonShape},

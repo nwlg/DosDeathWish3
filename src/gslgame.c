@@ -88,9 +88,9 @@ void gameSubstatus_Game_Init() {
 
 void gameSubstatus_Game_StartStage() { 
   if (gameOverFlag==0){
-    initSound("bin\\music1.vgm");    //game
+    initSound("bin\\inGame.vgm");    //game
   } else {
-      initSound("bin\\music0.vgm"); //demo
+      initSound("bin\\intro.vgm"); //demo
   }
   nextSubStatus(); }
 
