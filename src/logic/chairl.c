@@ -2,11 +2,13 @@
 #include "doctorl.h"
 #include "../actors.h"
 #include "../map.h"
+#include "../glmain.h"
 
 void chairLogicInit(int i) {
 
   actorList[i].Status = STATUS_CHAIR_NEW;
   actorList[i].SpriteId = CHAIR_NEW_0;
+  actorList[i].Y.Ybytes.Y = ACTOR_Y - 8+3+2;
 }
 
 void chairLogicUpdate(int i) {

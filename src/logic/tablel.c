@@ -2,11 +2,13 @@
 #include "../actors.h"
 #include "../map.h"
 #include "doctorl.h"
+#include "../glmain.h"
 
 void tableLogicInit(int i) {
 
   actorList[i].Status = STATUS_TABLE_NEW;
   actorList[i].SpriteId = TABLE_NEW_0;
+  actorList[i].Y.Ybytes.Y = ACTOR_Y -3;
 }
 
 void tableLogicUpdate(int i) {

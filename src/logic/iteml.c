@@ -9,8 +9,17 @@
 // Parameter0 has the itemType
 
 void itemLogicInit(int i) {
+  unsigned char itemType;
+
+  itemType = actorList[i].Parameter0;
   actorList[i].Moving = 0;
   actorList[i].SpriteId = ITEM_BAZOOKA_0 + actorList[i].Parameter0;
+  if (itemType == ITEMTYPE_PURSE || itemType == ITEMTYPE_AIDKIT || itemType == ITEMTYPE_PLUNGER ) {
+    actorList[i].Y.Ybytes.Y = ACTOR_Y +8+4;
+  } 
+  if (itemType == ITEMTYPE_ARMOR) {
+    actorList[i].Y.Ybytes.Y = ACTOR_Y +8+8;
+  } 
 }
 
 void itemLogicUpdate(int i) {
