@@ -2,11 +2,13 @@
 #include "doctorl.h"
 #include "../actors.h"
 #include "../map.h"
+#include "../glmain.h"
 
 void teleLogicInit(int i) {
 
   actorList[i].Status = STATUS_TELE_NEW;
   actorList[i].SpriteId = TELE_NEW_0;
+  actorList[i].Y.Ybytes.Y = ACTOR_Y - 8+3;
 }
 
 void teleLogicUpdate(int i) {

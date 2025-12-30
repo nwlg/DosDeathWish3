@@ -125,6 +125,7 @@ void gameSubstatus_Game_MainLoop() {
   unsigned char aKey;
 
   //printf("actorList[protaActorIndex].SpriteId=%d\n", actorList[protaActorIndex].SpriteId);
+    //printf("map=%04x\n",(masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] & 0xc0));
 
   aKey = controllerStatus;
   if ((gameOverFlag==1) && (aKey == SCAN_SPACE)){
@@ -326,8 +327,7 @@ void updateMasterMapLocationXYAndProtaWorldXY(int actorIndex) {
 
 
 
-void processUpdateRequest() {
-
+void processUpdateRequest() {  
   if ((updateRequests & 0x0001) != 0) {
     updateDetailMiniMapOnScreenByLookAtDirection();
     updateRequests = updateRequests & 0xFFFE; // clear bit0

@@ -1027,16 +1027,18 @@ void cleanItemOrBossFromFullMiniMapBitmapItemsAndPersistentActors(int actorIndex
 
 void updateProtaBlinkOnMiniMap() {
   unsigned char onColor;
-  onColor =
-      (masterMap[getMasterMapXYOffset(masterMapLocationX, masterMapLocationY)] &
-       0xc0) == 0
-          ? 2
-          : 1; // 2 street, 1 indoors color
+
+  //take color from minimap
+  onColor = *(fullMiniMapBitmapOnRamMulticolor +
+            ((((masterMapLocationY) << 2) + 8) *
+             MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH) +
+            ((masterMapLocationX) << 2) + 8);
+
 
   if (minimapLayersStatus & 0x01) { // 0
     paint4x4SquareAtMiniMapXY(3, 3, onColor);
   } else {
-    paint4x4SquareAtMiniMapXY(3, 3, WHITE_COLOUR);
+    paint4x4SquareAtMiniMapXY(3, 3, GREEN_COLOUR);
   }
   // turn status
   minimapLayersStatus = (minimapLayersStatus & 0xFE) |
