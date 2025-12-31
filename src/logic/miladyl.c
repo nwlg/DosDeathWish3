@@ -13,6 +13,7 @@ void miladyLogicInit(int i) {
   actorList[i].Direction = actorList[i].Parameter0;
   // actorList[i].Counter0 = MILADY_INIT_RAISE_SKIRT;
   actorList[i].Status = STATUS_MILADY_WALKING;
+  actorList[i].Y.Ybytes.Y = ACTOR_Y +2;
 
   if (actorList[i].Direction == ACTOR_RIGHT) {
     actorList[i].SpriteId = MILADY_WALKING_RIGHT_0;
