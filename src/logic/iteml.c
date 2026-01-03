@@ -41,7 +41,7 @@ void itemLogicUpdate(int i) {
     switch (itemType) {
     case ITEMTYPE_BAZOOKA:
       updateAmmunition(10, actorList[i].Parameter0);
-      writeOnPrinterArea("BAZOOKA        AMMO FOUND");
+      writeOnPrinterArea("BAZOOKA AMMO    FOUND");
       break;
     case ITEMTYPE_GUN:
       updateAmmunition(40, actorList[i].Parameter0);
