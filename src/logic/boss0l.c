@@ -53,6 +53,7 @@ void bossLogicUpdate(int i)
                          actorList[i].Y.Ybytes.Y, actorList[i].Direction);
     actorList[bossIndex].SpriteId = ENEMY2_DYING_RIGHT_2;
     actorList[bossIndex].Status = STATUS_ENE2_DEAD;
+    actorList[bossIndex].Direction = ACTOR_RIGHT;
     actorList[i].Id = 0;
     writeOnPrinterArea("BOSS KILLED     RIOT IS UNDER   CONTROL");
     bossesKilledAtTheMoment++;
