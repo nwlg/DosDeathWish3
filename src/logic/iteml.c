@@ -61,7 +61,7 @@ void itemLogicUpdate(int i) {
       writeOnPrinterArea("HEALTH RESTORED DUE TO AID KIT");
       break;
     case ITEMTYPE_PURSE:
-      addScore(50);
+      addScore(50, 0); //actor index is not used in this case
       writeOnPrinterArea("PURSE FOUND AND SCORE INCREASED");
       break;
     case ITEMTYPE_ARMOR:
@@ -73,7 +73,7 @@ void itemLogicUpdate(int i) {
       writeOnPrinterArea("YOU HAVE GOT A  NEW BULLETPROOF VEST");
       break;
     case ITEMTYPE_PLUNGER:
-      addScore(40);
+      addScore(40, 0); //actor index is not used in this case
       writeOnPrinterArea(
           "PLUNGER FOUND   BUT NOT SURE    WHAT TO DO WITH THAT");
       break;

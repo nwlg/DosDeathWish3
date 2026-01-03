@@ -39,7 +39,9 @@ void protaLogicUpdate(int i) {
 
 
   case STATUS_PROTA_HURT_START:
-    if(actorList[i].Counter1 == ACTOR_ENEMY0_ID){
+    if(actorList[i].Counter1 == ACTOR_ENEMY0_ID || actorList[i].Counter1 == ACTOR_POLI_ID) {
+      getchar();///
+
       if (drawBulletImpact()==1) {
         actorList[i].Life += 6;
       } else {
@@ -152,8 +154,7 @@ void protaLogicUpdate(int i) {
       if (index != 255) // found hittable actor
       {
         actorList[index].Status = actorList[index].IAmHitStatus;
-        addScore(1);
-
+        addScore(1,index);
       } // machinegun
       playSample(SFX_GUN);
       actorList[i].Counter0 = PROTA_SHOOTING_FRAMES / 4; // very fast
@@ -167,7 +168,7 @@ void protaLogicUpdate(int i) {
       if (index != 255) // found hittable actor
       {
         actorList[index].Status = actorList[index].IAmHitStatus;
-        addScore(2);
+        addScore(2,index);
       }
       playSample(SFX_SHOTGUN);
       actorList[i].Counter0 = PROTA_SHOOTING_FRAMES * 2;
@@ -198,7 +199,7 @@ void protaLogicUpdate(int i) {
         if (index != 255) // found hittable actor
         {
           actorList[index].Status = actorList[index].IAmHitStatus;
-          addScore(3);
+          addScore(3,index);
         }
         playSample(SFX_GUN);
         actorList[i].Counter0 = PROTA_SHOOTING_FRAMES; // fast
@@ -236,7 +237,7 @@ void protaLogicUpdate(int i) {
         {
           actorList[index].Status =
               actorList[index].IAmHitStatus + 1; // exploding status
-              addScore(4);
+              addScore(4,index);
           // searches next close enemy to one just killed ... chance for a
           // double kill!
           indexNext = getNextHittableActorIndexForBazooka(index);
@@ -246,7 +247,7 @@ void protaLogicUpdate(int i) {
                     50) { // so if it's so close
               actorList[indexNext].Status =
                   actorList[indexNext].IAmHitStatus + 1; // exploding status
-              addScore(3);
+              addScore(3,index);
               writeOnPrinterArea("BAZOOKA DOUBLE  KILL"); 
             }
           }

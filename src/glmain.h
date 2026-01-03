@@ -29,11 +29,13 @@ extern unsigned char currentSelectedWeapon;
 extern unsigned char potentiallyCatchable;
 
 
-extern unsigned int score;
+extern signed int score;
 extern unsigned int highScore;
 
 extern unsigned short ammunition[4]; // 0-bazooka, 1-gun, 2-machinegun, 3-shotgun
 extern unsigned char bossesKilledAtTheMoment;
+
+extern unsigned char innocentsKilled;
 
 extern unsigned char debugKeyPressed;//TODO: remove
 
@@ -53,7 +55,8 @@ extern unsigned char debugKeyPressed;//TODO: remove
 #define GAMESTATUS_GAME     2
 #define GAMESTATUS_EXIT     3
 
-
+#define MAX_INNOCENTS_KILLED  2
+#define COPS_KILL_PROTA_LOCATION 54
 
 #define SCAN_UP    0x48
 #define SCAN_DOWN  0x50

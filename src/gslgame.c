@@ -31,6 +31,7 @@ void gameSubstatus_Game_Init() {
 
   minimapLayersStatus = 0;
   score = 0;
+  innocentsKilled = 0;
   updateRequests = 0x0181;
   bossesKilledAtTheMoment = 0;
 
@@ -443,15 +444,31 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll() {
  ####  #      #    # #    # #    # #     #  ####    #    ####  #    #  ####
 */
 void spawnActors(unsigned char alwaysSpawn) {
-  unsigned char direction;
-  int i;
+  unsigned char direction, actorIdToSpawn;
+  unsigned int i;
   //return;
   direction = ACTOR_LEFT + ((ticks >> 1) & 0x01); // 3 or 4
   i = rand() % 200;
+
+  if (gameOverFlag==0 && innocentsKilled>MAX_INNOCENTS_KILLED){ // no demo and killed many innocents, spawns just cops, harlots and old ladies
+    if (ticks<50){
+      actorIdToSpawn = ACTOR_MILADY_ID;
+    } else { 
+      if (ticks<100) {
+        actorIdToSpawn = ACTOR_OLDLADY_ID;
+      } else {
+        actorIdToSpawn = ACTOR_POLI_ID;
+      }
+    }
+  } else {
+    actorIdToSpawn = (rand() % 6) + ACTOR_ENEMY0_ID;
+  }
+
+
   if (i < 2) {
     if (direction == ACTOR_LEFT) {
       if (currentMapPivot < streetEndPixels - 160 - 32 - 32) {
-        if (addActor((rand() % 6) + ACTOR_ENEMY0_ID, currentMapPivot + 320, ACTOR_Y,
+        if (addActor(actorIdToSpawn, currentMapPivot + 320, ACTOR_Y,
                  direction)==0){
                   updateMasterMapLocationXYAndProtaWorldXY(0);
                   printf("**************************0\n");
@@ -459,7 +476,7 @@ void spawnActors(unsigned char alwaysSpawn) {
       }
     } else {
       if (currentMapPivot > 64) {
-        if (addActor((rand() % 6) + ACTOR_ENEMY0_ID, currentMapPivot - 0, ACTOR_Y,
+        if (addActor(actorIdToSpawn, currentMapPivot - 0, ACTOR_Y,
                  direction)==0){
                   updateMasterMapLocationXYAndProtaWorldXY(0);
                   printf("**************************1\n");
@@ -474,6 +491,7 @@ void spawnActors(unsigned char alwaysSpawn) {
     }
   }
 
+  // spawn doctors?
   if (potentiallyCatchable != 255 &&
       actorList[potentiallyCatchable].CaughtByDoctor == DOCTOR_PATIENT_AVAILABLE_TO_BE_SAVED) {
     if ((direction == ACTOR_LEFT) &&
@@ -577,8 +595,23 @@ void updateScoreOnDashboard() {
                  scoreString, fontb6x6);
 }
 
-void addScore(int value) {
+void addScore(int value, int actorIndex) {
+
+  if (actorList[actorIndex].Id == ACTOR_OLDLADY_ID || actorList[actorIndex].Id == ACTOR_POLI_ID) {
+    value = value * -1; // subtract points when prota hits innocents
+    if (innocentsKilled<100) { // don't increase this beyond 100
+      innocentsKilled++;
+      if (innocentsKilled==MAX_INNOCENTS_KILLED){
+        writeOnPrinterArea("MANY INNOCENTS  WERE KILLED");
+        hittableActorsByActor[COPS_KILL_PROTA_LOCATION]=ACTOR_PROTA_ID; // now cops can kill prota
+      }
+    }
+  }
+
   score += value;
+  if (score<0){
+    score = 0;
+  }
   if (highScore < score) {
     highScore = score; // update high score
   }

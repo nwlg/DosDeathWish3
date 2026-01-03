@@ -463,5 +463,6 @@ extern Actor actorList[MAX_NUMBER_ACTORS];
 extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
 // SpriteId, Life, CollisionCfg, LogicUpdate, KillLogic, UpdateScenes
 extern ActorInitDefault actorDefaultByType[15];
+extern unsigned char hittableActorsByActor[14 * 9];
 
 #endif
