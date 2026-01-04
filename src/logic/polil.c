@@ -77,7 +77,7 @@ void poliLogicUpdate(int i)
           if (actorList[index].Life != 0)
           {
             actorList[index].Status = actorList[index].IAmHitStatus;
-            actorList[i].Counter1 = ACTOR_POLI_ID; // to know who hit
+            actorList[index].Counter1 = ACTOR_POLI_ID; // to know who hit, useful for prota hurt logic
           }
         }
       }

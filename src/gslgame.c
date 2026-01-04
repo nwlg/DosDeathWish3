@@ -604,6 +604,10 @@ void addScore(int value, int actorIndex) {
       if (innocentsKilled==MAX_INNOCENTS_KILLED){
         writeOnPrinterArea("MANY INNOCENTS  WERE KILLED");
         hittableActorsByActor[COPS_KILL_PROTA_LOCATION]=ACTOR_PROTA_ID; // now cops can kill prota
+      } else {
+        if (innocentsKilled<MAX_INNOCENTS_KILLED){
+          writeOnPrinterArea("DO NOT HURT     INNOCENTS");
+        }
       }
     }
   }

@@ -55,7 +55,7 @@ extern unsigned char debugKeyPressed;//TODO: remove
 #define GAMESTATUS_GAME     2
 #define GAMESTATUS_EXIT     3
 
-#define MAX_INNOCENTS_KILLED  2
+#define MAX_INNOCENTS_KILLED  15
 #define COPS_KILL_PROTA_LOCATION 54
 
 #define SCAN_UP    0x48

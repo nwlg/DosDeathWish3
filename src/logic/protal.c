@@ -39,9 +39,7 @@ void protaLogicUpdate(int i) {
 
 
   case STATUS_PROTA_HURT_START:
-    if(actorList[i].Counter1 == ACTOR_ENEMY0_ID || actorList[i].Counter1 == ACTOR_POLI_ID) {
-      getchar();///
-
+    if((actorList[i].Counter1 == ACTOR_ENEMY0_ID) || (actorList[i].Counter1 == ACTOR_POLI_ID)) {//prota hurt by cops(when many innocent killed) and always enemy0 bullets
       if (drawBulletImpact()==1) {
         actorList[i].Life += 6;
       } else {
