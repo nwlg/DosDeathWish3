@@ -34,7 +34,7 @@ python3 ../tools/getBitmap.py injuryBarEmpty.bmp
 python3 ../tools/getBitmap.py injuryBarFull.bmp
 python3 ../tools/getBitmap.py compass.bmp
 python3 ../tools/getBitmap.py x.bmp
-
+python3 ../tools/getBitmap.py final_boss.bmp
 
 cp prota_running_shooting30x800.raw ../src/bin/pro_1.raw
 cp prota_running_shooting_gun_bazooka30x1040.raw ../src/bin/pro_2.raw
@@ -67,4 +67,5 @@ cp injuryBarEmpty*.raw ../src/bin/barEmpty.raw
 cp injuryBarFull*.raw ../src/bin/barFull.raw
 cp compass*.raw ../src/bin/compass.raw
 cp x*.raw ../src/bin/x.raw
+cp final_boss*.raw ../src/bin/fboss.raw
 

@@ -57,6 +57,8 @@ unsigned char Boss_Sitting_Dying_Scenes[38 * 80];
 
 unsigned char CollectableItems[32 * 128];
 
+unsigned char FinalBoss_Scenes[40 * 160];
+
 const unsigned char COUNTER_DESINTEGRATION_BODY = 180;
 const unsigned char COUNTER_INIT_DESINTEGRATION_BODY = 20;
 
@@ -65,7 +67,7 @@ const unsigned char COUNTER_INIT_DESINTEGRATION_BODY = 20;
 CollisionBoxInfo commonShape = {0, 0, 15, 20};
 
 Actor actorList[MAX_NUMBER_ACTORS];
-ActorInitDefault actorDefaultByType[15] = {
+ActorInitDefault actorDefaultByType[17] = {
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START, &protaLogicInit, &protaLogicUpdate,
      &protaKillLogic, &protaUpdateScenesLogic}, // not in use!
     {PROTA_STILL_RIGHT, 10, 0, STATUS_PROTA_HURT_START,&protaLogicInit, &protaLogicUpdate,
@@ -100,7 +102,7 @@ ActorInitDefault actorDefaultByType[15] = {
 
 // HittableActors
 //  Prota is first entry and so on
-unsigned char hittableActorsByActor[14 * 9] = {
+unsigned char hittableActorsByActor[16 * 9] = {
     ACTOR_ENEMY0_ID, ACTOR_ENEMY1_ID, ACTOR_ENEMY2_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID,ACTOR_TELE_ID,ACTOR_CHAIR_ID,ACTOR_TABLE_ID,ACTOR_BOSS0_ID,     // ACTOR_PROTA_ID
     ACTOR_PROTA_ID, ACTOR_POLI_ID, ACTOR_OLDLADY_ID, 255, 255, 255, 255, 255,255,                                      // ACTOR_ENEMY0_ID
     ACTOR_PROTA_ID, ACTOR_ENEMY0_ID, ACTOR_OLDLADY_ID, ACTOR_POLI_ID, 255, 255, 255, 255,255,                              // ACTOR_ENEMY1_ID
@@ -114,7 +116,9 @@ unsigned char hittableActorsByActor[14 * 9] = {
     255, 255, 255, 255, 255,255,255,255,255,                                                                           // ACTOR_BOSS0_ID                        
     255, 255, 255, 255, 255,255,255,255,255,                                                                          // ACTOR_ITEM_ID  
     255,255,255,255,255,255,255,255,255,                                                                              // ACTOR_EXPLOSION_ID
-    255,255,255,255, 255,255,255,255,255                                                                              // ACTOR_DOCTOR_ID
+    255,255,255,255, 255,255,255,255,255,                                                                              // ACTOR_DOCTOR_ID
+    255,255,255,255, 255,255,255,255,255,                                                                              // ACTOR_FINALBOSS_ID
+    255,255,255,255, 255,255,255,255,255                                                                              // ACTOR_PROTA_BULLSEYE_ID    
   }; 
 
 SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
@@ -396,8 +400,12 @@ SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES] = {
     {32, 16, CollectableItems + (32 * 16 * 4), -16, -8, &commonShape},
     {32, 16, CollectableItems + (32 * 16 * 5), -16, -8, &commonShape},
     {32, 16, CollectableItems + (32 * 16 * 6), -16, -8, &commonShape},
-    {32, 16, CollectableItems + (32 * 16 * 7), -16, -8, &commonShape}
-       
+    {32, 16, CollectableItems + (32 * 16 * 7), -16, -8, &commonShape},
+
+    {40, 40, FinalBoss_Scenes + (40 * 40 * 0), -20, -20, &commonShape},
+    {40, 40, FinalBoss_Scenes + (40 * 40 * 1), -20, -20, &commonShape},
+    {40, 40, FinalBoss_Scenes + (40 * 40 * 2), -20, -20, &commonShape},
+    {40, 40, FinalBoss_Scenes + (40 * 40 * 3), -20, -20, &commonShape}
   };
 
 void loadFile(char *filename, unsigned char *dest)
@@ -458,6 +466,7 @@ void loadSprites()
   
   loadFile("bin\\items.raw", CollectableItems);
 
+  loadFile("bin\\fboss.raw", FinalBoss_Scenes);
 }
 
 void cleanActors()

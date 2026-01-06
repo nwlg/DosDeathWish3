@@ -430,6 +430,11 @@ typedef struct {
 #define ITEM_ARMOR_0                     244
 #define ITEM_AIDKIT_0                    245
 #define ITEM_PLUNGER_0                   246
+// !!!!!!!!! WARNING !!!!!!!!! there is a scene missing!
+#define PROTA_BULLSEYE_0            248
+#define FINALBOSS_WALK_0            249
+#define FINALBOSS_WALK_1            250
+#define FINALBOSS_SHOOT_0           251  
 
 /// END SPRITE SCENES -----------------------
 
@@ -451,18 +456,20 @@ typedef struct {
 #define ACTOR_ITEM_ID 12
 #define ACTOR_EXPLOSION_ID 13
 #define ACTOR_DOCTOR_ID 14
+#define ACTOR_FINALBOSS_ID 15
+#define ACTOR_PROTA_BULLSEYE_ID 16
 
 #define NO_STATUS 0
 #define GENERIC_BAU_STATUS 0
 
-#define NUMBER_OF_SPRITE_SCENES 248
+#define NUMBER_OF_SPRITE_SCENES 252
 #define ACTOR_LOWER_STREET_MIN 32 + 8
 #define ACTOR_UPPER_STREET_MAX 64 + 32 + 16
 
 extern Actor actorList[MAX_NUMBER_ACTORS];
 extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
 // SpriteId, Life, CollisionCfg, LogicUpdate, KillLogic, UpdateScenes
-extern ActorInitDefault actorDefaultByType[15];
-extern unsigned char hittableActorsByActor[14 * 9];
+extern ActorInitDefault actorDefaultByType[17];
+extern unsigned char hittableActorsByActor[16 * 9];
 
 #endif
