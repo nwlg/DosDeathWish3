@@ -1,6 +1,8 @@
 #ifndef GSLGAME_H
 #define GSLGAME_H
 
+extern unsigned char bossesLeft;
+
 #define GAMESUBSTATUS_GAME_INIT         0
 #define GAMESUBSTATUS_GAME_STARTSTAGE   1
 #define GAMESUBSTATUS_GAME_STARTSCREEN  2
