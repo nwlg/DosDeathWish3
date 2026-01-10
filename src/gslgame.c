@@ -33,7 +33,7 @@ void gameSubstatus_Game_Init() {
   score = 0;
   innocentsKilled = 0;
   updateRequests = 0x0181;
-  bossesKilledAtTheMoment = 0;
+  bossesKilledAtTheMoment = 6;//0;
 
   ammunition[0] = 10; // bazooka
   ammunition[1] = 40; // gun
@@ -96,17 +96,28 @@ void gameSubstatus_Game_StartStage() {
   nextSubStatus(); }
 
 void gameSubstatus_Game_StartScreen() {
-  // printf("gameSubstatus_Game_StartStage1111: %u\n", printerAreaBuffer[114]);
-  // waitForKeyPress();
-  // delayALot();
+  unsigned char temporaryProtaLife;
 
   cleanActorsButProta();
 
-  getReadyProtaAtStreetLocationAndSetScreenScroll();
+  if (
+        (((protaWorldX >> 8) / 320) == FINALSCREEN_MASTERMAPLOCATION_X)
+      &&
+      (((protaWorldY >> 8) / 320) == FINALSCREEN_MASTERMAPLOCATION_Y)
+  ) {
+    // About to start last scene. Prota becomes a bullsteye target
+      temporaryProtaLife = actorList[protaActorIndex].Life;
+      // kill original prota (prota.c, Charles Bronson a.k.a. Paul Kersey a.k.a. Papa Cristobal)
+      actorList[protaActorIndex].Id = 0;
+      // create new prota (bullseye) assigning new life
+      actorList[protaActorIndex].Life = temporaryProtaLife;
+      // assign new protaActorIndex
+      protaActorIndex = addActor(ACTOR_PROTA_BULLSEYE_ID, 160, ACTOR_Y, ACTOR_RIGHT);
+      // create final boss
+      addActor(ACTOR_FINALBOSS_ID, 100, ACTOR_Y, 0); //
+    }
 
-  // printf("gameSubstatus_Game_StartStage22222: %u\n", printerAreaBuffer[114]);
-  // waitForKeyPress();
-  // delayALot();
+  getReadyProtaAtStreetLocationAndSetScreenScroll();
 
   updateCompassOnScreen();
 
@@ -349,29 +360,42 @@ void processUpdateRequest() {
     updateRequests = updateRequests & 0xFFF7; // clear bit3
   }
   if ((updateRequests & 0x0010) != 0) {               // enter door
-    lookAtDirection = (lookAtDirection + 2) & 0x0003; // turns 180degrees
-    gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
-    switch (lookAtDirection) {
-    case LOOKAT_NORTH:
-      // it was looking a door at South,
-      protaWorldY =
-          protaWorldY + (320 << 8); // bits 0-7 fraction, bits 8-25 int
-      break;
-    case LOOKAT_SOUTH:
-      // it was looking a door at North
-      protaWorldY =
-          protaWorldY - (320 << 8); // bits 0-7 fraction, bits 8-25 int
-      break;
-    case LOOKAT_EAST:
-      // it was looking a door at West
-      protaWorldX =
-          protaWorldX - (320 << 8); // bits 0-7 fraction, bits 8-25 int
-      break;
-    case LOOKAT_WEST:
-      // it was looking a door at East
-      protaWorldX =
-          protaWorldX + (320 << 8); // bits 0-7 fraction, bits 8-25 int
-      break;
+
+    if ( (   
+      (((protaWorldX >> 8) / 320) == FINALSCREEN_TRIGGER_MASTERMAPLOCATION_X)
+      &&
+      (((protaWorldY >> 8) / 320) == FINALSCREEN_TRIGGER_MASTERMAPLOCATION_Y))
+          && 
+          (bossesKilledAtTheMoment != 6) 
+        ) {
+        writeOnPrinterArea("RESTRICTED      ACCESS          YOU MUST KILL   ALL THE BOSSES");
+
+      }else{
+
+      lookAtDirection = (lookAtDirection + 2) & 0x0003; // turns 180degrees
+      gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
+      switch (lookAtDirection) {
+      case LOOKAT_NORTH:
+        // it was looking a door at South,
+        protaWorldY =
+            protaWorldY + (320 << 8); // bits 0-7 fraction, bits 8-25 int
+        break;
+      case LOOKAT_SOUTH:
+        // it was looking a door at North
+        protaWorldY =
+            protaWorldY - (320 << 8); // bits 0-7 fraction, bits 8-25 int
+        break;
+      case LOOKAT_EAST:
+        // it was looking a door at West
+        protaWorldX =
+            protaWorldX - (320 << 8); // bits 0-7 fraction, bits 8-25 int
+        break;
+      case LOOKAT_WEST:
+        // it was looking a door at East
+        protaWorldX =
+            protaWorldX + (320 << 8); // bits 0-7 fraction, bits 8-25 int
+        break;
+      }
     }
     updateRequests = updateRequests & 0xFFEF; // clear bit4
   }

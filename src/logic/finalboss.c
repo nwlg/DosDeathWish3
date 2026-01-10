@@ -6,7 +6,7 @@
 void finalbossLogicInit(int i) {
   actorList[i].Status = STATUS_FINALBOSS_STILL;
   actorList[i].Moving = 0;
-  actorList[i].Counter0 = 0;
+  actorList[i].Counter0 = FINALBOSS_CHANGE_STATUS_MAX_COUNTER;
 }
 
 void finalbossLogicUpdate(int i) {

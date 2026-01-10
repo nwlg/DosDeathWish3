@@ -100,11 +100,10 @@ ActorInitDefault actorDefaultByType[17] = {
      &explodingKillLogic, &explodingUpdateScenesLogic}, // ACTOR_EXPLOSION_ID
     {DOCTOR_RUNNING_RIGHT_0, 10, 0x01, NO_STATUS, &doctorLogicInit, &doctorLogicUpdate,
      &doctorKillLogic, &doctorUpdateScenesLogic}, // ACTOR_DOCTOR_ID
-    {FINALBOSS_WALK_0, 3, 0x01, GENERIC_BAU_STATUS, &finalbossLogicInit, &finalbossLogicUpdate, 
+    {FINALBOSS_WALK_0, 10, 0x00, STATUS_FINALBOSS_STILL, &finalbossLogicInit, &finalbossLogicUpdate, 
      &finalbossKillLogic, &finalbossUpdateScenesLogic}, // ACTOR_FINALBOSS_ID
      {PROTA_BULLSEYE_0, 10, 0x00, GENERIC_BAU_STATUS, &protabullseyeLogicInit, &protabullseyeLogicUpdate, //beware of health
-     &protabullseyeKillLogic, &protabullseyeUpdateScenesLogic} // ACTOR_PROTA_BULLSEYE_ID
-
+     &protabullseyeKillLogic, &protabullseyeUpdateScenesLogic} // ACTOR_PROTA_BULLSEYE_ID     
 };
 
 // HittableActors
