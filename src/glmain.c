@@ -84,7 +84,7 @@ void gameLogicMain() {
     break;
   case GAMESTATUS_GAME:
     gameLogicGame();
-    break;
+    break;    
   case GAMESTATUS_EXIT:
     gameLogicExit();
     // break is not needed in here.
@@ -133,7 +133,7 @@ void gameLogicIntro() {
 
 void gameLogicMenu() {
   // based on gameSubStatus
-  hittableActorsByActor[COPS_KILL_PROTA_LOCATION]=255;
+  hittableActorsByActor[COPS_KILL_PROTA_LOCATION]=ACTOR_ENEMY0_ID;
   gameLogicGame();
 
 }
