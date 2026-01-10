@@ -14,13 +14,14 @@
 #include <time.h>
 
 int phraseLengthInPixels;
+unsigned char bossesLeft;
 
 void gameSubstatus_Game_Init() {
 
+  bossesLeft = 1;
   phraseLengthInPixels = strlen(demoText) * 7; 
   memset(textBuffer, 0, TEXT_AREA_WIDTH * TEXT_AREA_HEIGHT);
   printString6x6ScrollDemo(textBuffer, demoText, font6x6);
-
 
   lookAtDirection = INITIAL_LOOKAT;
   masterMapLocationX = INITIAL_MASTERMAPLOCATION_X;
@@ -109,6 +110,13 @@ void gameSubstatus_Game_StartScreen() {
   // delayALot();
 
   updateCompassOnScreen();
+
+  if((((protaWorldX >> 8) / 320) == 20 &&((protaWorldY >> 8) / 320) == 1) && bossesLeft == 0) {
+    cleanActors();
+
+    //TODO
+
+  }
 
   nextSubStatus();
 }
@@ -348,32 +356,38 @@ void processUpdateRequest() {
     gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
     updateRequests = updateRequests & 0xFFF7; // clear bit3
   }
-  if ((updateRequests & 0x0010) != 0) {               // enter door
-    lookAtDirection = (lookAtDirection + 2) & 0x0003; // turns 180degrees
-    gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
-    switch (lookAtDirection) {
-    case LOOKAT_NORTH:
-      // it was looking a door at South,
-      protaWorldY =
-          protaWorldY + (320 << 8); // bits 0-7 fraction, bits 8-25 int
-      break;
-    case LOOKAT_SOUTH:
-      // it was looking a door at North
-      protaWorldY =
-          protaWorldY - (320 << 8); // bits 0-7 fraction, bits 8-25 int
-      break;
-    case LOOKAT_EAST:
-      // it was looking a door at West
-      protaWorldX =
-          protaWorldX - (320 << 8); // bits 0-7 fraction, bits 8-25 int
-      break;
-    case LOOKAT_WEST:
-      // it was looking a door at East
-      protaWorldX =
-          protaWorldX + (320 << 8); // bits 0-7 fraction, bits 8-25 int
-      break;
-    }
-    updateRequests = updateRequests & 0xFFEF; // clear bit4
+  if ((updateRequests & 0x0010) != 0) {       //enter door
+    
+      if ( (((protaWorldX >> 8) / 320) == 20 &&((protaWorldY >> 8) / 320) == 2) && bossesLeft != 0 ) {
+        writeOnPrinterArea("RESTRICTED ACCESS               YOU MUST KILL   ALL THE BOSSES");
+      }else{
+         // enter door
+        lookAtDirection = (lookAtDirection + 2) & 0x0003; // turns 180degrees
+        gameSubStatus = GAMESUBSTATUS_GAME_STARTSCREEN;
+        switch (lookAtDirection) {
+        case LOOKAT_NORTH:
+          // it was looking a door at South,
+          protaWorldY =
+              protaWorldY + (320 << 8); // bits 0-7 fraction, bits 8-25 int
+          break;
+        case LOOKAT_SOUTH:
+          // it was looking a door at North
+          protaWorldY =
+              protaWorldY - (320 << 8); // bits 0-7 fraction, bits 8-25 int
+          break;
+        case LOOKAT_EAST:
+          // it was looking a door at West
+          protaWorldX =
+              protaWorldX - (320 << 8); // bits 0-7 fraction, bits 8-25 int
+          break;
+        case LOOKAT_WEST:
+          // it was looking a door at East
+          protaWorldX =
+              protaWorldX + (320 << 8); // bits 0-7 fraction, bits 8-25 int
+          break;
+        }
+      }
+      updateRequests = updateRequests & 0xFFEF; // clear bit4
   }
 
   if ((updateRequests & 0x0040) != 0) {
