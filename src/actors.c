@@ -16,6 +16,8 @@
 #include "logic/chairl.h"
 #include "logic/tablel.h"
 #include "logic/iteml.h"
+#include "logic/finalboss.h"
+#include "logic/protabullseye.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdint.h>
@@ -97,7 +99,12 @@ ActorInitDefault actorDefaultByType[17] = {
     {ACTOR_EXPLOSION_DYING_RIGHT_0, 10, 0x01, NO_STATUS ,&explodingLogicInit, &explodingLogicUpdate,
      &explodingKillLogic, &explodingUpdateScenesLogic}, // ACTOR_EXPLOSION_ID
     {DOCTOR_RUNNING_RIGHT_0, 10, 0x01, NO_STATUS, &doctorLogicInit, &doctorLogicUpdate,
-     &doctorKillLogic, &doctorUpdateScenesLogic} // ACTOR_DOCTOR_ID
+     &doctorKillLogic, &doctorUpdateScenesLogic}, // ACTOR_DOCTOR_ID
+    {FINALBOSS_WALK_0, 3, 0x01, GENERIC_BAU_STATUS, &finalbossLogicInit, &finalbossLogicUpdate, 
+     &finalbossKillLogic, &finalbossUpdateScenesLogic}, // ACTOR_FINALBOSS_ID
+     {PROTA_BULLSEYE_0, 10, 0x00, GENERIC_BAU_STATUS, &protabullseyeLogicInit, &protabullseyeLogicUpdate, //beware of health
+     &protabullseyeKillLogic, &protabullseyeUpdateScenesLogic} // ACTOR_PROTA_BULLSEYE_ID
+
 };
 
 // HittableActors
