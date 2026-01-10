@@ -109,12 +109,13 @@ void gameSubstatus_Game_StartScreen() {
       temporaryProtaLife = actorList[protaActorIndex].Life;
       // kill original prota (prota.c, Charles Bronson a.k.a. Paul Kersey a.k.a. Papa Cristobal)
       actorList[protaActorIndex].Id = 0;
-      // create new prota (bullseye) assigning new life
-      actorList[protaActorIndex].Life = temporaryProtaLife;
-      // assign new protaActorIndex
-      protaActorIndex = addActor(ACTOR_PROTA_BULLSEYE_ID, 160, ACTOR_Y, ACTOR_RIGHT);
       // create final boss
       addActor(ACTOR_FINALBOSS_ID, 100, ACTOR_Y, 0); //
+      // create new prota (bullseye) assigning new life
+      // assign new protaActorIndex
+      // set old prota life to new prota (bullseye)
+      protaActorIndex = addActor(ACTOR_PROTA_BULLSEYE_ID, 160, ACTOR_Y, ACTOR_RIGHT);
+      actorList[protaActorIndex].Life = temporaryProtaLife;
     }
 
   getReadyProtaAtStreetLocationAndSetScreenScroll();

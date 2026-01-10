@@ -8,7 +8,7 @@
 #define STATUS_FINALBOSS_WALKING_SHOOTING   3
 
 #define FINALBOSS_CHANGE_STATUS_MAX_COUNTER  60
-#define FINALBOSS_WALKING_FRAME_COUNT        6
+#define FINALBOSS_WALKING_FRAME_COUNT        12
 #define FINALBOSS_SPEED                      0x0180
 
 void finalbossLogicInit(int i);

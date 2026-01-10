@@ -1,6 +1,7 @@
 #include "protabullseye.h"
 #include "../actors.h"
 #include "../glmain.h"
+#include "../main.h"
 
 // we need to pass actual health in parameter0
 void protabullseyeLogicInit(int i) {
@@ -14,39 +15,51 @@ void protabullseyeLogicInit(int i) {
 void protabullseyeLogicUpdate(int i) {
 
   switch (actorList[i].Status) {
-  case STATUS_PROTABULLSEYE_PLAYER_CONTROL:
-    if (controllerStatus == SCAN_RIGHT &&
-        actorList[i].X.Xbytes.X <= streetEndPixels + ACTOR_UPPER_STREET_MAX) {
-      if (actorList[i].Direction == ACTOR_LEFT) {
-        actorList[i].Direction = ACTOR_RIGHT;
-      }
-      actorSetSpeedX(i, PROTA_BULLSEYE_SPEED_X);
-    } else if (controllerStatus == SCAN_LEFT &&
-               actorList[i].X.Xbytes.X >= ACTOR_LOWER_STREET_MIN) {
-      if (actorList[i].Direction == ACTOR_RIGHT) {
-        actorList[i].Direction = ACTOR_LEFT;
-      }
-      actorSetSpeedX(i, -PROTA_BULLSEYE_SPEED_X);
-    } else if (controllerStatus == SCAN_SPACE) {
-      actorList[i].Status = STATUS_PROTABULLSEYE_SHOOTING_0;
-      //updateAmmunition(-1, currentSelectedWeapon);
-    }
-    break;
+    case STATUS_PROTABULLSEYE_PLAYER_CONTROL:
+        if (controllerStatus == SCAN_RIGHT &&
+            actorList[i].X.Xbytes.X <= streetEndPixels + ACTOR_UPPER_STREET_MAX) {
+        if (actorList[i].Direction == ACTOR_LEFT) {
+            actorList[i].Direction = ACTOR_RIGHT;
+        }
+        actorList[i].Moving = 1;
+        actorSetSpeedX(i, PROTA_BULLSEYE_SPEED_X);
+        } else if (controllerStatus == SCAN_LEFT &&
+                actorList[i].X.Xbytes.X >= ACTOR_LOWER_STREET_MIN) {
+        if (actorList[i].Direction == ACTOR_RIGHT) {
+            actorList[i].Direction = ACTOR_LEFT;
+        }
+        actorList[i].Moving = 1;
+        actorSetSpeedX(i, -PROTA_BULLSEYE_SPEED_X);
+        } else if (controllerStatus == SCAN_SPACE) {
+            actorList[i].Status = STATUS_PROTABULLSEYE_SHOOTING_0;
+            actorList[i].Moving = 0; // stop moving
+            //actual shoot TODO
+            actorList[i].Counter0 = PROTABULLSEYE_SHOOTING_RATE;
+            //updateAmmunition(-1, currentSelectedWeapon);
+        } else { // stop
+            actorSetSpeedX(i, 0);
+        }
+        break;
 
-  case STATUS_PROTABULLSEYE_SHOOTING_0:
-    actorList[i].Moving = 0; // stop moving
-    //actual shot TODO
-    actorList[i].Counter0 = PROTABULLSEYE_SHOOTING_RATE;
-    actorList[i].Status = STATUS_PROTABULLSEYE_SHOOTING_1;
-    break;
+    case STATUS_PROTABULLSEYE_SHOOTING_0:
+        actorList[i].Y.Ybytes.Y = actorList[i].Y.Ybytes.Y-4;
+        ticks = 0;
+        actorList[i].Status = STATUS_PROTABULLSEYE_SHOOTING_1;
+        break;
 
-  case STATUS_PROTABULLSEYE_SHOOTING_1:
-    actorList[i].Counter0--;
-    if (actorList[i].Counter0 == 0) {
-        actorList[i].Status = STATUS_PROTABULLSEYE_PLAYER_CONTROL; //recover control
-    }
-    break;
-  } // end switch
+    case STATUS_PROTABULLSEYE_SHOOTING_1:
+        actorList[i].Counter0--;
+        if ((ticks & 0x01) == 0) {
+            actorList[i].Y.Ybytes.Y = actorList[i].Y.Ybytes.Y-6;
+        } else {
+            actorList[i].Y.Ybytes.Y = actorList[i].Y.Ybytes.Y+6;
+        }
+        if (actorList[i].Counter0 == 0) {
+            actorList[i].Status = STATUS_PROTABULLSEYE_PLAYER_CONTROL; //recover control
+            actorList[i].Y.Ybytes.Y = ACTOR_Y;
+        }
+        break;
+    } // end switch
 }
 
 
