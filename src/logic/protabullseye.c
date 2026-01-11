@@ -2,16 +2,17 @@
 #include "../actors.h"
 #include "../glmain.h"
 #include "../main.h"
+#include "../gslgame.h"
 
-// we need to pass actual health in parameter0
+
 void protabullseyeLogicInit(int i) {
   actorList[i].Moving = 1;
   actorList[i].Status = STATUS_PROTABULLSEYE_PLAYER_CONTROL;
-  actorList[i].Life = actorList[i].Parameter0; // initial life from parameter0
   actorList[i].Direction = ACTOR_RIGHT; // initial direction
   actorSetSpeedX(i, 0);
 }
 
+// final boss index in Counter2 . It's injected on glslgame gameSubstatus_Game_StartScreen
 void protabullseyeLogicUpdate(int i) {
 
   switch (actorList[i].Status) {
@@ -45,6 +46,14 @@ void protabullseyeLogicUpdate(int i) {
         actorList[i].Y.Ybytes.Y = actorList[i].Y.Ybytes.Y-4;
         ticks = 0;
         actorList[i].Status = STATUS_PROTABULLSEYE_SHOOTING_1;
+        actorList[actorList[i].Counter2].Life--; // damage final boss
+        if (actorList[actorList[i].Counter2].Life == 0) {
+            // final boss dead, game ends , Papa Cristobal wins!
+            gameOverFlag = 1;                                   // GAME OVER begins
+            actorList[protaActorIndex].Status = STATUS_PROTABULLSEYE_WINS_0; 
+            actorList[protaActorIndex].Moving = 0;
+            writeOnPrinterArea("MANNY FRAKER     WAS KILLED      WELL DONE");
+        }
         break;
 
     case STATUS_PROTABULLSEYE_SHOOTING_1:
@@ -59,6 +68,13 @@ void protabullseyeLogicUpdate(int i) {
             actorList[i].Y.Ybytes.Y = ACTOR_Y;
         }
         break;
+
+        case STATUS_PROTABULLSEYE_DYING_0:
+        break;
+        case STATUS_PROTABULLSEYE_WINS_0:
+        break;
+
+
     } // end switch
 }
 

@@ -1,6 +1,9 @@
 #include "finalboss.h"
+#include "protabullseye.h"
 #include "../actors.h"
 #include "../glmain.h"
+#include "../gslgame.h"
+#include "../video.h"
 #include <stdlib.h>
 
 void finalbossLogicInit(int i) {
@@ -11,9 +14,30 @@ void finalbossLogicInit(int i) {
 
 void finalbossLogicUpdate(int i) {
 
+  if (gameOverFlag == 1) {
+    actorList[i].Moving = 0; 
+    actorList[i].SpriteId = FINALBOSS_WALK_0; 
+    return; // do nothing if game over
+  }
+
   if (checkIfActorIsAboutToLeaveStreet(i) == 1) {
     turnActorDirection(i);
   }
+
+
+    if (actorList[protaActorIndex].Life > 100) {
+        actorList[i].Moving = 0;                            // stop final boss
+        //actorList[i].Status = STATUS_FINALBOSS_WALKING_WON;
+        gameOverFlag = 1;                                   // GAME OVER begins
+        actorList[protaActorIndex].Status = STATUS_PROTABULLSEYE_DYING_0;   // prota notified of death
+        actorList[protaActorIndex].Moving = 0;
+        actorList[protaActorIndex].Counter1 = 120; // counter to next dying scene
+    //        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
+    //                            ? PROTA_DYING_RIGHT_0
+    //                            : PROTA_DYING_LEFT_0;
+        writeOnPrinterArea("    GAME OVER");
+        return;
+    }
 
 
   if (actorList[i].Counter0 > 0) {
@@ -48,10 +72,17 @@ void finalbossLogicUpdate(int i) {
             actorList[i].Counter1 = FINALBOSS_WALKING_FRAME_COUNT;
             actorList[i].Moving = 0;
             actorList[i].SpriteId = FINALBOSS_SHOOT_0;
-            
-            actorList[protaActorIndex].Life += 6;       // Hit prota (bullseye at this very moment) 
+            if (drawBulletImpact()==1) {
+                actorList[protaActorIndex].Life += 10;
+            } else {
+                actorList[protaActorIndex].Life+=6; // just a scratch
+            }
+//          actorList[protaActorIndex].Life += 6;       // Hit prota (bullseye at this very moment) 
             updateRequests = updateRequests | 0x0040; // update injury bar
         break;
+        // case STATUS_FINALBOSS_WALKING_WON:
+
+        // break;
         }
   }
 }
