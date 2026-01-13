@@ -93,9 +93,16 @@ int main(void) {
 
   memset(frameBufferOnRam,1,64000+(32*200+32*200));
   while (1) {
+
     memset(frameBufferOnRam+((320+64)*128),1,(320+64)*8); // clean bottom area
+    
     waitVBlank();
-    dumpBufferToVideo(frameBufferOnRam+32);
+    
+    //PRUEBA
+    if(gameStatus != 3){
+      dumpBufferToVideo(frameBufferOnRam+32);
+    }
+
     if (musicReplayerEnabled!=0){
       playThatFunkyMusic();
     }

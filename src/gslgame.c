@@ -116,6 +116,7 @@ void gameSubstatus_Game_StartScreen() {
       // set old prota life to new prota (bullseye)
       protaActorIndex = addActor(ACTOR_PROTA_BULLSEYE_ID, 160, ACTOR_Y, ACTOR_RIGHT);
       actorList[protaActorIndex].Life = temporaryProtaLife;
+      initSound("bin\\FBoss.vgm");
     }
 
   getReadyProtaAtStreetLocationAndSetScreenScroll();
@@ -178,6 +179,28 @@ void gameSubstatus_Game_EndScreen() { nextSubStatus(); }
 void gameSubstatus_Game_EndStage() { nextSubStatus(); }
 
 void gameSubstatus_Game_Exit() { nextStatus(); }
+
+
+void gameSubstatus_CreditScene_Init() {
+
+  unsigned char *openingCreditsScreen;
+        
+  loadPaletteMCGA("bin\\openpal.bin");
+  openingCreditsScreen = loadBinaryFile("bin\\opening.raw", 320 * 200);
+
+  initSound("bin\\credits.vgm");
+
+  overwriteBufferWithAnotherBufferExt((char *)SCREEN_LIN_ADDR, openingCreditsScreen, 320, 200, 320);
+  //overwriteBufferWithAnotherBufferExt(frameBufferOnRam, openingCreditsScreen, 320, 200, 384);
+
+  nextSubStatus();
+}
+
+
+void gameSubstatus_CreditScene_StartStage(){
+
+
+}
 
 void updateAllActors() {
   int i;

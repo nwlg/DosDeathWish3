@@ -28,8 +28,8 @@ unsigned char minimapLayersStatus;  //bit 0->prota
 
 unsigned short updateRequests;   // bit0->1 request update minimap
                                 // bit1->1 update prota minimapLayerStatus
-                                // bit2->1 turn +90 
-                                // bit3->1 turn -90 
+                                // bit2->1 turn +90
+                                // bit3->1 turn -90
                                 // bit4->1 enter door
                                 // bit5->1 printer busy writting something out
                                 // bit6->1 update injury meter
@@ -84,7 +84,10 @@ void gameLogicMain() {
     break;
   case GAMESTATUS_GAME:
     gameLogicGame();
-    break;    
+    break;
+  case GAMESTATUS_CREDIT_SCENE:
+    gameLogicCreditScene();
+    break;
   case GAMESTATUS_EXIT:
     gameLogicExit();
     // break is not needed in here.
@@ -109,7 +112,7 @@ void gameLogicIntro() {
   while (aKey==getControllerStatus()){
   }
   controllerStatus = 0; // cleans key, so it doesn't start game straight away
-  
+
   loadSprites();
   loadFont();
   //load mastermap
@@ -167,6 +170,25 @@ void gameLogicGame() {
     exit(1);
   }
 }
+
+
+void gameLogicCreditScene() {
+
+
+  // based on gameSubStatus
+  switch (gameSubStatus) {
+  case GAMESUBSTATUS_CREDIT_SCENE_INIT:
+    gameSubstatus_CreditScene_Init();
+    break;
+  case GAMESUBSTATUS_CREDIT_SCENE_STARTSTAGE:
+    gameSubstatus_CreditScene_StartStage();
+    break;
+  default:
+    printf("gameSubStatus not found!\n");
+    exit(1);
+  }
+}
+
 
 void gameLogicExit() {
   // based on gameSubStatus
