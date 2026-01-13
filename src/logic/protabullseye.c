@@ -15,6 +15,12 @@ void protabullseyeLogicInit(int i) {
 // final boss index in Counter2 . It's injected on glslgame gameSubstatus_Game_StartScreen
 void protabullseyeLogicUpdate(int i) {
 
+   //PRUEBA 
+   if (actorList[i].Life > 100){
+      gameSubStatus = 0;
+      gameStatus = 3;
+   } 
+
   switch (actorList[i].Status) {
     case STATUS_PROTABULLSEYE_PLAYER_CONTROL:
         if (controllerStatus == SCAN_RIGHT &&

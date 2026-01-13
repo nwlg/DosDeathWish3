@@ -58,10 +58,11 @@ extern unsigned char debugKeyPressed;//TODO: remove
 #define FINALSCREEN_MASTERMAPLOCATION_Y     1
 
 
-#define GAMESTATUS_INTRO    0
-#define GAMESTATUS_MENU     1
-#define GAMESTATUS_GAME     2
-#define GAMESTATUS_EXIT     3
+#define GAMESTATUS_INTRO           0
+#define GAMESTATUS_MENU            1
+#define GAMESTATUS_GAME            2
+#define GAMESTATUS_CREDIT_SCENE    3
+#define GAMESTATUS_EXIT            4
 
 #define MAX_INNOCENTS_KILLED  15
 #define COPS_KILL_PROTA_LOCATION 54
@@ -91,6 +92,7 @@ void gameLogicMain();
 void gameLogicIntro();
 void gameLogicMenu();
 void gameLogicGame();
+void gameLogicCreditScene();
 void gameLogicExit();
 
 unsigned char getControllerStatus();

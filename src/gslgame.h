@@ -9,6 +9,8 @@
 #define GAMESUBSTATUS_GAME_ENDSTAGE     5
 #define GAMESUBSTATUS_GAME_EXIT         6
 
+#define GAMESUBSTATUS_CREDIT_SCENE_INIT         0
+#define GAMESUBSTATUS_CREDIT_SCENE_STARTSTAGE   1
 
 void gameSubstatus_Game_Init();
 void gameSubstatus_Game_StartStage();
@@ -18,6 +20,8 @@ void gameSubstatus_Game_EndScreen();
 void gameSubstatus_Game_EndStage();
 void gameSubstatus_Game_Exit();
 
+void gameSubstatus_CreditScene_Init();
+void gameSubstatus_CreditScene_StartStage();
 
 
 void updateAllActors();

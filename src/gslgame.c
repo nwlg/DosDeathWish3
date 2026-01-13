@@ -113,6 +113,7 @@ void gameSubstatus_Game_StartScreen() {
       actorList[protaActorIndex].Counter2 = index;
       // kill original prota (prota.c, Charles Bronson a.k.a. Paul Kersey a.k.a. Papa Cristobal)
       actorList[temporaryOldProtaIndex].Id = 0;
+      initSound("bin\\FBoss.vgm");
     }
 
   getReadyProtaAtStreetLocationAndSetScreenScroll();
@@ -175,6 +176,28 @@ void gameSubstatus_Game_EndScreen() { nextSubStatus(); }
 void gameSubstatus_Game_EndStage() { nextSubStatus(); }
 
 void gameSubstatus_Game_Exit() { nextStatus(); }
+
+
+void gameSubstatus_CreditScene_Init() {
+
+  unsigned char *openingCreditsScreen;
+        
+  loadPaletteMCGA("bin\\openpal.bin");
+  openingCreditsScreen = loadBinaryFile("bin\\opening.raw", 320 * 200);
+
+  initSound("bin\\credits.vgm");
+
+  overwriteBufferWithAnotherBufferExt((char *)SCREEN_LIN_ADDR, openingCreditsScreen, 320, 200, 320);
+  //overwriteBufferWithAnotherBufferExt(frameBufferOnRam, openingCreditsScreen, 320, 200, 384);
+
+  nextSubStatus();
+}
+
+
+void gameSubstatus_CreditScene_StartStage(){
+
+
+}
 
 void updateAllActors() {
   int i;
