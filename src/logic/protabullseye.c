@@ -3,6 +3,7 @@
 #include "../glmain.h"
 #include "../main.h"
 #include "../gslgame.h"
+#include "../sound.h"
 
 
 void protabullseyeLogicInit(int i) {
@@ -14,6 +15,7 @@ void protabullseyeLogicInit(int i) {
 
 // final boss index in Counter2 . It's injected on glslgame gameSubstatus_Game_StartScreen
 void protabullseyeLogicUpdate(int i) {
+    unsigned short diff, distance;
 
    //PRUEBA 
    if (actorList[i].Life > 100){
@@ -52,7 +54,14 @@ void protabullseyeLogicUpdate(int i) {
         actorList[i].Y.Ybytes.Y = actorList[i].Y.Ybytes.Y-4;
         ticks = 0;
         actorList[i].Status = STATUS_PROTABULLSEYE_SHOOTING_1;
-        actorList[actorList[i].Counter2].Life--; // damage final boss
+        diff = actorList[actorList[i].Counter2].X.Xbytes.X - actorList[protaActorIndex].X.Xbytes.X;
+        distance = diff > 0x7FFFu ? 0x10000u - diff : diff;
+        
+        if (distance <= 10) { // hit final boss if distance ??
+            actorList[actorList[i].Counter2].Life--; // damage final boss
+            playSample(SFX_BOOM);
+        }
+
         if (actorList[actorList[i].Counter2].Life == 0) {
             // final boss dead, game ends , Papa Cristobal wins!
             gameOverFlag = 1;                                   // GAME OVER begins
