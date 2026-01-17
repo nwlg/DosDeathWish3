@@ -713,22 +713,22 @@ void updateBossesFaces() {
     return;
     break;
   case 1:
-    blitSpriteOnBuffer(frameBufferOnRam, xFace, 240, 136, 12, 11);
+    blitSpriteOnBuffer(frameBufferOnRam, xFace, 241, 138, 12, 11);
     break;
   case 2:
-    blitSpriteOnBuffer(frameBufferOnRam, xFace, 240 + 16, 136, 12, 11);
+    blitSpriteOnBuffer(frameBufferOnRam, xFace, 241 + 16, 138, 12, 11);
     break;
   case 3:
-    blitSpriteOnBuffer(frameBufferOnRam, xFace, 240 + 32, 136, 12, 11);
+    blitSpriteOnBuffer(frameBufferOnRam, xFace, 241 + 32, 138, 12, 11);
     break;
   case 4:
-    blitSpriteOnBuffer(frameBufferOnRam, xFace, 240, 136 + 18, 12, 11);
+    blitSpriteOnBuffer(frameBufferOnRam, xFace, 241, 136 + 18, 12, 11);
     break;
   case 5:
-    blitSpriteOnBuffer(frameBufferOnRam, xFace, 240 + 16, 136 + 18, 12, 11);
+    blitSpriteOnBuffer(frameBufferOnRam, xFace, 241 + 16, 136 + 18, 12, 11);
     break;
   case 6:
-    blitSpriteOnBuffer(frameBufferOnRam, xFace, 240 + 32, 136 + 18, 12, 11);
+    blitSpriteOnBuffer(frameBufferOnRam, xFace, 241 + 32, 136 + 18, 12, 11);
     return;
     break;
   }
