@@ -5,7 +5,48 @@
 #include "../main.h"
 #include "../gslgame.h"
 #include "../sound.h"
+#include "../video.h"
+#include <string.h>
 
+#define PROTABULLSEYE_DYING_PHASE_COUNTER  (60*4)
+#define PROTABULLSEYE_DYING_COUNTER        (PROTABULLSEYE_DYING_PHASE_COUNTER*4)
+#define PROTABULLSEYE_RED_LINES_MAX        (BACKGROUNDMAP_MAX_HEIGHT/2)
+
+static void drawDyingRedLines(unsigned short counter) {
+    unsigned short elapsed;
+    unsigned char evenLineCount;
+    unsigned char oddLineCount;
+    unsigned char i;
+
+    elapsed = PROTABULLSEYE_DYING_COUNTER - counter;
+
+    if (elapsed < PROTABULLSEYE_DYING_PHASE_COUNTER) {
+        evenLineCount = (unsigned char)(((unsigned long)elapsed * PROTABULLSEYE_RED_LINES_MAX) / PROTABULLSEYE_DYING_PHASE_COUNTER) + 1;
+        oddLineCount = 0;
+    } else if (elapsed < (PROTABULLSEYE_DYING_PHASE_COUNTER * 2)) {
+        evenLineCount = PROTABULLSEYE_RED_LINES_MAX;
+        oddLineCount = (unsigned char)((((unsigned long)(elapsed - PROTABULLSEYE_DYING_PHASE_COUNTER)) * PROTABULLSEYE_RED_LINES_MAX) / PROTABULLSEYE_DYING_PHASE_COUNTER) + 1;
+    } else {
+        evenLineCount = PROTABULLSEYE_RED_LINES_MAX;
+        oddLineCount = PROTABULLSEYE_RED_LINES_MAX;
+    }
+
+    if (evenLineCount > PROTABULLSEYE_RED_LINES_MAX) {
+        evenLineCount = PROTABULLSEYE_RED_LINES_MAX;
+    }
+    if (oddLineCount > PROTABULLSEYE_RED_LINES_MAX) {
+        oddLineCount = PROTABULLSEYE_RED_LINES_MAX;
+    }
+
+    for (i = 0; i < evenLineCount; i++) {
+        memset(frameBufferOnRam + ((GAME_SCREEN_WIDTH + 64) * (i << 1)) + 32,
+               RED_COLOUR, GAME_SCREEN_WIDTH);
+    }
+    for (i = 0; i < oddLineCount; i++) {
+        memset(frameBufferOnRam + ((GAME_SCREEN_WIDTH + 64) * ((i << 1) + 1)) + 32,
+               RED_COLOUR, GAME_SCREEN_WIDTH);
+    }
+}
 
 void protabullseyeLogicInit(int i) {
   actorList[i].Moving = 1;
@@ -85,13 +126,15 @@ void protabullseyeLogicUpdate(int i) {
         break;
 
         case STATUS_PROTABULLSEYE_DYING_0:
-            actorList[i].Counter3=60*4;
+            actorList[i].Counter3=PROTABULLSEYE_DYING_COUNTER;
             actorList[i].Status = STATUS_PROTABULLSEYE_DYING_1;
             actorList[i].Moving = 0;
+            drawDyingRedLines(actorList[i].Counter3);
         break;
 
         case STATUS_PROTABULLSEYE_DYING_1:
             actorList[i].Counter3--;
+            drawDyingRedLines(actorList[i].Counter3);
             if (actorList[i].Counter3==0) {
                 actorList[i].Status = STATUS_PROTABULLSEYE_DYING_2;
             }
@@ -104,7 +147,7 @@ void protabullseyeLogicUpdate(int i) {
         break;
 
         case STATUS_PROTABULLSEYE_WINS_0:
-            actorList[i].Counter3=60*4;
+            actorList[i].Counter3=PROTABULLSEYE_DYING_COUNTER;
             actorList[i].Status = STATUS_PROTABULLSEYE_WINS_1;
             actorList[actorList[i].Counter2].Id = 0; // kill final boss
             addActor(ACTOR_EXPLOSION_ID, actorList[actorList[i].Counter2].X.Xbytes.X, actorList[actorList[i].Counter2].Y.Ybytes.Y, 

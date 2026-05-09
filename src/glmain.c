@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <dos.h>
 #include "main.h"
 #include "glmain.h"
 #include "gslgame.h"
@@ -98,19 +99,17 @@ void gameLogicMain() {
 }
 
 void gameLogicIntro() {
-  unsigned char aKey;
-
   set_video_mode(0X13);
 
   loadPaletteMCGA("bin\\openpal.bin");
   openingScreen = loadBinaryFile("bin\\opening.raw", 320 * 200);
 
   overwriteBufferWithAnotherBufferExt((char *)SCREEN_LIN_ADDR, openingScreen, 320, 200, 320);
+  overwriteBufferWithAnotherBufferExt(frameBufferOnRam + 32, openingScreen, 320, 200, GAME_SCREEN_WIDTH + 64);
 
-  //wait for keypress
-  aKey = getControllerStatus();
-  while (aKey==getControllerStatus()){
-  }
+  // Fixed opening delay. waitVBlank() may return immediately if already inside
+  // vertical retrace, so use DOS timing here instead of counting frames.
+  delay(500);
   controllerStatus = 0; // cleans key, so it doesn't start game straight away
 
   loadSprites();
