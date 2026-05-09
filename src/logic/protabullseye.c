@@ -1,4 +1,5 @@
 #include "protabullseye.h"
+#include "finalboss.h"
 #include "../actors.h"
 #include "../glmain.h"
 #include "../main.h"
@@ -21,6 +22,7 @@ void protabullseyeLogicUpdate(int i) {
     case STATUS_PROTABULLSEYE_PLAYER_CONTROL:
         if (actorList[i].Life > 100){
             actorList[i].Status = STATUS_PROTABULLSEYE_DYING_0;
+            writeOnPrinterArea("    GAME OVER");
             return;
         } 
         if (controllerStatus == SCAN_RIGHT &&
@@ -85,8 +87,7 @@ void protabullseyeLogicUpdate(int i) {
         case STATUS_PROTABULLSEYE_DYING_0:
             actorList[i].Counter3=60*4;
             actorList[i].Status = STATUS_PROTABULLSEYE_DYING_1;
-            actorList[actorList[i].Counter2].Moving = 0; 
-            actorList[actorList[i].Counter2].SpriteId = FINALBOSS_WALK_0; 
+            actorList[i].Moving = 0;
         break;
 
         case STATUS_PROTABULLSEYE_DYING_1:

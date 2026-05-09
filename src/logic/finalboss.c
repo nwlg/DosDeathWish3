@@ -25,14 +25,8 @@ void finalbossLogicUpdate(int i) {
   }
 
 
-    if (actorList[protaActorIndex].Status >= STATUS_PROTABULLSEYE_DYING_0 &&
-        actorList[protaActorIndex].Status <= STATUS_PROTABULLSEYE_DYING_2) {
-        actorList[i].Moving = 0;
-        actorList[i].SpriteId = FINALBOSS_WALK_0;
-        return;
-    }
-
-    if (actorList[protaActorIndex].Life > 100) {
+    if (actorList[protaActorIndex].Life > 100 &&
+        actorList[protaActorIndex].Status < STATUS_PROTABULLSEYE_DYING_0) {
         actorList[i].Moving = 0;                            // stop final boss
         //actorList[i].Status = STATUS_FINALBOSS_WALKING_WON;
                                  // GAME OVER begins

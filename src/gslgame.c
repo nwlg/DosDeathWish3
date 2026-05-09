@@ -8,6 +8,7 @@
 #include "video.h"
 #include "sound.h"
 #include "logic/doctorl.h"
+#include "logic/protabullseye.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -242,6 +243,12 @@ void paintSpritesOnScreenMemoryBuffer() {
   for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
     if ((actorList[i].Id != 0) && ((actorList[i].StatusFlags & 0x01) !=
                                    0)) { // it's active and it's visible
+
+      if (actorList[i].Id == ACTOR_PROTA_BULLSEYE_ID &&
+          actorList[i].Status >= STATUS_PROTABULLSEYE_DYING_0 &&
+          actorList[i].Status <= STATUS_PROTABULLSEYE_DYING_2) {
+        continue;
+      }
 
       // if (i==protaActorIndex){
       //   //printf("--actorList[i].SpriteId=%d\n", actorList[i].SpriteId);
