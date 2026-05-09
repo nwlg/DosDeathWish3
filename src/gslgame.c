@@ -21,7 +21,7 @@ int creditsScrollFrameCounter;
 static const char *creditsTextLines[] = {
   "  A DIHALT PRODUCTION",
   "",
-  "  DEATH WISH 3 REMAKE",
+  "  DOS DEATH WISH 3 REMAKE",
   "",
   "  INSPIRED BY THE ORIGINAL",
   "  GREMLIN GRAPHICS CLASSIC",
@@ -273,10 +273,16 @@ void gameSubstatus_Game_Exit() { nextStatus(); }
 
 
 void gameSubstatus_CreditScene_Init() {
+  loadPaletteMCGA("bin\\openpal.bin");
+  if (openingScreen == NULL) {
+    openingScreen = loadBinaryFile("bin\\opening.raw", 320 * 200);
+  }
+
   initSound("bin\\credits.vgm");
   creditsScrollY = CREDITS_SCROLL_RESET_Y;
   creditsScrollFrameCounter = 0;
-  memset((char *)SCREEN_LIN_ADDR, BLACK_COLOUR, SCREEN_SIZE);
+  overwriteBufferWithAnotherBufferExt((char *)SCREEN_LIN_ADDR, openingScreen,
+                                      320, 200, GAME_SCREEN_WIDTH);
 
   nextSubStatus();
 }
@@ -286,7 +292,8 @@ void gameSubstatus_CreditScene_StartStage(){
   int i;
   int y;
 
-  memset((char *)SCREEN_LIN_ADDR, BLACK_COLOUR, SCREEN_SIZE);
+  overwriteBufferWithAnotherBufferExt((char *)SCREEN_LIN_ADDR, openingScreen,
+                                      320, 200, GAME_SCREEN_WIDTH);
 
   for (i = 0; i < CREDITS_LINES_COUNT; i++) {
     y = creditsScrollY + (i * CREDITS_LINE_HEIGHT);

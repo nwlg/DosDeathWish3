@@ -24,6 +24,7 @@ extern unsigned short updateRequests;   //
 extern unsigned char controllerStatus;
 extern unsigned char previousControllerStatus;
 extern unsigned char protaActorIndex;
+extern unsigned char *openingScreen;
 
 extern unsigned char currentSelectedWeapon;
 extern unsigned char potentiallyCatchable;

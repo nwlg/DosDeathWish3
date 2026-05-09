@@ -108,7 +108,7 @@ void protabullseyeLogicUpdate(int i) {
             //gameOverFlag = 1;                                   // GAME OVER begins
             actorList[protaActorIndex].Status = STATUS_PROTABULLSEYE_WINS_0; 
             actorList[protaActorIndex].Moving = 0;
-            writeOnPrinterArea("MANNY FRAKER     WAS KILLED      WELL DONE");
+            writeOnPrinterArea(" MANNY FRAKER       WAS KILLED        WELL DONE");
         }
         break;
 

@@ -1,6 +1,7 @@
 #!/bin/bash
 ../tools/getPalette.sh loading_screen_logo.bmp
 mv palette.bin openpal.bin
+cp openpal.bin ../src/bin/openpal.bin
 ../tools/getPalette.sh dashboard.bmp
 rm bitmap.bin
 python3 ../tools/getBitmap.py prota_running_shooting.bmp
@@ -68,4 +69,3 @@ cp injuryBarFull*.raw ../src/bin/barFull.raw
 cp compass*.raw ../src/bin/compass.raw
 cp x*.raw ../src/bin/x.raw
 cp final_boss*.raw ../src/bin/fboss.raw
-
