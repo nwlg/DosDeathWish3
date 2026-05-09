@@ -20,8 +20,7 @@ void protabullseyeLogicUpdate(int i) {
   switch (actorList[i].Status) {
     case STATUS_PROTABULLSEYE_PLAYER_CONTROL:
         if (actorList[i].Life > 100){
-            gameSubStatus = 0;
-            gameStatus = 3;
+            actorList[i].Status = STATUS_PROTABULLSEYE_DYING_0;
             return;
         } 
         if (controllerStatus == SCAN_RIGHT &&
@@ -98,7 +97,9 @@ void protabullseyeLogicUpdate(int i) {
         break;
 
         case STATUS_PROTABULLSEYE_DYING_2:
-                gameOverFlag = 1; 
+                gameOverFlag = 1;
+                gameStatus = GAMESTATUS_MENU;
+                gameSubStatus = GAMESUBSTATUS_GAME_INIT;
         break;
 
         case STATUS_PROTABULLSEYE_WINS_0:
@@ -117,7 +118,9 @@ void protabullseyeLogicUpdate(int i) {
         break;
 
         case STATUS_PROTABULLSEYE_WINS_2:
-                gameOverFlag = 1; 
+                gameOverFlag = 1;
+                gameStatus = GAMESTATUS_CREDIT_SCENE;
+                gameSubStatus = GAMESUBSTATUS_CREDIT_SCENE_INIT;
         break;
 
 
