@@ -15,6 +15,99 @@
 #include <time.h>
 
 int phraseLengthInPixels;
+int creditsScrollY;
+int creditsScrollFrameCounter;
+
+static const char *creditsTextLines[] = {
+  "  A DIHALT PRODUCTION",
+  "",
+  "  DEATH WISH 3 REMAKE",
+  "",
+  "  INSPIRED BY THE ORIGINAL",
+  "  GREMLIN GRAPHICS CLASSIC",
+  "",
+  "  A RETRO ACTION EXPERIENCE",
+  "",
+  "  PROGRAMMING",
+  "  DIHALT STUDIO  FERNANDO GARCIA",
+  "                 CLEMENTE TINENA",
+  ""
+  "  GRAPHICS",
+  "  DIHALT STUDIO",
+  "",
+  "  MUSIC AND SOUND",
+  "                 CLEMENTE TINENA",
+  "                 MANUEL DE MIGUEL",
+  "",
+  "  POWERED BY DOS4GW OPEN WATCOM 2",
+  "",
+  "  OPTIMIZED FOR VGA",
+  "",
+  "  SOUND BLASTER RECOMMENDED",
+  "",
+  "  NO DRM",
+  "  NO MICROTRANSACTIONS",
+  "  JUST PURE GAMEPLAY",
+  "",
+  "  FOR THE MSX GENERATION",
+  "  LONG LIVE THE 8 BITS GAMES",
+  "        AND DOS GAMING",
+  "",
+  "  THE STREETS ARE NOT SAFE",
+  "",
+  "  JUSTICE NEVER RESTS",
+  "",
+  "  SEE YOU IN THE STREETS BRO",
+  ""
+};
+
+#define CREDITS_LINES_COUNT 39
+#define CREDITS_LINE_HEIGHT 16
+#define CREDITS_TEXT_LEFT 58
+#define CREDITS_SCROLL_RESET_Y 200
+#define CREDITS_SCROLL_FRAME_DIVIDER 4
+
+static char normalizeCreditCharacter(char character) {
+  if (character >= 'a' && character <= 'z') {
+    return character - 32;
+  }
+  return character;
+}
+
+static void paintCreditCharacter6x6(unsigned char *dst, char character,
+                                    unsigned int destWidth) {
+  unsigned char srcCurrentRow;
+  unsigned char *src;
+  int i;
+
+  character = normalizeCreditCharacter(character);
+  if (character < '0' || character > 'Z') {
+    return;
+  }
+
+  src = font6x6 + ((character - 48) * 36);
+
+  for (srcCurrentRow = 0; srcCurrentRow < 6; srcCurrentRow++) {
+    for (i = 0; i < 6; i++) {
+      if (*src != 0) {
+        *dst = *src;
+      }
+      dst++;
+      src++;
+    }
+    dst += destWidth - 6;
+  }
+}
+
+static void printCreditLine(unsigned char *dst, const char *str) {
+  while (*str != '\0') {
+    if (*str != ' ') {
+      paintCreditCharacter6x6(dst, *str, GAME_SCREEN_WIDTH);
+    }
+    dst += 7;
+    str++;
+  }
+}
 
 void gameSubstatus_Game_Init() {
 
@@ -180,24 +273,40 @@ void gameSubstatus_Game_Exit() { nextStatus(); }
 
 
 void gameSubstatus_CreditScene_Init() {
-
-  unsigned char *openingCreditsScreen;
-        
-  loadPaletteMCGA("bin\\openpal.bin");
-  openingCreditsScreen = loadBinaryFile("bin\\opening.raw", 320 * 200);
-
   initSound("bin\\credits.vgm");
-
-  overwriteBufferWithAnotherBufferExt((char *)SCREEN_LIN_ADDR, openingCreditsScreen, 320, 200, 320);
-  //overwriteBufferWithAnotherBufferExt(frameBufferOnRam, openingCreditsScreen, 320, 200, 384);
+  creditsScrollY = CREDITS_SCROLL_RESET_Y;
+  creditsScrollFrameCounter = 0;
+  memset((char *)SCREEN_LIN_ADDR, BLACK_COLOUR, SCREEN_SIZE);
 
   nextSubStatus();
 }
 
 
 void gameSubstatus_CreditScene_StartStage(){
+  int i;
+  int y;
 
+  memset((char *)SCREEN_LIN_ADDR, BLACK_COLOUR, SCREEN_SIZE);
 
+  for (i = 0; i < CREDITS_LINES_COUNT; i++) {
+    y = creditsScrollY + (i * CREDITS_LINE_HEIGHT);
+    if (y >= 0 && y <= SCREEN_HEIGHT - 6) {
+      printCreditLine((unsigned char *)SCREEN_LIN_ADDR + (y * GAME_SCREEN_WIDTH) +
+                      CREDITS_TEXT_LEFT,
+                      creditsTextLines[i]);
+    }
+  }
+
+  creditsScrollFrameCounter++;
+  if (creditsScrollFrameCounter >= CREDITS_SCROLL_FRAME_DIVIDER) {
+    creditsScrollFrameCounter = 0;
+    creditsScrollY--;
+  }
+
+  if (creditsScrollY < -(CREDITS_LINES_COUNT * CREDITS_LINE_HEIGHT)) {
+    creditsScrollY = CREDITS_SCROLL_RESET_Y;
+    creditsScrollFrameCounter = 0;
+  }
 }
 
 void updateAllActors() {
