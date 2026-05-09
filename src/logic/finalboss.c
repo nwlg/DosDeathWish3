@@ -14,11 +14,11 @@ void finalbossLogicInit(int i) {
 
 void finalbossLogicUpdate(int i) {
 
-  if (gameOverFlag == 1) {
-    actorList[i].Moving = 0; 
-    actorList[i].SpriteId = FINALBOSS_WALK_0; 
-    return; // do nothing if game over
-  }
+//   if (gameOverFlag == 1) {
+//     actorList[i].Moving = 0; 
+//     actorList[i].SpriteId = FINALBOSS_WALK_0; 
+//     return; // do nothing if game over
+//   }
 
   if (checkIfActorIsAboutToLeaveStreet(i) == 1) {
     turnActorDirection(i);
@@ -28,12 +28,12 @@ void finalbossLogicUpdate(int i) {
     if (actorList[protaActorIndex].Life > 100) {
         actorList[i].Moving = 0;                            // stop final boss
         //actorList[i].Status = STATUS_FINALBOSS_WALKING_WON;
-        gameOverFlag = 1;                                   // GAME OVER begins
+                                 // GAME OVER begins
         actorList[protaActorIndex].Status = STATUS_PROTABULLSEYE_DYING_0;   // prota notified of death
         actorList[protaActorIndex].Moving = 0;
         actorList[protaActorIndex].Counter1 = 120; // counter to next dying scene
     //        actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT)
-    //                            ? PROTA_DYING_RIGHT_0
+    //                            ? PROTA_DYING_RIGHT_0 
     //                            : PROTA_DYING_LEFT_0;
         writeOnPrinterArea("    GAME OVER");
         return;

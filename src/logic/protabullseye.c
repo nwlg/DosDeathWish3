@@ -17,14 +17,13 @@ void protabullseyeLogicInit(int i) {
 void protabullseyeLogicUpdate(int i) {
     unsigned short diff, distance;
 
-   //PRUEBA 
-   if (actorList[i].Life > 100){
-      gameSubStatus = 0;
-      gameStatus = 3;
-   } 
-
   switch (actorList[i].Status) {
     case STATUS_PROTABULLSEYE_PLAYER_CONTROL:
+        if (actorList[i].Life > 100){
+            gameSubStatus = 0;
+            gameStatus = 3;
+            return;
+        } 
         if (controllerStatus == SCAN_RIGHT &&
             actorList[i].X.Xbytes.X <= streetEndPixels + ACTOR_UPPER_STREET_MAX) {
         if (actorList[i].Direction == ACTOR_LEFT) {
@@ -64,7 +63,7 @@ void protabullseyeLogicUpdate(int i) {
 
         if (actorList[actorList[i].Counter2].Life == 0) {
             // final boss dead, game ends , Papa Cristobal wins!
-            gameOverFlag = 1;                                   // GAME OVER begins
+            //gameOverFlag = 1;                                   // GAME OVER begins
             actorList[protaActorIndex].Status = STATUS_PROTABULLSEYE_WINS_0; 
             actorList[protaActorIndex].Moving = 0;
             writeOnPrinterArea("MANNY FRAKER     WAS KILLED      WELL DONE");
@@ -85,8 +84,40 @@ void protabullseyeLogicUpdate(int i) {
         break;
 
         case STATUS_PROTABULLSEYE_DYING_0:
+            actorList[i].Counter3=60*4;
+            actorList[i].Status = STATUS_PROTABULLSEYE_DYING_1;
+            actorList[actorList[i].Counter2].Moving = 0; 
+            actorList[actorList[i].Counter2].SpriteId = FINALBOSS_WALK_0; 
         break;
+
+        case STATUS_PROTABULLSEYE_DYING_1:
+            actorList[i].Counter3--;
+            if (actorList[i].Counter3==0) {
+                actorList[i].Status = STATUS_PROTABULLSEYE_DYING_2;
+            }
+        break;
+
+        case STATUS_PROTABULLSEYE_DYING_2:
+                gameOverFlag = 1; 
+        break;
+
         case STATUS_PROTABULLSEYE_WINS_0:
+            actorList[i].Counter3=60*4;
+            actorList[i].Status = STATUS_PROTABULLSEYE_WINS_1;
+            actorList[actorList[i].Counter2].Id = 0; // kill final boss
+            addActor(ACTOR_EXPLOSION_ID, actorList[actorList[i].Counter2].X.Xbytes.X, actorList[actorList[i].Counter2].Y.Ybytes.Y, 
+                0);
+        break;
+
+        case STATUS_PROTABULLSEYE_WINS_1:
+            actorList[i].Counter3--;
+            if (actorList[i].Counter3==0) {
+                actorList[i].Status = STATUS_PROTABULLSEYE_WINS_2;
+            }
+        break;
+
+        case STATUS_PROTABULLSEYE_WINS_2:
+                gameOverFlag = 1; 
         break;
 
 
