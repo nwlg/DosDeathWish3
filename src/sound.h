@@ -24,6 +24,7 @@
 #define DMA_COUNT_REG 0x03   // Registro de contador para canal 1
 #define DMA_MODE_REG 0x0B    // Registro de modo DMA
 #define DMA_MASK_REG 0x0A    // Registro de máscara DMA
+#define DMA_CLEAR_FF_REG 0x0C // Registro para resetear low/high flip-flop
 typedef struct {
     unsigned int size;
     unsigned char *buffer;
@@ -44,6 +45,9 @@ extern unsigned long start_music_offset;
 extern unsigned long current_music_tic;
 
 extern SampleData samplesSfx[5];   
+extern unsigned char __far *sfxDmaBuffer;
+extern unsigned long sfxDmaPhysicalAddress;
+extern unsigned int sfxDmaBufferSize;
 
 
 // Sfx

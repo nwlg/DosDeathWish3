@@ -7,6 +7,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <dos.h>
+#include <i86.h>
 
 
 
@@ -16,6 +17,54 @@ unsigned long start_music_offset;
 unsigned long current_music_tic;
 
 SampleData samplesSfx[5];          // Tamaño del samples
+unsigned char __far *sfxDmaBuffer;
+unsigned long sfxDmaPhysicalAddress;
+unsigned int sfxDmaBufferSize;
+
+static unsigned short sfxDmaRealSegment;
+static unsigned short sfxDmaSelector;
+static unsigned int sfxDmaBufferOffset;
+
+static int allocateSfxDmaBuffer(unsigned int size) {
+  union REGS regs;
+  unsigned long basePhysicalAddress;
+  unsigned long allocationSize;
+  unsigned int paragraphs;
+
+  if (sfxDmaBuffer != NULL && sfxDmaBufferSize >= size) {
+    return 1;
+  }
+
+  allocationSize = (unsigned long)size + 0xffffUL;
+  paragraphs = (unsigned int)((allocationSize + 15UL) >> 4);
+
+  memset(&regs, 0, sizeof(regs));
+  regs.w.ax = 0x0100; // DPMI: allocate DOS memory block
+  regs.w.bx = paragraphs;
+  int386(0x31, &regs, &regs);
+  if (regs.w.cflag != 0) {
+    return 0;
+  }
+
+  sfxDmaRealSegment = regs.w.ax;
+  sfxDmaSelector = regs.w.dx;
+  basePhysicalAddress = ((unsigned long)sfxDmaRealSegment) << 4;
+  sfxDmaBufferOffset =
+      (unsigned int)((0x10000UL - (basePhysicalAddress & 0xffffUL)) & 0xffffUL);
+
+  if (((unsigned long)sfxDmaBufferOffset + size) > allocationSize) {
+    sfxDmaBufferOffset = 0;
+  }
+
+  sfxDmaPhysicalAddress = basePhysicalAddress + sfxDmaBufferOffset;
+  if (((sfxDmaPhysicalAddress & 0xffffUL) + size) > 0x10000UL) {
+    return 0;
+  }
+
+  sfxDmaBuffer = (unsigned char __far *)MK_FP(sfxDmaSelector, sfxDmaBufferOffset);
+  sfxDmaBufferSize = size;
+  return 1;
+}
 
 
 /////// samples
@@ -23,6 +72,9 @@ SampleData samplesSfx[5];          // Tamaño del samples
 //load samples
 void loadSamples(){
 #if SOUND_ENABLE==1
+  unsigned char i;
+  unsigned int maxSampleSize;
+
   samplesSfx[0].buffer=loadBinaryFile("bin\\shotgun.raw",0);
   samplesSfx[0].size = bytes_read;
   samplesSfx[1].buffer=loadBinaryFile("bin\\clubhit.raw",0);
@@ -33,6 +85,17 @@ void loadSamples(){
   samplesSfx[3].size = bytes_read;
   samplesSfx[4].buffer=loadBinaryFile("bin\\gun.raw",0);
   samplesSfx[4].size = bytes_read;
+
+  maxSampleSize = 0;
+  for (i = 0; i < 5; i++) {
+    if (samplesSfx[i].buffer != NULL && samplesSfx[i].size > maxSampleSize) {
+      maxSampleSize = samplesSfx[i].size;
+    }
+  }
+
+  if (maxSampleSize != 0 && !allocateSfxDmaBuffer(maxSampleSize)) {
+    printf("Error: Cannot allocate Sound Blaster DMA buffer\n");
+  }
 #endif
 }
 
@@ -76,10 +139,9 @@ void sfxSetSampleRate(unsigned int rate) {
 }
 
 // set up DMA
-void setupDMA(unsigned char *buffer, unsigned int length) {
-  unsigned long linear_addr = (unsigned long)buffer;
-  unsigned int page = linear_addr >> 16;
-  unsigned int offset = linear_addr & 0xFFFF;
+void setupDMA(unsigned long physicalAddress, unsigned int length) {
+  unsigned int page = physicalAddress >> 16;
+  unsigned int offset = physicalAddress & 0xFFFF;
   unsigned int count = length - 1;
 
   // disable DMA channel
@@ -88,12 +150,18 @@ void setupDMA(unsigned char *buffer, unsigned int length) {
   // set transfer mode
   outp(DMA_MODE_REG, 0x48 | DMA_CHANNEL); // Modo de lectura, single mode
 
+  // reset DMA low/high byte flip-flop
+  outp(DMA_CLEAR_FF_REG, 0);
+
   // set page
   outp(DMA_PAGE_REG, page);
 
   // base address
   outp(DMA_ADDR_REG, offset & 0xFF);
   outp(DMA_ADDR_REG, (offset >> 8) & 0xFF);
+
+  // reset DMA low/high byte flip-flop before writing counter
+  outp(DMA_CLEAR_FF_REG, 0);
 
   // setup counter
   outp(DMA_COUNT_REG, count & 0xFF);
@@ -106,17 +174,36 @@ void setupDMA(unsigned char *buffer, unsigned int length) {
 // plays sample
 void playSample(unsigned char sampleNumber) {
 #if SOUND_ENABLE==1  
-  unsigned char *buffer = samplesSfx[sampleNumber].buffer;
-  unsigned int sample_size = samplesSfx[sampleNumber].size;
+  unsigned char *buffer;
+  unsigned int sample_size;
+
+  if (sampleNumber >= 5) {
+    return;
+  }
+
+  buffer = samplesSfx[sampleNumber].buffer;
+  sample_size = samplesSfx[sampleNumber].size;
+
+  if (buffer == NULL || sample_size == 0 || sfxDmaBuffer == NULL ||
+      sample_size > sfxDmaBufferSize) {
+    return;
+  }
+
+  if (((sfxDmaPhysicalAddress & 0xffffUL) + sample_size) > 0x10000UL) {
+    return;
+  }
+
+  _fmemcpy(sfxDmaBuffer, buffer, sample_size);
   
   // Set up DSP: mono, 8 bits
+  dspWrite(0xD0); // halt any previous 8-bit DMA transfer
   dspWrite(0xD1); // enable speaker
   sfxSetSampleRate(11025);
 
-  setupDMA(buffer, sample_size);
+  setupDMA(sfxDmaPhysicalAddress, sample_size);
 
   // Send play command
-  dspWrite(0xC6); // DMA command play 8 bits
+  dspWrite(0xC0); // single-cycle DMA command play 8 bits
   dspWrite(0x00); // Mode: mono , no header
   dspWrite((sample_size - 1) & 0xFF);       // lower length
   dspWrite(((sample_size - 1) >> 8) & 0xFF); // hi length
