@@ -197,18 +197,32 @@ void gameLogicExit() {
 }
 
 unsigned char getControllerStatus() {
-/*
-  unsigned char scan_code;
-  _asm {
-      in al, 60h        // Leer el puerto del teclado
-      mov scan_code, al // Guardar el código de escaneo
-      jmp end           // Saltar al final
-no_data:
-      mov scan_code, 0  // Establecer scan_code a 0
-end:
+  if (lastMakeScan != 0 && keyboardState[lastMakeScan] != 0) {
+    return lastMakeScan;
   }
 
-  return scan_code;*/
-  return keyPressed;
+  if (keyboardState[SCAN_RIGHT] != 0) {
+    return SCAN_RIGHT;
+  }
+  if (keyboardState[SCAN_LEFT] != 0) {
+    return SCAN_LEFT;
+  }
+  if (keyboardState[SCAN_DOWN] != 0) {
+    return SCAN_DOWN;
+  }
+  if (keyboardState[SCAN_UP] != 0) {
+    return SCAN_UP;
+  }
+  if (keyboardState[SCAN_SPACE] != 0) {
+    return SCAN_SPACE;
+  }
+  if (keyboardState[SCAN_M] != 0) {
+    return SCAN_M;
+  }
+  if (keyboardState[SCAN_ENTER] != 0) {
+    return SCAN_ENTER;
+  }
+
+  return 0;
 }
 

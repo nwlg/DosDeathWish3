@@ -16,7 +16,10 @@
 unsigned char ticks;
 unsigned char musicReplayerEnabled;
 long bytes_read;
-unsigned char keyPressed;
+volatile unsigned char keyPressed;
+volatile unsigned char keyboardState[128];
+volatile unsigned char lastMakeScan;
+volatile unsigned char keyboardExtendedPrefix;
 
 //figlet -w 160 -f banner text
 
@@ -34,23 +37,36 @@ void waitNFrames(int frames) {
 }
 
 
-void __interrupt __far my_keyboard_handler(void) {  
-  unsigned char temp,k;
+void __interrupt __far my_keyboard_handler(void) {
+  unsigned char temp,k,scan;
 
   k = inp(0x60); // Leer código de escaneo del teclado
   // clear buffer
   outp(0x61, (temp = inp(0x61)) | 0x80);
   outp(0x61, temp);
 
+  if (k == 0xE0 || k == 0xE1) {
+    keyboardExtendedPrefix = k;
+    outp(0x20, 0x20);
+    return;
+  }
 
   keyPressed = k;
-  // if ((k & 0x80)==0) {
-  //   keyPressed = k & 0x7f;
-  // } else {
-  //   keyPressed = 0;
-  // }
-  
-  // Enviar EOI al PIC  
+
+  scan = k & 0x7f;
+  if ((k & 0x80) == 0) {
+    keyboardState[scan] = 1;
+    lastMakeScan = scan;
+  } else {
+    keyboardState[scan] = 0;
+    if (lastMakeScan == scan) {
+      lastMakeScan = 0;
+    }
+  }
+
+  keyboardExtendedPrefix = 0;
+
+  // Enviar EOI al PIC
   outp(0x20, 0x20);
 }
 
