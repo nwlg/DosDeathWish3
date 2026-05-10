@@ -123,6 +123,51 @@ cd src
 dosbox -conf ../dosbox/dosbox.conf -c "mount c ." -c "c:" -c "ddw3.exe"
 ```
 
+## Distribution Build
+
+The distributable tree is generated in `dist`. Generated files in that
+directory are not committed to git, except for `dist/.gitkeep`.
+
+Generate a distribution from the repository root with:
+
+```sh
+cd src
+. ../../../set_env.sh
+wmake dist
+```
+
+This rebuilds `src/ddw3.exe` if needed and prepares:
+
+```text
+dist/
+  ddw3.exe
+  dos4gw.exe
+  START.BAT
+  dosbox.conf
+  README.TXT
+  bin/
+    ...
+```
+
+The `dist` directory is the copyable package: it contains the executable, the
+DOS/4G extender, all runtime resources, a DOS startup batch file, and a
+DOSBox/DOSBox-X config. It does not include source code, object files, source
+art, or tools.
+
+To test the generated package:
+
+```sh
+cd ../dist
+dosbox -conf dosbox.conf
+```
+
+To clean generated distribution files:
+
+```sh
+cd ../src
+wmake dist-clean
+```
+
 ## Notes
 
 - Runtime assets are loaded from `src/bin`, so the DOS current directory must be

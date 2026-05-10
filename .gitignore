@@ -1,2 +1,4 @@
 ddw3.exe
 *.o
+/dist/*
+!/dist/.gitkeep

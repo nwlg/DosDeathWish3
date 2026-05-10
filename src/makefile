@@ -4,6 +4,7 @@ CC=wcc386
 CFLAGS=-od 
 LINK=wcl386
 #LFLAGS=
+DISTDIR=../dist
 
 
 all: ddw3.exe
@@ -11,6 +12,20 @@ all: ddw3.exe
 ddw3.exe: $(OBJ)
     $(LINK) $(OBJ) -fe=ddw3.exe -l=dos4g
 #-d2 -Wl,@options.txt -fm=symbols.txt
+
+dist: ddw3.exe .SYMBOLIC
+	mkdir -p $(DISTDIR)
+	rm -rf $(DISTDIR)/*
+	cp ddw3.exe $(DISTDIR)/
+	cp dos4gw.exe $(DISTDIR)/
+	cp -R bin $(DISTDIR)/
+	cp ../dosbox/START.BAT $(DISTDIR)/
+	cp ../dosbox/dosbox-dist.conf $(DISTDIR)/dosbox.conf
+	cp ../dosbox/README-DIST.TXT $(DISTDIR)/README.TXT
+	@echo Distribution ready in $(DISTDIR)
+
+dist-clean: .SYMBOLIC
+	rm -rf $(DISTDIR)/*
 
 obj/main.o: main.c
     $(CC) $(CFLAGS) $< -fo=$@
@@ -92,4 +107,3 @@ clean: .SYMBOLIC
 	rm ddw3.exe
 	rm *.err logic/*.err
 #    rm symbols*.txt
-
