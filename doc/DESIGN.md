@@ -1,188 +1,270 @@
-# Design document
+# Design Document
 
-- [Design document](#design-document)
-  - [Foreword](#foreword)
-  - [General description](#general-description)
-  - [Map \& location explanation](#map--location-explanation)
-    - [MainMap \& Doors layers](#mainmap--doors-layers)
-      - [Street rendering](#street-rendering)
-      - [Doors](#doors)
-    - [ItemsAndBosses layer](#itemsandbosses-layer)
-  - [Characters(Actors)](#charactersactors)
-    - [Doctors pick up logic](#doctors-pick-up-logic)
-  - [Game objectives. Ways to finish.](#game-objectives-ways-to-finish)
-  - [Action and collisions](#action-and-collisions)
-  - [Street structure](#street-structure)
+- [Design Document](#design-document)
+  - [Purpose](#purpose)
+  - [Game Overview](#game-overview)
+  - [World And Navigation](#world-and-navigation)
+  - [Map Data](#map-data)
+    - [MainMap And Doors](#mainmap-and-doors)
+    - [ItemsAndBosses](#itemsandbosses)
+  - [Street Presentation](#street-presentation)
     - [Outdoors](#outdoors)
     - [Indoors](#indoors)
-  - [Street pasive actors](#street-pasive-actors)
-  - [Key concepts](#key-concepts)
-  - [Actor statuses](#actor-statuses)
-  - [Tools.](#tools)
+  - [Actors](#actors)
+  - [Core Game Flow](#core-game-flow)
+  - [Combat And Collisions](#combat-and-collisions)
+  - [Persistent World State](#persistent-world-state)
+  - [Doctor Cleanup Logic](#doctor-cleanup-logic)
+  - [Key Concepts](#key-concepts)
+  - [Open Design Items](#open-design-items)
+  - [Tools](#tools)
 
+## Purpose
 
-## Foreword
-This design document outlines the MSDOS remake of the 1987 Gremlin Graphics game "Death Wish 3".
-The project aims to provide experience in developing for the obsolete MSDOS operating system, using C and Assembly (ASM) with Open Watcom V2.
+DOS Death Wish 3 is an MS-DOS remake inspired by Gremlin Graphics' 1987 game
+*Death Wish 3*. The project is primarily a low-level DOS game development
+exercise using C, Open Watcom 2, VGA mode 13h, Sound Blaster audio, and OPL
+music playback.
 
-<img src="PICS/loadscr.png" alt="Death Wish 3" width="300">
+The remake does not try to reproduce every detail of the original game. It keeps
+the core idea: a violent pseudo-3D run-and-gun game with streets, interiors,
+weapons, enemies, civilians, cops, and bosses.
 
-## General description
-There is no need to follow every detail of the original game, but it's good to keep the original idea. A proper run-and-gun with great adult-oriented elements such as killing people, prostitution, exploding people and so on.
-The game follows the same pseudo 3d map effect, where the main character, the player, is facing N, W, S or E. So every single place on the map has 4 different views.
-There are doors to enter the buildings.
-Weapons & bosses are always inside buildings.
-TBE (we need to explain how street map, buildings map, doors & street furniture are stored)
-Windows. TBD
-Dashboard. TBD
+<img src="PICS/loadscr.png" alt="Death Wish 3 loading screen" width="300">
 
-## Map & location explanation
-Game map is created with [Tiled](https://www.mapeditor.org/) and should look like this
+## Game Overview
 
-<img src="PICS/map_tiled_all_layers.png" alt="Map all layers" width="500">
+The player controls the protagonist, referred to in the code as `Prota`. The
+world is presented as a pseudo-3D street view. The player can face north, east,
+south, or west, and each map location can therefore be rendered from four
+directions.
 
-Map is located at tools/mapeditor/map.tmx and it's made of 3 layers
-- MainMap
-- Doors
-- ItemsAndBosses
+The main loop is built around:
 
-### MainMap & Doors layers
-MainMap and Doors layers are combined to generate the output binary file src/bin/MAP/mmap.raw with tools/mapeditor/processMapCsvs.py script.
-MainMap has 16 tiles, color indicates if the area is street (outdoors) or 3 other indoors areas (red, green & blue). Each color has 4 tiles, so there are 4 different street portions for each street color.
+- Exploring streets and interiors.
+- Entering doors to move between connected map cells.
+- Collecting weapons, ammunition, armor, health, and score items.
+- Fighting enemies and cops.
+- Killing semibosses.
+- Unlocking and defeating the final boss.
 
-<img src="PICS/map_tiled_mainmap_layer.png" alt="Map mmap layer" width="500">
+Weapons and bosses are intended to be found inside buildings. Streets contain a
+mix of active enemies, passive decoration, breakable furniture, civilians, and
+cleanup actors such as doctors.
 
-Doors layer also contains 16 door connections, intended for connecting streets (indoors and oudoors) areas one another. 
+<img src="PICS/gameplay.png" alt="Street gameplay screenshot" width="500">
 
-<img src="PICS/map_tiled_doors_layer.png" alt="Map doors layer" width="500">
+<img src="PICS/gameplay2.png" alt="Indoor gameplay screenshot" width="500">
 
-Since we've got two 4 bits numbers we combine them on a single byte. Most significative nibble contains the 4 upper bits for street portion color and number, lower nibble contains doors set N/E/S/W.
+## World And Navigation
 
-<img src="PICS/mmap_explanation.png" alt="mmap byte explanation" width="300">
+The world is a top-down grid, but gameplay is shown as a side-on pseudo-3D
+street. The protagonist has:
 
-#### Street rendering
-Street rendering code is at map.c file. getReadyStreet() function must be called everytime engine needs to rebuild a street. Based on lookAtDirection value renders N,E,W or S, discovering how many street sections and rendering one by one, and drawing the right area for every single section. 
-Doors and spawing permanent actors are taken into account.
+- A map location: `masterMapLocationX`, `masterMapLocationY`.
+- A viewing direction: `lookAtDirection`.
+- A world-space position: `protaWorldX`, `protaWorldY`.
 
-#### Doors
-Doors are taken from the map dependending on the LookingAt prota status (N/E/S/W). Are always painted on the center of the street section (indoors/outdoors). When Prota goes thru a door, it advances 320 pixels R, L, U or D depending on the point of view and turns 180 degrees its LookingAt value.
+When the player enters a door, the world position advances to the connected map
+cell and the viewing direction turns around so the player faces back toward the
+door they used.
 
-### ItemsAndBosses layer
-Data generation for this layer is stored at src/bin/MAP/itemmap.raw . All these actors are persistent actors, so when they are not visible they are still taken into account by the game engine. Be aware their life cycle starts begins when a new street is generated (map.c getReadyStreet() function). 
+Streets are rebuilt when the engine enters a new location or changes viewing
+direction. The renderer discovers how many street sections are visible in the
+current direction and composes the street from map and asset data.
 
-We've got 3 different types of persistent actors:
-- Collectable items. They disappear from game once they are collected: 
-  - bazooka, gun, machinegun, shotgun: increases ammuniton
-  - aidkit: restores health
-  - purse: increases score
-  - bullet-proof vest: restores armor
-  - plunger: inmunity??? TODO
-- Furniture (chair, tv and table). They are breakable when prota shoots at them. They are keeping their status during all the game (if prota breaks them, they keep broken forever)
-- Semibosses: There are 5 and they keep their state. Once one of those is killed, a broken table will always come up instead of a semiboss. If all semibosses are killed, the final boss will be available on the map.
+## Map Data
 
-<img src="PICS/map_tiled_itemsandbosses_layer.png" alt="Map explanation" width="500">
+The source map is edited with [Tiled](https://www.mapeditor.org/) and is stored
+under `tools/mapeditor/map.tmx`. It uses three main layers:
 
+- `MainMap`
+- `Doors`
+- `ItemsAndBosses`
 
-Old map explanation
+<img src="PICS/map_tiled_all_layers.png" alt="All Tiled map layers" width="500">
 
-![Map explanation](PICS/mapexpl.jpg)
+### MainMap And Doors
 
-## Characters(Actors)
- There are several actor types:
-- Prota. Player character
-    Could use several weapons. 4 Initially.
-    Wears a bulletproof vest and has an injury bar. When the injury bar reaches its maximum value (100), the game ends.
-    Regular punches increases injury. Shots makes a whole on vest. If hole is made on a previous hit area, a large injury increase happens.
-- Punk enemy holding gun. Shoots at prota, old lady & cop.
-- Punk enemy without gun. Hits prota, old lady, cop and club enemy.
-- Club enemy. Hits prota, old lady, cop and any punk enemy.
-- Cop. Shoots at enemies and prota if he kills many cops (10?).
-- Doctor. Removes dead bodies from streets.
-- Hooker. Untouchable.
-- Old lady. Can be hurt by any shot. May kill enemy.
-- Boss. It's sitting down front a table. The table is another actor. Killing bosses is the main game target.
-- Furniture. Table, TV, etc. can be shot.
-- Weapon or bullet proof vest. Item to be collected to increase Prota arsenal or protection.
-  
+`MainMap` and `Doors` are combined by the map conversion script into
+`src/bin/MAP/mmap.raw`.
+
+`MainMap` stores the visual/world type for each map cell. The current design has
+outdoor streets plus three indoor area styles. Each style has four variants.
+
+<img src="PICS/map_tiled_mainmap_layer.png" alt="MainMap layer" width="500">
+
+`Doors` stores directional connections between cells. Each door byte represents
+whether the cell has exits in the north, east, south, and west directions.
+
+<img src="PICS/map_tiled_doors_layer.png" alt="Doors layer" width="500">
+
+The generated `mmap.raw` byte packs two values:
+
+- High nibble: area type and street/interior variant.
+- Low nibble: door bits for north/east/south/west.
+
+<img src="PICS/mmap_explanation.png" alt="Packed mmap byte layout" width="300">
+
+### ItemsAndBosses
+
+The `ItemsAndBosses` layer is converted into `src/bin/MAP/itemmap.raw`.
+It describes persistent actors. These actors are not just temporary spawns:
+their state is kept across the game.
+
+Persistent actor categories:
+
+- Collectable items:
+  - Weapons and ammunition: bazooka, gun, machine gun, shotgun.
+  - Health and protection: aid kit, bullet-proof vest.
+  - Score and special items: purse and planned special pickups.
+- Breakable furniture:
+  - Chairs, TVs, tables, and similar props.
+  - Once broken, they stay broken.
+- Semibosses:
+  - There are five semibosses.
+  - Once a semiboss is killed, it remains dead.
+  - When all semibosses are dead, the final boss becomes available.
+
+<img src="PICS/map_tiled_itemsandbosses_layer.png" alt="Items and bosses layer" width="500">
+
+Older reference image:
+
+![Old map explanation](PICS/mapexpl.jpg)
+
+## Street Presentation
+
+Street rendering is handled mostly by `map.c`. The central function is
+`getReadyStreet()`, which rebuilds the current street according to:
+
+- Current map location.
+- Current viewing direction.
+- Street/interior type from `mmap.raw`.
+- Doors visible from the current direction.
+- Persistent actors visible on the current street.
+
+### Outdoors
+
+An outdoor street can span up to nine 320x128 street sections. Each section is
+composed from smaller visual areas:
+
+- Left: 96x128, open or closed.
+- Center: 104x128, open or closed.
+- Right: 96x128, open or closed.
+- Down: 24x128, open or closed.
+
+<img src="PICS/street_outdoors_sections.png" alt="Outdoor street sections" width="500">
+
+### Indoors
+
+Indoor areas are simpler. They currently have three visual styles and are built
+from left, center, and right sections. The center is visually closed even when a
+logical map connection exists above or below the current cell.
+
+## Actors
+
+The actor system drives every character, item, shot target, and interactive prop.
+Important actor types:
+
+- Prota: player character. Has weapons, armor, injury level, direction, movement,
+  and shooting states.
+- Gun enemy: shoots at Prota and other actors.
+- Unarmed enemy: attacks at close range.
+- Club enemy: attacks at close range.
+- Cop: shoots enemies, and may shoot Prota if enough innocents/cops are killed.
+- Doctor: removes dead bodies from streets.
+- Hooker: non-combat actor.
+- Old lady: civilian actor that can be hurt and may fight enemies.
+- Semiboss: major target found indoors.
+- Final boss: appears after the semiboss objective is complete.
+- Furniture: breakable props such as tables and chairs.
+- Items: pickups for weapons, ammunition, armor, health, and score.
+
 ![All sprites](PICS/allspr.png)
 
-### Doctors pick up logic
-Every engine loop randomly calculates which of the current dead bodies could be taken for a potential doctor to be picked up (potentiallyCatchable). If this variable is 255 means no actor was selected yet. Pickup logic is at potentiallyCatchableActorLogic() function.
-Be aware every actor has a CaughtByDoctor field which indicates if it's selected or taken by a doctor, so it cannot be taken again.
+## Core Game Flow
 
+The intended progression is:
 
-## Game objectives. Ways to finish.
-The original game targets are killing bosses. They are respawned, so game never finishes. It's imposible to finish the game and having a happy end. It's quite frustraiting.
+1. Start from the presentation/start screen.
+2. Explore the world through streets and interiors.
+3. Collect weapons, ammunition, and protection.
+4. Kill the five semibosses.
+5. Unlock the final boss location.
+6. Defeat the final boss to win.
 
-This remake has a few bosses, and once they are all defeated, a final, more challenging boss appears with enhanced protection or similar features. TBD (details on the final boss’s increased difficulty).
+The player loses when Prota's injury level reaches its maximum. Armor can absorb
+some damage, but repeated hits through damaged armor areas cause higher injury.
 
-On the other hand, Prota can die if their injury level reaches its maximum (e.g., 100).
+## Combat And Collisions
 
+Combat is split into two broad categories:
 
-## Action and collisions
-- Attack. There two types of attack algorithms:
-  - Short distance, basically an actor hitting another actor. This is performed by 
-    - Punk enemy without gun (hitting another actor including prota)
-    - Club enemy (hitting another actor including prota)
-    - Old lady (hitting an enemy).
-  - Long distance, basically shots from weapons performed by 
-    - Prota (hitting cop, old lady, punk enemy without gun, punk enemy with gun, club enemy , prostitute? TODO)
-    - Punk enemy holding gun (hitting prota, cop, old lady, prostitute? TODO)
-    - Cop (hitting punk enemy without gun, punk enemy with gun, club enemy, prota if prota killed several cops)
-    - Final game boss (hitting prota)
+- Short-range attacks:
+  - Unarmed enemies hitting actors.
+  - Club enemies hitting actors.
+  - Old lady attacks.
+- Long-range attacks:
+  - Prota shooting enemies, cops, civilians, furniture, and bosses.
+  - Gun enemies shooting Prota and other actors.
+  - Cops shooting enemies or Prota.
+  - Final boss attacks.
 
-The guy to deal with this is per frame, calculating an integer array were first position contains actor index having the smallest X coordinate on the current street, next position contains next actor index with the next smallest coordinate on the current screen.
-Let's call it CurrentSortedActorLocationX. 
-Each actor must have the index on this CurrentSortedActorLocationX where to find itself, so it will be easy to find out what other actors are closer to you (left & right).
-<< TODO: Expand this info>>
-    
-Collision per character will be simple to calculate just checking actors around itself whether it's short distance or long distance.
+The engine sorts visible actors by their street X coordinate. This gives each
+actor a local ordering and makes it cheaper to find nearby targets to the left
+or right. The same ordering supports close-range hit checks and line-of-fire
+style checks.
 
-Engine uses quickshort library code at << stdlib.h >>
+## Persistent World State
 
+Some world data persists after leaving a street:
 
-## Street structure
-### Outdoors
-Every street is max 320x9 wide, 128 height. Each 320x128 is a street section.
-Every street section is composed by 4 blocks (4 street areas)
-Street outdoors areas:
-- Left 96x128 , open or close
-- Center 104x128, open or close
-- Right 96x128 , open or close
-- Down  24x128 , open or close
-  
+- Collected items disappear permanently.
+- Broken furniture stays broken.
+- Killed semibosses stay dead.
+- Final boss availability depends on semiboss progress.
 
-<img src="PICS/street_outdoors_sections.png" alt="Outdoors street sections" width="500">
-    
-### Indoors
-These areas are simplier and there are 3 styles (see map explanation). Each area is built of 3 sections, left center and right. There is now Down section because it's always visually closed (but it could be open and accessible a indoors section below according the main map)
-- Left
-- Center. It's always visually closed, even if an above area is accessible according main map.
-- Right
+This gives the world a memory of player actions instead of regenerating every
+room from scratch.
 
+## Doctor Cleanup Logic
 
+Dead bodies can be selected for removal by doctors. The engine uses
+`potentiallyCatchable` to point to a dead actor that may be collected. A value of
+`255` means no actor is currently selected.
 
-## Street pasive actors
-There are extra furniture, just decoration on streets such as fire hydrants, drunk people, garbage bins, etc . They may be animated.
-Locations could be included on a list and rendered when a whole street is rendered.
-We've got at the moment chairs, desks and TVs.
+Each actor also has a `CaughtByDoctor` field. This prevents several doctors from
+choosing the same dead body and lets the cleanup logic know whether a body is
+already reserved or being carried away.
 
-## Key concepts
-- World: The map, viewed from above, stored as a 2D array of bytes.
-- Street: Contains several **street sections** .Max street size is 9 street sections.
-- Street section: It's a screen area: 320x128. Every section it's a World byte.
-- Street area: Every single street sections contains 4 areas L, R, C & D oudoors and L, R, C indoor.
+## Key Concepts
 
+- World: the top-down map stored as a 2D array of bytes.
+- Street: the currently visible run of connected street sections.
+- Street section: a 320x128 screen-sized map segment.
+- Street area: a subregion used to compose a street section.
+- Actor: any active or persistent game entity.
+- Prota: the player character.
+- Semiboss: one of the five required bosses.
+- Final boss: the last objective unlocked after semiboss completion.
 
-## Actor statuses
-- First status (value 0) must alway be BAU status. (so the usual).
-- If status hurting is N, status N+1 is obliterated by bazooka status.
+## Open Design Items
 
+These are design topics that still need a final decision or fuller documentation:
 
-## Tools.
-- [Doxbox-x](https://github.com/joncampbell123/dosbox-x)
+- Exact window behavior and whether windows are interactive.
+- Complete dashboard/HUD specification.
+- Final boss rules and victory presentation.
+- Full list and effects of special items.
+- Exact cop hostility thresholds.
+- Finished civilian rules and score penalties.
+- More precise collision rules for every weapon and actor type.
+- End-state handling after Prota dies or wins.
+
+## Tools
+
+- [DOSBox-X](https://github.com/joncampbell123/dosbox-x)
 - [GIMP](https://www.gimp.org/)
 - [Visual Studio Code](https://code.visualstudio.com/)
 - [Open Watcom V2](https://github.com/open-watcom/open-watcom-v2)
 - [Furnace](https://github.com/tildearrow/furnace)
-
