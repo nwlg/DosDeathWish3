@@ -47,8 +47,8 @@ extern unsigned char debugKeyPressed;//TODO: remove
 #define LOOKAT_SOUTH    2
 #define LOOKAT_WEST     3
 
-#define INITIAL_MASTERMAPLOCATION_X     19//16//2//19//10//13//4//10
-#define INITIAL_MASTERMAPLOCATION_Y     3//11//16//2//7//14//8//5
+#define INITIAL_MASTERMAPLOCATION_X     16//2//19//10//13//4//10    // 19 close to final boss
+#define INITIAL_MASTERMAPLOCATION_Y     11//16//2//7//14//8//5       // 3 close to final boss
 #define INITIAL_LOOKAT                  LOOKAT_NORTH
 
 // Screen location where the door is, before entering final boss area
