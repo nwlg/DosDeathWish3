@@ -7,6 +7,12 @@ under DOSBox-X during development.
 
 <img src="doc/PICS/gameplay.png" alt="DOS Death Wish 3 gameplay screenshot" width="500">
 
+## Loading Screen
+
+| Source logo artwork | Current loading screen |
+| --- | --- |
+| <img src="doc/PICS/loadscr.png" alt="Source logo artwork" width="300"> | <img src="res/loading_screen_logo.bmp" alt="Current loading screen" width="400"> |
+
 ## Documentation
 
 - [Design document](doc/DESIGN.md)
@@ -125,3 +131,16 @@ dosbox -conf ../dosbox/dosbox.conf -c "mount c ." -c "c:" -c "ddw3.exe"
 - DOSBox-X is currently the normal test target.
 - Plain DOSBox may expose stricter Sound Blaster/DMA behavior, so keep testing
   both after audio changes.
+
+## Credits
+
+DOS Death Wish 3 is developed by **DiHalt Studios**:
+
+- Fernando Garcia
+- Clemente Tiñena
+
+The game includes a main theme remake by **Manuel de Miguel**, based on the
+original theme by [Ben Daglish](https://en.wikipedia.org/wiki/Ben_Daglish).
+
+This project is a remake inspired by Gremlin Graphics' original
+[Death Wish 3 video game](https://en.wikipedia.org/wiki/Death_Wish_3_%28video_game%29).
