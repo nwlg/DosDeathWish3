@@ -20,8 +20,10 @@ dist: ddw3.exe .SYMBOLIC
 	cp dos4gw.exe $(DISTDIR)/
 	cp -R bin $(DISTDIR)/
 	cp ../dosbox/START.BAT $(DISTDIR)/
+	cp ../dosbox/run-ddw3.sh $(DISTDIR)/
 	cp ../dosbox/dosbox-dist.conf $(DISTDIR)/dosbox.conf
 	cp ../dosbox/README-DIST.TXT $(DISTDIR)/README.TXT
+	chmod +x $(DISTDIR)/run-ddw3.sh
 	@echo Distribution ready in $(DISTDIR)
 
 dist-clean: .SYMBOLIC
