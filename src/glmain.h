@@ -37,6 +37,9 @@ extern unsigned short ammunition[4]; // 0-bazooka, 1-gun, 2-machinegun, 3-shotgu
 extern unsigned char bossesKilledAtTheMoment;
 
 extern unsigned char innocentsKilled;
+extern unsigned short peacefulSpawnTicks;
+extern unsigned char copsTrustMessagePending;
+extern unsigned short copsTrustMessageTicks;
 
 extern unsigned char debugKeyPressed;//TODO: remove
 
@@ -67,6 +70,9 @@ extern unsigned char debugKeyPressed;//TODO: remove
 
 #define MAX_INNOCENTS_KILLED  15
 #define COPS_KILL_PROTA_LOCATION 54
+#define SEMIBOSS_PEACEFUL_SPAWN_TICKS 2100
+#define COPS_TRUST_MESSAGE_TICKS 700
+#define VISIBLE_RANDOM_SPAWN_LIMIT 10
 
 // Compile-time cheats. Set to 1 to prevent Prota injury from enemy hits.
 #define CHEAT_PROTA_NO_DAMAGE 0

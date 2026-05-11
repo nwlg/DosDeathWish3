@@ -244,6 +244,21 @@ Actor-specific behavior lives in `src/logic`. Examples:
 Actors are sorted by street X coordinate each frame. The sorted order supports
 visibility, collision, and target checks.
 
+Random spawn pacing and police hostility are tracked by global game state:
+
+- `bossesKilledAtTheMoment`: semiboss and final boss progress.
+- `innocentsKilled`: innocent-kill pressure used for cop hostility.
+- `peacefulSpawnTicks`: temporary peaceful spawn window after a semiboss kill.
+- `copsTrustMessagePending` and `copsTrustMessageTicks`: deferred printer
+  message after cops stop being hostile.
+
+Spawn tuning constants live in `glmain.h`:
+
+- `SEMIBOSS_PEACEFUL_SPAWN_TICKS`: roughly 30 seconds of peaceful spawning.
+- `COPS_TRUST_MESSAGE_TICKS`: fallback delay for the cop trust message.
+- `VISIBLE_RANDOM_SPAWN_LIMIT`: maximum visible random-spawn actors, excluding
+  Prota.
+
 ## Combat And Collision
 
 Combat logic is mostly actor-specific. The engine distinguishes:
@@ -256,6 +271,11 @@ Combat logic is mostly actor-specific. The engine distinguishes:
 
 `hittableActorsByActor` defines which actor types can affect others in common
 combat paths.
+
+Common line-of-fire target checks require the target actor to be visible through
+`StatusFlags`. This prevents actors that have already been created for the
+current street, such as persistent furniture or semibosses, from accepting
+damage while off-screen.
 
 The player can take damage through armor. Armor hits and injury are separate
 concepts, allowing repeated hits to become more dangerous.

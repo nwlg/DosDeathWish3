@@ -11,6 +11,7 @@
     - [Outdoors](#outdoors)
     - [Indoors](#indoors)
   - [Actors](#actors)
+  - [Actor Spawn And Police Hostility](#actor-spawn-and-police-hostility)
   - [Core Game Flow](#core-game-flow)
   - [Combat And Collisions](#combat-and-collisions)
   - [Persistent World State](#persistent-world-state)
@@ -182,6 +183,66 @@ Important actor types:
 
 ![All sprites](PICS/allspr.png)
 
+## Actor Spawn And Police Hostility
+
+Random actor spawning is separate from persistent actors such as items,
+furniture, semibosses, and the final boss. Persistent actors are still created
+when their map or gameplay rules require them.
+
+Normal random spawning can create one of these six actor types:
+
+- Gun enemy.
+- Unarmed enemy.
+- Hooker.
+- Old lady.
+- Club enemy.
+- Cop.
+
+Before all five semibosses are killed, normal random spawning chooses uniformly
+between those six types. Each type therefore has about a `1/6` chance whenever a
+random actor spawn is allowed.
+
+Random spawning has a visible actor cap. If 10 actors are already visible
+without counting Prota, no new random actor is spawned. In demo mode, where the
+main visible demo actor is not `ACTOR_PROTA_ID`, the practical cap is still 10
+visible non-Prota actors. This cap does not block persistent actors, items,
+semibosses, the final boss, or doctors.
+
+When a semiboss is killed, the game enters a peaceful spawn window for roughly
+30 seconds. During this window, random spawning is limited to:
+
+- Cop.
+- Hooker.
+- Old lady.
+
+These three peaceful-window types are selected uniformly, so each has about a
+`1/3` chance during the window.
+
+Killing any semiboss also resets the innocent-kill pressure:
+
+- The innocent kill counter is reset.
+- Cops stop being able to hurt Prota, even if they had become hostile.
+- If cops were hostile before the semiboss died, the printer later reports:
+  `COPS TRUST ON   YOU    AGAIN`.
+
+The trust message is delayed until the first cop spawns after the reset. If no
+cop appears soon enough, the message is shown after roughly 10 seconds.
+
+The fifth semiboss has one extra rule. Its 30 second peaceful window uses the
+same `1/3` cop, `1/3` hooker, `1/3` old lady distribution as every other
+semiboss. Only after that final peaceful window ends does cop spawn frequency
+drop to half of normal. Since the normal cop frequency is `1/6`, post-fifth
+semiboss normal spawning makes cops about `1/12` of random spawns.
+
+If the player kills too many innocents, cops become able to hurt Prota. In this
+state random spawning is also limited to cops, hookers, and old ladies. After
+the fifth semiboss, this restricted set still applies, but cop frequency remains
+reduced relative to the earlier restricted state.
+
+Doctors are not part of normal random spawn balancing. Their creation is driven
+by dead-body cleanup logic and continues independently of semiboss peaceful
+windows, cop hostility, and the visible actor cap for random spawns.
+
 ## Core Game Flow
 
 The intended progression is:
@@ -215,6 +276,11 @@ actor a local ordering and makes it cheaper to find nearby targets to the left
 or right. The same ordering supports close-range hit checks and line-of-fire
 style checks.
 
+Line-of-fire target selection ignores actors that are not currently visible.
+This applies even when the actor already exists in the actor table. Persistent
+objects such as furniture and semibosses therefore cannot be shot, broken, or
+advanced through damage states while they are off-screen.
+
 ## Persistent World State
 
 Some world data persists after leaving a street:
@@ -226,6 +292,11 @@ Some world data persists after leaving a street:
 
 This gives the world a memory of player actions instead of regenerating every
 room from scratch.
+
+Persistence tracks existence and state, not vulnerability. A persistent item,
+piece of furniture, or semiboss may already exist in the actor table for the
+current street, but it can only be affected by line-of-fire combat once it is
+visible.
 
 ## Doctor Cleanup Logic
 
@@ -256,7 +327,7 @@ These are design topics that still need a final decision or fuller documentation
 - Complete dashboard/HUD specification.
 - Final boss rules and victory presentation.
 - Full list and effects of special items.
-- Exact cop hostility thresholds.
+- Further cop hostility and spawn-rate balancing.
 - Finished civilian rules and score penalties.
 - More precise collision rules for every weapon and actor type.
 - End-state handling after Prota dies or wins.

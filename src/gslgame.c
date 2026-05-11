@@ -128,6 +128,9 @@ void gameSubstatus_Game_Init() {
   innocentsKilled = 0;
   updateRequests = 0x0181;
   bossesKilledAtTheMoment = 0; // CHEAT DEBUG: set 5 for testing all bosses killed from the start but final boss
+  peacefulSpawnTicks = 0;
+  copsTrustMessagePending = 0;
+  copsTrustMessageTicks = 0;
 
   ammunition[0] = 10; // bazooka
   ammunition[1] = 40; // gun
@@ -260,6 +263,17 @@ void gameSubstatus_Game_MainLoop() {
   updateMasterMapLocation();
   paintSpritesOnScreenMemoryBuffer();
   processUpdateRequest();
+
+  if (peacefulSpawnTicks > 0) {
+    peacefulSpawnTicks--;
+  }
+  if (copsTrustMessagePending != 0 && copsTrustMessageTicks > 0) {
+    copsTrustMessageTicks--;
+    if (copsTrustMessageTicks == 0) {
+      writeOnPrinterArea("COPS TRUST ON   YOU    AGAIN");
+      copsTrustMessagePending = 0;
+    }
+  }
 
   spawnActors(0);
   updatePrinterAreaIfStillWritting();
@@ -611,29 +625,98 @@ void getReadyProtaAtStreetLocationAndSetScreenScroll() {
 #    # #      #    # ##  ## #   ## #     # #    #   #   #    # #   #  #    #
  ####  #      #    # #    # #    # #     #  ####    #    ####  #    #  ####
 */
+static unsigned char countVisibleActorsWithoutProta() {
+  unsigned char count;
+  unsigned char i;
+
+  count = 0;
+  for (i = 0; i < MAX_NUMBER_ACTORS; i++) {
+    if (actorList[i].Id != 0 && (actorList[i].StatusFlags & 0x01) != 0 &&
+        actorList[i].Id != ACTOR_PROTA_ID &&
+        actorList[i].Id != ACTOR_PROTA_BULLSEYE_ID) {
+      count++;
+    }
+  }
+  return count;
+}
+
+static unsigned char selectPeacefulSpawnActor() {
+  switch (rand() % 3) {
+  case 0:
+    return ACTOR_POLI_ID;
+  case 1:
+    return ACTOR_MILADY_ID;
+  }
+  return ACTOR_OLDLADY_ID;
+}
+
+static unsigned char selectReducedPolicePeacefulSpawnActor() {
+  if ((rand() % 6) == 0) {
+    return ACTOR_POLI_ID;
+  }
+  if ((rand() & 0x01) == 0) {
+    return ACTOR_MILADY_ID;
+  }
+  return ACTOR_OLDLADY_ID;
+}
+
+static unsigned char selectReducedPoliceSpawnActor() {
+  switch (rand() % 12) {
+  case 0:
+    return ACTOR_POLI_ID;
+  case 1:
+  case 2:
+    return ACTOR_ENEMY0_ID;
+  case 3:
+  case 4:
+    return ACTOR_ENEMY1_ID;
+  case 5:
+  case 6:
+    return ACTOR_ENEMY2_ID;
+  case 7:
+  case 8:
+    return ACTOR_MILADY_ID;
+  }
+  return ACTOR_OLDLADY_ID;
+}
+
+static unsigned char selectSpawnActor() {
+  if (peacefulSpawnTicks > 0) {
+    return selectPeacefulSpawnActor();
+  }
+
+  if (gameOverFlag == 0 && innocentsKilled > MAX_INNOCENTS_KILLED) {
+    if (bossesKilledAtTheMoment >= 5) {
+      return selectReducedPolicePeacefulSpawnActor();
+    }
+    return selectPeacefulSpawnActor();
+  }
+
+  if (bossesKilledAtTheMoment >= 5) {
+    return selectReducedPoliceSpawnActor();
+  }
+
+  return (rand() % 6) + ACTOR_ENEMY0_ID;
+}
+
+static void notifyCopSpawnedIfTrustMessagePending(unsigned char actorId) {
+  if (actorId == ACTOR_POLI_ID && copsTrustMessagePending != 0) {
+    writeOnPrinterArea("COPS TRUST ON   YOU    AGAIN");
+    copsTrustMessagePending = 0;
+    copsTrustMessageTicks = 0;
+  }
+}
+
 void spawnActors(unsigned char alwaysSpawn) {
   unsigned char direction, actorIdToSpawn;
   unsigned int i;
   //return;
   direction = ACTOR_LEFT + ((ticks >> 1) & 0x01); // 3 or 4
   i = rand() % 200;
+  actorIdToSpawn = selectSpawnActor();
 
-  if (gameOverFlag==0 && innocentsKilled>MAX_INNOCENTS_KILLED){ // no demo and killed many innocents, spawns just cops, harlots and old ladies
-    if (ticks<50){
-      actorIdToSpawn = ACTOR_MILADY_ID;
-    } else { 
-      if (ticks<100) {
-        actorIdToSpawn = ACTOR_OLDLADY_ID;
-      } else {
-        actorIdToSpawn = ACTOR_POLI_ID;
-      }
-    }
-  } else {
-    actorIdToSpawn = (rand() % 6) + ACTOR_ENEMY0_ID;
-  }
-
-
-  if (i < 2) {
+  if (i < 2 &&
+      countVisibleActorsWithoutProta() < VISIBLE_RANDOM_SPAWN_LIMIT) {
     if (direction == ACTOR_LEFT) {
       if (currentMapPivot < streetEndPixels - 160 - 32 - 32) {
         if (addActor(actorIdToSpawn, currentMapPivot + 320, ACTOR_Y,
@@ -641,6 +724,7 @@ void spawnActors(unsigned char alwaysSpawn) {
                   updateMasterMapLocationXYAndProtaWorldXY(0);
                   printf("**************************0\n");
                  }
+        notifyCopSpawnedIfTrustMessagePending(actorIdToSpawn);
       }
     } else {
       if (currentMapPivot > 64) {
@@ -649,6 +733,7 @@ void spawnActors(unsigned char alwaysSpawn) {
                   updateMasterMapLocationXYAndProtaWorldXY(0);
                   printf("**************************1\n");
                  }
+        notifyCopSpawnedIfTrustMessagePending(actorIdToSpawn);
       }
     }
   }

@@ -57,6 +57,13 @@ void bossLogicUpdate(int i)
     actorList[bossIndex].Direction = ACTOR_RIGHT;
     actorList[i].Id = 0;
     bossesKilledAtTheMoment++;
+    peacefulSpawnTicks = SEMIBOSS_PEACEFUL_SPAWN_TICKS;
+    if (hittableActorsByActor[COPS_KILL_PROTA_LOCATION] == ACTOR_PROTA_ID) {
+      copsTrustMessagePending = 1;
+      copsTrustMessageTicks = COPS_TRUST_MESSAGE_TICKS;
+    }
+    innocentsKilled = 0;
+    hittableActorsByActor[COPS_KILL_PROTA_LOCATION] = ACTOR_ENEMY0_ID;
 
     printerMessage = 0;
     if (actorList[i].actorMapX == 11 && actorList[i].actorMapY == 9) {

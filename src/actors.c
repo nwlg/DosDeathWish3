@@ -765,8 +765,14 @@ unsigned char getNextHittableActorIndexForBazooka(int actorIndex)
 unsigned char checkHittableActorsAtActorsSortByStreetX(int indexAtActorsSortByStreetX, int actorIndex)
 {
   unsigned char *hittableActors = actorList[actorIndex].HittableActors;
-  unsigned char targetActorId = actorList[actorsSortByStreetX[indexAtActorsSortByStreetX]].Id;
+  unsigned char targetActorIndex = actorsSortByStreetX[indexAtActorsSortByStreetX];
+  unsigned char targetActorId = actorList[targetActorIndex].Id;
   int i;
+
+  if ((actorList[targetActorIndex].StatusFlags & 0x01) == 0)
+  {
+    return 255;
+  }
 
   if (gameOverFlag!=0 && ((targetActorId == ACTOR_PROTA_ID) || (actorList[actorIndex].Id == ACTOR_PROTA_ID)))
   {
