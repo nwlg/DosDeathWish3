@@ -1,5 +1,5 @@
 # Makefile para Open Watcom
-OBJ=obj/main.o obj/video.o obj/actors.o obj/glmain.o obj/gslgame.o obj/spawn.o obj/logic/protal.o obj/logic/ene0l.o obj/logic/ene1l.o obj/logic/ene2l.o obj/logic/miladyl.o obj/logic/exploding.o obj/logic/oldladyl.o obj/logic/doctorl.o obj/logic/polil.o obj/logic/telel.o obj/logic/chairl.o obj/logic/tablel.o obj/logic/boss0l.o obj/logic/iteml.o obj/map.o obj/sound.o obj/text.o obj/collision.o obj/logic/finalboss.o obj/logic/protabullseye.o
+OBJ=obj/main.o obj/video.o obj/actors.o obj/glmain.o obj/gslgame.o obj/spawn.o obj/printer.o obj/hud.o obj/logic/protal.o obj/logic/ene0l.o obj/logic/ene1l.o obj/logic/ene2l.o obj/logic/miladyl.o obj/logic/exploding.o obj/logic/oldladyl.o obj/logic/doctorl.o obj/logic/polil.o obj/logic/telel.o obj/logic/chairl.o obj/logic/tablel.o obj/logic/boss0l.o obj/logic/iteml.o obj/map.o obj/sound.o obj/text.o obj/collision.o obj/logic/finalboss.o obj/logic/protabullseye.o
 CC=wcc386
 CFLAGS=-od 
 LINK=wcl386
@@ -45,6 +45,12 @@ obj/gslgame.o: gslgame.c
     $(CC) $(CFLAGS) $< -fo=$@
 
 obj/spawn.o: spawn.c
+    $(CC) $(CFLAGS) $< -fo=$@
+
+obj/printer.o: printer.c
+    $(CC) $(CFLAGS) $< -fo=$@
+
+obj/hud.o: hud.c
     $(CC) $(CFLAGS) $< -fo=$@
 
 obj/logic/protal.o: logic/protal.c

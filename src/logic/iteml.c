@@ -1,9 +1,10 @@
 #include "iteml.h"
 #include "../actors.h"
 #include "../glmain.h"
-#include "../gslgame.h"
+#include "../hud.h"
 #include "../main.h"
 #include "../map.h"
+#include "../printer.h"
 #include "../video.h"
 
 // Parameter0 has the itemType

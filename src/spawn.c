@@ -3,6 +3,7 @@
 #include "glmain.h"
 #include "gslgame.h"
 #include "main.h"
+#include "printer.h"
 #include "video.h"
 #include "logic/doctorl.h"
 #include <stdlib.h>

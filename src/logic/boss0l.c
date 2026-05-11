@@ -1,8 +1,9 @@
 #include "boss0l.h"
 #include "../actors.h"
+#include "../hud.h"
 #include "../map.h"
-#include "../gslgame.h"
 #include "../glmain.h"
+#include "../printer.h"
 #include "ene2l.h"
 #include "tablel.h"
 

@@ -2,7 +2,7 @@
 #include "protabullseye.h"
 #include "../actors.h"
 #include "../glmain.h"
-#include "../gslgame.h"
+#include "../printer.h"
 #include "../video.h"
 #include <stdlib.h>
 

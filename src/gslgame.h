@@ -34,15 +34,4 @@ void updateProtaWorldLocation();
 void updateMasterMapLocation();
 void getReadyProtaAtStreetLocationAndSetScreenScroll();
 
-void getReadyPrinterForNextOutput();
-void initPrinterArea();
-void writeOnPrinterArea(unsigned char *str);
-void updatePrinterAreaIfStillWritting();
-
-void updateScoreOnDashboard();
-void addScore(int value, int actorIndex);
-void updateAmmoOnDashboard();
-void updateAmmunition(int value, unsigned char weapon);
-void updateCompassOnScreen();
-void updateBossesFaces();
 #endif

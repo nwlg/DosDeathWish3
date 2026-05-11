@@ -2,8 +2,10 @@
 #include "finalboss.h"
 #include "../actors.h"
 #include "../glmain.h"
-#include "../main.h"
 #include "../gslgame.h"
+#include "../hud.h"
+#include "../main.h"
+#include "../printer.h"
 #include "../sound.h"
 #include "../video.h"
 #include <string.h>
