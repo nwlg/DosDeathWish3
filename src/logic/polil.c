@@ -6,6 +6,7 @@
 #include "../actors.h"
 #include "../main.h"
 #include "../sound.h"
+#include "../targeting.h"
 #include <stdlib.h>
 
 void poliLogicInit(int i)

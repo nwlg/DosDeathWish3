@@ -1,7 +1,6 @@
 #ifndef ACTORS_H
 #define ACTORS_H
 
-void loadSprites();
 void cleanActors();
 void cleanActorsButProta();
 unsigned char addActor(unsigned char actorType, unsigned short X,
@@ -26,13 +25,6 @@ unsigned char checkIfActorIsAboutToLeaveStreetOffset(int actorIndex,
                                                      int offset);
 
 void turnActorDirection(int actorIndex);
-
-unsigned char getNextHittableActorIndex(int actorIndex);
-unsigned char getNextHittableActorIndexForBazooka(int actorIndex);
-
-unsigned char
-checkHittableActorsAtActorsSortByStreetX(int indexAtActorsSortByStreetX,
-                                         int actorIndex);
 
 #define MAX_NUMBER_ACTORS 20
 
@@ -467,7 +459,6 @@ typedef struct {
 #define ACTOR_UPPER_STREET_MAX 64 + 32 + 16
 
 extern Actor actorList[MAX_NUMBER_ACTORS];
-extern SpriteInfo spriteInfoList[NUMBER_OF_SPRITE_SCENES];
 // SpriteId, Life, CollisionCfg, LogicUpdate, KillLogic, UpdateScenes
 extern ActorInitDefault actorDefaultByType[17];
 extern unsigned char hittableActorsByActor[16 * 9];

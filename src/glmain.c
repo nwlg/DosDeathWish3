@@ -8,6 +8,7 @@
 #include "actors.h"
 #include "map.h"
 #include "sound.h"
+#include "sprites.h"
 #include "text.h"
 
 unsigned char gameStatus;

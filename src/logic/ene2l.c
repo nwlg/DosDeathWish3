@@ -5,6 +5,7 @@
 #include "../glmain.h"
 #include "../main.h"
 #include "../sound.h"
+#include "../targeting.h"
 #include "oldladyl.h"
 #include "protal.h"
 #include <math.h>

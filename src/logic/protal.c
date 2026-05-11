@@ -7,6 +7,7 @@
 #include "../map.h"
 #include "../printer.h"
 #include "../sound.h"
+#include "../targeting.h"
 #include "../video.h"
 #include "../gslgame.h"
 #include "../glmain.h"

@@ -7,6 +7,7 @@
 #include "map.h"
 #include "printer.h"
 #include "spawn.h"
+#include "sprites.h"
 #include "text.h"
 #include "video.h"
 #include "sound.h"

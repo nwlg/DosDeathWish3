@@ -1,7 +1,6 @@
 #include "tablel.h"
+#include "actor_logic_utils.h"
 #include "../actors.h"
-#include "../map.h"
-#include "doctorl.h"
 #include "../glmain.h"
 
 void tableLogicInit(int i) {
@@ -20,22 +19,11 @@ void tableLogicUpdate(int i) {
 
   case STATUS_TABLE_BROKEN:
 
-    actorList[i].SpriteId = TABLE_BROKEN_0;
-    actorList[i].Life = 0;
-    actorList[i].CaughtByDoctor =
-        DOCTOR_PATIENT_NOT_AVAILABLE_TO_BE_SAVED; // We prevent it from being collected by the doctor when destroyed
-    mapItems[getMasterMapXYOffset(
-        actorList[i].actorMapX, // TODO: create constants for these IDs
-        actorList[i].actorMapY)] =
-        14; // this id is found at map.c processPersistentActors() +1
+    markBreakableActorBroken(i, TABLE_BROKEN_0, 14);
     break;
 
   case STATUS_TABLE_BROKEN_BAZOOKA:
-    actorList[i].Status = STATUS_TABLE_BROKEN;
-    mapItems[getMasterMapXYOffset(
-        actorList[i].actorMapX, // TODO: create constants for these IDs
-        actorList[i].actorMapY)] =
-        14; // this id is found at map.c processPersistentActors() +1
+    markBreakableActorBrokenByBazooka(i, STATUS_TABLE_BROKEN, 14);
     break;
   }
 }
