@@ -127,7 +127,7 @@ void gameSubstatus_Game_Init() {
   score = 0;
   innocentsKilled = 0;
   updateRequests = 0x0181;
-  bossesKilledAtTheMoment = 0; // DEBUG: set 6 for testing all bosses killed from the start but final boss
+  bossesKilledAtTheMoment = 0; // CHEAT DEBUG: set 5 for testing all bosses killed from the start but final boss
 
   ammunition[0] = 10; // bazooka
   ammunition[1] = 40; // gun

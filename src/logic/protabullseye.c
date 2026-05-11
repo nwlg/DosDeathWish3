@@ -106,6 +106,8 @@ void protabullseyeLogicUpdate(int i) {
         if (actorList[actorList[i].Counter2].Life == 0) {
             // final boss dead, game ends , Papa Cristobal wins!
             //gameOverFlag = 1;                                   // GAME OVER begins
+            bossesKilledAtTheMoment = 6;
+            updateBossesFaces();
             actorList[protaActorIndex].Status = STATUS_PROTABULLSEYE_WINS_0; 
             actorList[protaActorIndex].Moving = 0;
             writeOnPrinterArea(" MANNY FRAKER       WAS KILLED        WELL DONE");
