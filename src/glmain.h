@@ -68,6 +68,9 @@ extern unsigned char debugKeyPressed;//TODO: remove
 #define MAX_INNOCENTS_KILLED  15
 #define COPS_KILL_PROTA_LOCATION 54
 
+// Compile-time cheats. Set to 1 to prevent Prota injury from enemy hits.
+#define CHEAT_PROTA_NO_DAMAGE 0
+
 #define SCAN_UP    0x48
 #define SCAN_DOWN  0x50
 #define SCAN_LEFT  0x4B

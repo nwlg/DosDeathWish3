@@ -3,6 +3,7 @@
 - [Technical Document](#technical-document)
   - [Target Platform](#target-platform)
   - [Build](#build)
+  - [Compile-Time Options](#compile-time-options)
   - [Runtime Layout](#runtime-layout)
   - [Source Layout](#source-layout)
   - [Program Startup](#program-startup)
@@ -60,6 +61,14 @@ The output executable is:
 ```text
 src/ddw3.exe
 ```
+
+## Compile-Time Options
+
+Compile-time options live in `src/glmain.h`.
+
+- `CHEAT_PROTA_NO_DAMAGE`: set to `1` to prevent Prota's injury level from
+  increasing when he is hit or shot. The default value is `0`, which keeps normal
+  damage behavior. Rebuild from `src` after changing it.
 
 ## Runtime Layout
 

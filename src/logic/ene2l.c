@@ -61,11 +61,16 @@ void enemy2LogicUpdate(int i) {
       playSample(SFX_CLUBHIT);
       // Make the other actor hurt
       nextActorIndex = actorList[i].Counter1;
-      if (actorList[nextActorIndex].Status == GENERIC_BAU_STATUS
-      || 
-      (actorList[nextActorIndex].Id == ACTOR_PROTA_ID && 
-        (actorList[nextActorIndex].Status >=STATUS_PROTA_NO_AMMO_0 && actorList[nextActorIndex].Status <=STATUS_PROTA_NO_AMMO_2 ))        
-      ) {
+      if ((actorList[nextActorIndex].Id == ACTOR_OLDLADY_ID &&
+           actorList[nextActorIndex].Life != 0 &&
+           actorList[nextActorIndex].Status == GENERIC_BAU_STATUS) ||
+          (actorList[nextActorIndex].Id != ACTOR_PROTA_ID &&
+           actorList[nextActorIndex].Id != ACTOR_OLDLADY_ID &&
+           actorList[nextActorIndex].Life != 0) ||
+          (actorList[nextActorIndex].Id == ACTOR_PROTA_ID &&
+           (actorList[nextActorIndex].Status == GENERIC_BAU_STATUS ||
+            (actorList[nextActorIndex].Status >= STATUS_PROTA_NO_AMMO_0 &&
+             actorList[nextActorIndex].Status <= STATUS_PROTA_NO_AMMO_2)))) {
         if (actorList[nextActorIndex].Id == ACTOR_OLDLADY_ID) {
           actorList[nextActorIndex].Status = STATUS_OLDLADY_FAITH_START;
         } else {

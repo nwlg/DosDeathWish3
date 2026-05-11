@@ -39,6 +39,7 @@ void protaLogicUpdate(int i) {
 
 
   case STATUS_PROTA_HURT_START:
+#if CHEAT_PROTA_NO_DAMAGE == 0
     if((actorList[i].Counter1 == ACTOR_ENEMY0_ID) || (actorList[i].Counter1 == ACTOR_POLI_ID)) {//prota hurt by cops(when many innocent killed) and always enemy0 bullets
       if (drawBulletImpact()==1) {
         actorList[i].Life += 6;
@@ -49,6 +50,7 @@ void protaLogicUpdate(int i) {
       actorList[i].Life += 3;
     }
     updateRequests = updateRequests | 0x0040; // update injury bar
+#endif
 
     // if life>100 then player start to die!!!
     if (actorList[i].Life > 100) {

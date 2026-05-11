@@ -26,6 +26,8 @@ unsigned char scrollDirection;
 unsigned char *printerAreaBuffer; // 114x38
 unsigned char currentPrinterAreaYStep;
 unsigned char messageToPrintOutOnPrinter[255];
+unsigned char queuedMessagesToPrintOutOnPrinter[4][255];
+unsigned char queuedPrinterMessagesCount;
 unsigned char currentPrinterCharacterX;
 unsigned char *currentPrinterTextCharacterToPrintPtr;
 

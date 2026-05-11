@@ -510,7 +510,7 @@ void processUpdateRequest() {
       &&
       (((protaWorldY >> 8) / 320) == FINALSCREEN_TRIGGER_MASTERMAPLOCATION_Y))
           && 
-          (bossesKilledAtTheMoment != 6) 
+          (bossesKilledAtTheMoment < 5)
         ) {
         writeOnPrinterArea("RESTRICTED      ACCESS          YOU MUST KILL   ALL THE BOSSES");
 
@@ -688,6 +688,7 @@ void initPrinterArea() {
   printerAreaBuffer = (unsigned char *)malloc(114 * 38);
 
   memset(printerAreaBuffer, PRINTER_PAPER_COLOR, 114 * 38);
+  queuedPrinterMessagesCount = 0;
 
   getReadyPrinterForNextOutput();
   overwriteBufferWithAnotherBufferExt(frameBufferOnRam + (384 * 160) + 44,
@@ -698,7 +699,11 @@ void initPrinterArea() {
 void writeOnPrinterArea(unsigned char *str) {
 
   if ((updateRequests & 0x0020) != 0) { // 5th bit
-    return;                             // printer busy, don't add more requests
+    if (queuedPrinterMessagesCount < 4) {
+      strcpy(queuedMessagesToPrintOutOnPrinter[queuedPrinterMessagesCount], str);
+      queuedPrinterMessagesCount++;
+    }
+    return;                             // printer busy
   }
   updateRequests |= 0x0020;                // add request, set bit
   strcpy(messageToPrintOutOnPrinter, str); // store string to print out
@@ -727,7 +732,22 @@ void updatePrinterAreaIfStillWritting() {
     currentPrinterTextCharacterToPrintPtr++;
 
     if (*currentPrinterTextCharacterToPrintPtr == 0) {
-      getReadyPrinterForNextOutput();
+      if (queuedPrinterMessagesCount != 0) {
+        int queuedMessageIndex;
+        strcpy(messageToPrintOutOnPrinter, queuedMessagesToPrintOutOnPrinter[0]);
+        for (queuedMessageIndex = 1;
+             queuedMessageIndex < queuedPrinterMessagesCount;
+             queuedMessageIndex++) {
+          strcpy(queuedMessagesToPrintOutOnPrinter[queuedMessageIndex - 1],
+                 queuedMessagesToPrintOutOnPrinter[queuedMessageIndex]);
+        }
+        queuedPrinterMessagesCount--;
+        currentPrinterAreaYStep = 0;
+        currentPrinterCharacterX = 0;
+        currentPrinterTextCharacterToPrintPtr = messageToPrintOutOnPrinter;
+      } else {
+        getReadyPrinterForNextOutput();
+      }
     } else if ((currentPrinterCharacterX % 16) == 0) { // 16 characters max
       currentPrinterAreaYStep = 0;
       currentPrinterCharacterX = 0;

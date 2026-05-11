@@ -297,7 +297,7 @@ void oldladyUpdateScenesLogic(int i)
   if (actorList[i].Status == STATUS_OLDLADY_WALKING)
   {
     // 4 scenes per side
-    if ((ticks & 0x07) == 0)
+    if ((ticks & 0x0F) == 0)
     {
       oldladyUpdateScenesLogicCore(i);
     }

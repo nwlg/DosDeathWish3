@@ -17,6 +17,7 @@ void bossLogicUpdate(int i)
 {
   unsigned char bossTableIndex;
   unsigned char bossIndex;
+  unsigned char *printerMessage;
 
   switch (actorList[i].Status)
   {
@@ -55,8 +56,29 @@ void bossLogicUpdate(int i)
     actorList[bossIndex].Status = STATUS_ENE2_DEAD;
     actorList[bossIndex].Direction = ACTOR_RIGHT;
     actorList[i].Id = 0;
-    writeOnPrinterArea("BOSS KILLED     RIOT IS UNDER   CONTROL");
     bossesKilledAtTheMoment++;
+
+    printerMessage = 0;
+    if (actorList[i].actorMapX == 11 && actorList[i].actorMapY == 9) {
+      printerMessage = "CENTRAL AREA    FREED";
+    } else if (actorList[i].actorMapX == 5 && actorList[i].actorMapY == 2) {
+      printerMessage = "NORTH WEST AREA FREED";
+    } else if (actorList[i].actorMapX == 8 && actorList[i].actorMapY == 14) {
+      printerMessage = "SOUTH WEST AREA FREED";
+    } else if (actorList[i].actorMapX == 18 && actorList[i].actorMapY == 14) {
+      printerMessage = "SOUTH EAST AREA FREED";
+    } else if (actorList[i].actorMapX == 18 && actorList[i].actorMapY == 2) {
+      printerMessage = "NORTH EAST AREA FREED";
+    }
+
+    if (bossesKilledAtTheMoment == 5) {
+      writeOnPrinterArea("KILL MANNY FRAKER  YOU WILL FIND HIM AT VERY    NORTH EAST");
+    } else {
+      writeOnPrinterArea("BOSS KILLED     RIOT IS UNDER   CONTROL");
+      if (printerMessage != 0) {
+        writeOnPrinterArea(printerMessage);
+      }
+    }
     updateBossesFaces();
     cleanItemOrBossFromFullMiniMapBitmapItemsAndPersistentActors(i); // clean
                                                                       // from

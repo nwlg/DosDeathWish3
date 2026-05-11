@@ -73,6 +73,7 @@ void finalbossLogicUpdate(int i) {
             actorList[i].Counter1 = FINALBOSS_WALKING_FRAME_COUNT;
             actorList[i].Moving = 0;
             actorList[i].SpriteId = FINALBOSS_SHOOT_0;
+#if CHEAT_PROTA_NO_DAMAGE == 0
             if (drawBulletImpact()==1) {
                 actorList[protaActorIndex].Life += 10;
             } else {
@@ -80,6 +81,7 @@ void finalbossLogicUpdate(int i) {
             }
 //          actorList[protaActorIndex].Life += 6;       // Hit prota (bullseye at this very moment) 
             updateRequests = updateRequests | 0x0040; // update injury bar
+#endif
         break;
         // case STATUS_FINALBOSS_WALKING_WON:
 
