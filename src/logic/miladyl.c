@@ -3,6 +3,7 @@
 #include "../main.h"
 #include "../glmain.h"
 #include "../gslgame.h"
+#include "../spawn.h"
 #include <stdio.h>
 #include <stdlib.h>
 

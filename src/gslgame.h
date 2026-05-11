@@ -34,9 +34,6 @@ void updateProtaWorldLocation();
 void updateMasterMapLocation();
 void getReadyProtaAtStreetLocationAndSetScreenScroll();
 
-void spawnActors(unsigned char alwaysSpawn);
-
-
 void getReadyPrinterForNextOutput();
 void initPrinterArea();
 void writeOnPrinterArea(unsigned char *str);
