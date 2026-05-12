@@ -244,15 +244,21 @@ void gameSubstatus_Game_MainLoop() {
       while (aKey==getControllerStatus()){
       }
 
-      gameOverFlag = 0; //starts the game
-      gameSubStatus = 0;
       //clear controller
       controllerStatus = 0;
-      nextStatus();
-      return;   //Starts game
+      if (gameStatus == GAMESTATUS_MENU) {
+        gameOverFlag = 0; //starts the game
+        gameSubStatus = GAMESUBSTATUS_GAME_INIT;
+        nextStatus();
+      } else {
+        gameOverFlag = 1; // return to demo mode
+        gameStatus = GAMESTATUS_MENU;
+        gameSubStatus = GAMESUBSTATUS_GAME_INIT;
+      }
+      return;
   }
 
-  if (gameOverFlag==1){
+  if (gameOverFlag==1 && gameStatus == GAMESTATUS_MENU){
       updateScrollingText();
   }
   initActorsSortByStreetXArray();
