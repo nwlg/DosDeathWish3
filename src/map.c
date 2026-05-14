@@ -1,9 +1,12 @@
 #include "map.h"
 #include "main.h"
+#include <stdlib.h>
+#include <string.h>
 
 unsigned char *masterMap;
 unsigned char
     *mapItems; // actually permanent actors like items, semibosses, etc
+unsigned char *initialMapItems;
 
 unsigned char *mapStreetLeftRightOpen;
 unsigned char *mapStreetLeftRightClosed;
@@ -46,7 +49,20 @@ void initMapResources() {
   mapKitchenLeftRightOpen = loadBinaryFile("bin\\map\\kilrop.raw", 0);
 
   doorsGraphics = loadBinaryFile("bin\\map\\doors.raw", 0);
-  mapItems = loadBinaryFile("bin\\map\\itemmap.raw", 0);
+  mapItems = loadBinaryFile("bin\\map\\itemmap.raw", MAP_ITEMS_SIZE);
+  initialMapItems = NULL;
+  if (mapItems != NULL) {
+    initialMapItems = (unsigned char *)malloc(MAP_ITEMS_SIZE);
+  }
+  if (mapItems != NULL && initialMapItems != NULL) {
+    memcpy(initialMapItems, mapItems, MAP_ITEMS_SIZE);
+  }
+}
+
+void resetMapItems() {
+  if (mapItems != NULL && initialMapItems != NULL) {
+    memcpy(mapItems, initialMapItems, MAP_ITEMS_SIZE);
+  }
 }
 
 ////////////

@@ -5,6 +5,7 @@
 #include "hud.h"
 #include "main.h"
 #include "map.h"
+#include "minimap.h"
 #include "printer.h"
 #include "spawn.h"
 #include "sprites.h"
@@ -125,6 +126,9 @@ void gameSubstatus_Game_Init() {
 
   protaWorldX = ((masterMapLocationX * 320 + 160) << 8) & 0xFFFFFF00;
   protaWorldY = ((masterMapLocationY * 320 + 160) << 8) & 0xFFFFFF00;
+
+  resetMapItems();
+  initFirstTimeOnMemoryBitmapMiniMap();
 
   minimapLayersStatus = 0;
   score = 0;

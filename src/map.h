@@ -7,6 +7,7 @@
 
 #define MASTER_MAP_WIDTH    24
 #define MASTER_MAP_HEIGHT   18
+#define MAP_ITEMS_SIZE      (MASTER_MAP_WIDTH * MASTER_MAP_HEIGHT)
 
 #define MINI_MAP_ONMEMORY_BITMAP_PIXELS_WIDTH      26*4   //26=16+8+2 //104
 #define MINI_MAP_ONMEMORY_BITMAP_PIXELS_HEIGHT     22*4
@@ -39,5 +40,6 @@ extern unsigned char *mapKitchenLeftRightOpen;
 extern unsigned char *doorsGraphics;
 
 void initMapResources();
+void resetMapItems();
 
 #endif
