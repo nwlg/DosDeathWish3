@@ -8,6 +8,10 @@
 #include "logic/doctorl.h"
 #include <stdlib.h>
 
+#define EMPTY_SCREEN_FORCE_SPAWN_TICKS 140
+
+static unsigned short emptyScreenTicks;
+
 static unsigned char countVisibleActorsWithoutProta() {
   unsigned char count;
   unsigned char i;
@@ -23,6 +27,16 @@ static unsigned char countVisibleActorsWithoutProta() {
   return count;
 }
 
+static unsigned char selectHostileSpawnActor() {
+  switch (rand() % 3) {
+  case 0:
+    return ACTOR_ENEMY0_ID;
+  case 1:
+    return ACTOR_ENEMY1_ID;
+  }
+  return ACTOR_ENEMY2_ID;
+}
+
 static unsigned char selectPeacefulSpawnActor() {
   switch (rand() % 3) {
   case 0:
@@ -33,34 +47,32 @@ static unsigned char selectPeacefulSpawnActor() {
   return ACTOR_OLDLADY_ID;
 }
 
-static unsigned char selectReducedPolicePeacefulSpawnActor() {
-  if ((rand() % 6) == 0) {
-    return ACTOR_POLI_ID;
+static unsigned char getHostileSpawnPercent() {
+  switch (bossesKilledAtTheMoment) {
+  case 0:
+    return 50;
+  case 1:
+    return 60;
+  case 2:
+    return 70;
+  case 3:
+    return 80;
+  case 4:
+    return 88;
   }
-  if ((rand() & 0x01) == 0) {
-    return ACTOR_MILADY_ID;
-  }
-  return ACTOR_OLDLADY_ID;
+  return 90;
 }
 
-static unsigned char selectReducedPoliceSpawnActor() {
-  switch (rand() % 12) {
-  case 0:
-    return ACTOR_POLI_ID;
-  case 1:
-  case 2:
-    return ACTOR_ENEMY0_ID;
-  case 3:
-  case 4:
-    return ACTOR_ENEMY1_ID;
-  case 5:
-  case 6:
-    return ACTOR_ENEMY2_ID;
-  case 7:
-  case 8:
-    return ACTOR_MILADY_ID;
+static unsigned char selectDifficultySpawnActor() {
+  if (bossesKilledAtTheMoment == 0) {
+    return (rand() % 6) + ACTOR_ENEMY0_ID;
   }
-  return ACTOR_OLDLADY_ID;
+
+  if ((rand() % 100) < getHostileSpawnPercent()) {
+    return selectHostileSpawnActor();
+  }
+
+  return selectPeacefulSpawnActor();
 }
 
 static unsigned char selectSpawnActor() {
@@ -69,17 +81,10 @@ static unsigned char selectSpawnActor() {
   }
 
   if (gameOverFlag == 0 && innocentsKilled > MAX_INNOCENTS_KILLED) {
-    if (bossesKilledAtTheMoment >= 5) {
-      return selectReducedPolicePeacefulSpawnActor();
-    }
     return selectPeacefulSpawnActor();
   }
 
-  if (bossesKilledAtTheMoment >= 5) {
-    return selectReducedPoliceSpawnActor();
-  }
-
-  return (rand() % 6) + ACTOR_ENEMY0_ID;
+  return selectDifficultySpawnActor();
 }
 
 static void notifyCopSpawnedIfTrustMessagePending(unsigned char actorId) {
@@ -90,32 +95,58 @@ static void notifyCopSpawnedIfTrustMessagePending(unsigned char actorId) {
   }
 }
 
+static unsigned char addSpawnedActor(unsigned char actorIdToSpawn,
+                                     unsigned char direction) {
+  if (direction == ACTOR_LEFT) {
+    if (currentMapPivot < streetEndPixels - 160 - 32 - 32) {
+      if (addActor(actorIdToSpawn, currentMapPivot + 320, ACTOR_Y,
+                   direction) == 0) {
+        updateMasterMapLocationXYAndProtaWorldXY(0);
+      }
+      notifyCopSpawnedIfTrustMessagePending(actorIdToSpawn);
+      return 1;
+    }
+  } else {
+    if (currentMapPivot > 64) {
+      if (addActor(actorIdToSpawn, currentMapPivot - 0, ACTOR_Y,
+                   direction) == 0) {
+        updateMasterMapLocationXYAndProtaWorldXY(0);
+      }
+      notifyCopSpawnedIfTrustMessagePending(actorIdToSpawn);
+      return 1;
+    }
+  }
+
+  return 0;
+}
+
 void spawnActors(unsigned char alwaysSpawn) {
   unsigned char direction, actorIdToSpawn;
+  unsigned char visibleActorsWithoutProta;
+  unsigned char forceActivitySpawn;
   unsigned int i;
   //return;
   direction = ACTOR_LEFT + ((ticks >> 1) & 0x01); // 3 or 4
   i = rand() % 200;
   actorIdToSpawn = selectSpawnActor();
+  visibleActorsWithoutProta = countVisibleActorsWithoutProta();
+  forceActivitySpawn = 0;
 
-  if (i < 2 &&
-      countVisibleActorsWithoutProta() < VISIBLE_RANDOM_SPAWN_LIMIT) {
-    if (direction == ACTOR_LEFT) {
-      if (currentMapPivot < streetEndPixels - 160 - 32 - 32) {
-        if (addActor(actorIdToSpawn, currentMapPivot + 320, ACTOR_Y,
-                 direction)==0){
-                  updateMasterMapLocationXYAndProtaWorldXY(0);
-                 }
-        notifyCopSpawnedIfTrustMessagePending(actorIdToSpawn);
-      }
-    } else {
-      if (currentMapPivot > 64) {
-        if (addActor(actorIdToSpawn, currentMapPivot - 0, ACTOR_Y,
-                 direction)==0){
-                  updateMasterMapLocationXYAndProtaWorldXY(0);
-                 }
-        notifyCopSpawnedIfTrustMessagePending(actorIdToSpawn);
-      }
+  if (peacefulSpawnTicks == 0 && visibleActorsWithoutProta == 0) {
+    if (emptyScreenTicks < EMPTY_SCREEN_FORCE_SPAWN_TICKS) {
+      emptyScreenTicks++;
+    }
+    if (emptyScreenTicks >= EMPTY_SCREEN_FORCE_SPAWN_TICKS) {
+      forceActivitySpawn = 1;
+    }
+  } else {
+    emptyScreenTicks = 0;
+  }
+
+  if ((i < 2 || forceActivitySpawn != 0) &&
+      visibleActorsWithoutProta < VISIBLE_RANDOM_SPAWN_LIMIT) {
+    if (addSpawnedActor(actorIdToSpawn, direction) != 0) {
+      emptyScreenTicks = 0;
     }
   }
 

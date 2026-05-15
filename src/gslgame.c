@@ -140,9 +140,9 @@ void gameSubstatus_Game_Init() {
   copsTrustMessageTicks = 0;
 
   ammunition[0] = 10; // bazooka
-  ammunition[1] = 40; // gun
-  ammunition[2] = 50; // machinegun
-  ammunition[3] = 20; // shotgun
+  ammunition[1] = 10; // gun
+  ammunition[2] = 20; // machinegun
+  ammunition[3] = 10; // shotgun
 
   backgroundMap = (unsigned char *)malloc(320 * 9 * 128); // 9 screens max
   loadPaletteMCGA("bin\\palette.bin");

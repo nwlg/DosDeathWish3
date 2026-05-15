@@ -45,15 +45,15 @@ void itemLogicUpdate(int i) {
       writeOnPrinterArea("BAZOOKA AMMO    FOUND");
       break;
     case ITEMTYPE_GUN:
-      updateAmmunition(40, actorList[i].Parameter0);
+      updateAmmunition(15, actorList[i].Parameter0);
       writeOnPrinterArea("YOU HAVE FOUND  40 BULLETS FOR  YOUR GUN");
       break;
     case ITEMTYPE_MACHINEGUN:
-      updateAmmunition(50, actorList[i].Parameter0);
+      updateAmmunition(20, actorList[i].Parameter0);
       writeOnPrinterArea("YOUR MACHINE GUN IS FED WITH 50 EXTRA BULLETS");
       break;
     case ITEMTYPE_SHOTGUN:
-      updateAmmunition(20, actorList[i].Parameter0);
+      updateAmmunition(12, actorList[i].Parameter0);
       writeOnPrinterArea("SHOTGUN AMMO    STASH INCREASED");
       break;
     case ITEMTYPE_AIDKIT:
