@@ -198,9 +198,11 @@ Normal random spawning can create one of these six actor types:
 - Club enemy.
 - Cop.
 
-Before all five semibosses are killed, normal random spawning chooses uniformly
+Before the first semiboss is killed, normal random spawning chooses uniformly
 between those six types. Each type therefore has about a `1/6` chance whenever a
-random actor spawn is allowed.
+random actor spawn is allowed. After that, normal spawning becomes more hostile
+as semiboss progress increases: enemies become more likely, while cops, hookers,
+and old ladies share the remaining peaceful actor chance.
 
 Random spawning has a visible actor cap. If 10 actors are already visible
 without counting Prota, no new random actor is spawned. In demo mode, where the
@@ -228,16 +230,15 @@ Killing any semiboss also resets the innocent-kill pressure:
 The trust message is delayed until the first cop spawns after the reset. If no
 cop appears soon enough, the message is shown after roughly 10 seconds.
 
-The fifth semiboss has one extra rule. Its 30 second peaceful window uses the
-same `1/3` cop, `1/3` hooker, `1/3` old lady distribution as every other
-semiboss. Only after that final peaceful window ends does cop spawn frequency
-drop to half of normal. Since the normal cop frequency is `1/6`, post-fifth
-semiboss normal spawning makes cops about `1/12` of random spawns.
-
 If the player kills too many innocents, cops become able to hurt Prota. In this
-state random spawning is also limited to cops, hookers, and old ladies. After
-the fifth semiboss, this restricted set still applies, but cop frequency remains
-reduced relative to the earlier restricted state.
+state the random spawner enters police retaliation mode:
+
+- Spawn attempts become more frequent: the random roll threshold rises from
+  `2/200` to `7/200`.
+- The same visible actor cap of 10 non-Prota actors still applies.
+- Random spawning is limited to cops, hookers, and old ladies.
+- Cops are favored: the direct cop chance is 40%, and the fallback peaceful
+  selector can also choose a cop, making cops about 60% of retaliation spawns.
 
 Doctors are not part of normal random spawn balancing. Their creation is driven
 by dead-body cleanup logic and continues independently of semiboss peaceful

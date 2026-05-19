@@ -259,6 +259,22 @@ Spawn tuning constants live in `glmain.h`:
 - `VISIBLE_RANDOM_SPAWN_LIMIT`: maximum visible random-spawn actors, excluding
   Prota.
 
+Additional random spawn pacing constants live in `spawn.c`:
+
+- `EMPTY_SCREEN_FORCE_SPAWN_TICKS`: forces activity after an empty street has
+  stayed empty long enough.
+- `DEFAULT_SPAWN_ROLL_LIMIT`: normal random spawn threshold, currently `2` out
+  of a `rand() % 200` roll.
+- `POLICE_RETALIATION_SPAWN_ROLL_LIMIT`: police retaliation threshold,
+  currently `7` out of the same `rand() % 200` roll.
+- `POLICE_RETALIATION_VISIBLE_SPAWN_LIMIT`: visible actor cap used while cops
+  are hunting Prota, currently matching the normal cap.
+
+Police retaliation mode is detected from
+`hittableActorsByActor[COPS_KILL_PROTA_LOCATION] == ACTOR_PROTA_ID`. In that
+mode `spawn.c` selects only cops, hookers, and old ladies, with cops favored by
+the retaliation selector.
+
 ## Combat And Collision
 
 Combat logic is mostly actor-specific. The engine distinguishes:
