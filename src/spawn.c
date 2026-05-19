@@ -9,8 +9,15 @@
 #include <stdlib.h>
 
 #define EMPTY_SCREEN_FORCE_SPAWN_TICKS 140
+#define DEFAULT_SPAWN_ROLL_LIMIT 2
+#define POLICE_RETALIATION_SPAWN_ROLL_LIMIT 7
+#define POLICE_RETALIATION_VISIBLE_SPAWN_LIMIT 10
 
 static unsigned short emptyScreenTicks;
+
+static unsigned char areCopsHuntingProta() {
+  return hittableActorsByActor[COPS_KILL_PROTA_LOCATION] == ACTOR_PROTA_ID;
+}
 
 static unsigned char countVisibleActorsWithoutProta() {
   unsigned char count;
@@ -47,6 +54,14 @@ static unsigned char selectPeacefulSpawnActor() {
   return ACTOR_OLDLADY_ID;
 }
 
+static unsigned char selectPoliceRetaliationSpawnActor() {
+  if ((rand() % 100) < 40) {
+    return ACTOR_POLI_ID;
+  }
+
+  return selectPeacefulSpawnActor();
+}
+
 static unsigned char getHostileSpawnPercent() {
   switch (bossesKilledAtTheMoment) {
   case 0:
@@ -76,6 +91,10 @@ static unsigned char selectDifficultySpawnActor() {
 }
 
 static unsigned char selectSpawnActor() {
+  if (gameOverFlag == 0 && areCopsHuntingProta() != 0) {
+    return selectPoliceRetaliationSpawnActor();
+  }
+
   if (peacefulSpawnTicks > 0) {
     return selectPeacefulSpawnActor();
   }
@@ -124,6 +143,8 @@ void spawnActors(unsigned char alwaysSpawn) {
   unsigned char direction, actorIdToSpawn;
   unsigned char visibleActorsWithoutProta;
   unsigned char forceActivitySpawn;
+  unsigned char spawnRollLimit;
+  unsigned char visibleSpawnLimit;
   unsigned int i;
   //return;
   direction = ACTOR_LEFT + ((ticks >> 1) & 0x01); // 3 or 4
@@ -131,6 +152,13 @@ void spawnActors(unsigned char alwaysSpawn) {
   actorIdToSpawn = selectSpawnActor();
   visibleActorsWithoutProta = countVisibleActorsWithoutProta();
   forceActivitySpawn = 0;
+  spawnRollLimit = DEFAULT_SPAWN_ROLL_LIMIT;
+  visibleSpawnLimit = VISIBLE_RANDOM_SPAWN_LIMIT;
+
+  if (gameOverFlag == 0 && areCopsHuntingProta() != 0) {
+    spawnRollLimit = POLICE_RETALIATION_SPAWN_ROLL_LIMIT;
+    visibleSpawnLimit = POLICE_RETALIATION_VISIBLE_SPAWN_LIMIT;
+  }
 
   if (peacefulSpawnTicks == 0 && visibleActorsWithoutProta == 0) {
     if (emptyScreenTicks < EMPTY_SCREEN_FORCE_SPAWN_TICKS) {
@@ -143,8 +171,8 @@ void spawnActors(unsigned char alwaysSpawn) {
     emptyScreenTicks = 0;
   }
 
-  if ((i < 2 || forceActivitySpawn != 0) &&
-      visibleActorsWithoutProta < VISIBLE_RANDOM_SPAWN_LIMIT) {
+  if ((i < spawnRollLimit || forceActivitySpawn != 0) &&
+      visibleActorsWithoutProta < visibleSpawnLimit) {
     if (addSpawnedActor(actorIdToSpawn, direction) != 0) {
       emptyScreenTicks = 0;
     }
