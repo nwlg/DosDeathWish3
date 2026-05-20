@@ -4,7 +4,7 @@
 #include "video.h"
 #include <string.h>
 
-const char *demoText = "                                                  WELCOME TO DOS DEATH WISH 3?      FAN:MADE TRIBUTE TO THE 1987;S CLASSIC 8:BITS GAME DEATH WISH 3 BY GREMLIN GRAPHICS                HELP PAUL KERSEY STOP THE EVIL MANNY FRAKER AND PROTECT THE CITIZENS ALONGSIDE THE NYPD@@@               GAME CODE, GRAPHICS AND MUSIC DEVELOPED BY DIHALT  2026";
+const char *demoText = "                                               WELCOME TO DOS DEATH WISH 3?                   FAN:MADE TRIBUTE TO THE 1987;S CLASSIC 8:BITS GAME DEATH WISH 3 BY GREMLIN GRAPHICS                       HELP PAUL KERSEY STOP THE EVIL MANNY FRAKER AND PROTECT THE CITIZENS ALONGSIDE THE NYPD@@@                     GAME CODE GRAPHICS AND MUSIC DEVELOPED BY DIHALT  2026";
 
 unsigned char *font6x6;
 unsigned char *fontb6x6;
@@ -78,6 +78,10 @@ void copyTextBufferToFrameBufferTransparent( unsigned char *frameBuffer, unsigne
 }
 
 
+void resetScrollingText() {
+    scrollOffset = 0;
+}
+
 
 void updateScrollingText() {
 
@@ -89,4 +93,3 @@ void updateScrollingText() {
         scrollOffset = 0;
     }
 }
-

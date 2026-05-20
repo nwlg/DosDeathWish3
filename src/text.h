@@ -20,5 +20,6 @@ void paintCharacter6x6AtAddrTransparent(unsigned char *dst, char character, unsi
 void printString6x6(unsigned char *dst, const char *str, unsigned char *font);
 void printString6x6ScrollDemo(unsigned char *dst, const char *str, unsigned char *font);
 void copyTextBufferToFrameBufferTransparent( unsigned char *frameBuffer, unsigned char *textBuffer, int destX, int destY, int width,int scrollOffset);
+void resetScrollingText();
 void updateScrollingText();
 #endif

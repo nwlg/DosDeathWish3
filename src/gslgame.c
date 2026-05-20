@@ -24,7 +24,7 @@ int creditsScrollY;
 int creditsScrollFrameCounter;
 
 static const char *creditsTextLines[] = {
-  "  A DIHALT PRODUCTION",
+  "    A DIHALT PRODUCTION",
   "",
   "  DOS DEATH WISH 3 REMAKE",
   "",
@@ -116,6 +116,7 @@ static void printCreditLine(unsigned char *dst, const char *str) {
 void gameSubstatus_Game_Init() {
 
   phraseLengthInPixels = strlen(demoText) * 7; 
+  resetScrollingText();
   memset(textBuffer, 0, TEXT_AREA_WIDTH * TEXT_AREA_HEIGHT);
   printString6x6ScrollDemo(textBuffer, demoText, font6x6);
 

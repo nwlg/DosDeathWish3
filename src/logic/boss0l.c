@@ -80,7 +80,7 @@ void bossLogicUpdate(int i)
     }
 
     if (bossesKilledAtTheMoment == 5) {
-      writeOnPrinterArea("KILL MANNY FRAKER  YOU WILL FIND HIM AT VERY    NORTH EAST");
+      writeOnPrinterArea("KILL MANNY      FRAKER FIND HIM AT VERY NORTH   EAST");
     } else {
       writeOnPrinterArea("BOSS KILLED     RIOT IS UNDER   CONTROL");
       if (printerMessage != 0) {
