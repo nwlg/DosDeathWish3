@@ -72,6 +72,7 @@ void poliLogicUpdate(int i)
         actorList[i].Status = STATUS_POLI_SHOOTING_1;
         actorList[i].Counter0 = POLI_SHOOTING_FRAMES * 2;
         actorList[i].SpriteId = (actorList[i].Direction == ACTOR_RIGHT) ? POLI_SHOTTING_RIGHT_1 : POLI_SHOTTING_LEFT_1;
+        playSample(SFX_VESTHIT);
         index = getNextHittableActorIndex(i);
         if (index != 255) 
         {
